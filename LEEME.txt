@@ -1,0 +1,25 @@
+BATU · Web del proyecto (Ceinpro 2026)
+=======================================
+
+Cómo subirla al servidor de clase
+- Sube la carpeta completa tal cual (index.html, css/, js/, img/, fonts/).
+- La página de entrada es index.html. No necesita base de datos ni instalación.
+- También se puede abrir con doble clic en index.html.
+
+Estructura
+- index.html      Página única con todas las secciones
+- css/styles.css  Estilos (colores de marca en :root, al principio)
+- js/main.js      Menú móvil, aviso multilingüe, acordeón y formulario
+- js/globo.js     Globo del hero (girar, tocar un país, botones de países)
+- js/paises.js    Datos por país (INE, Padrón a 1/1/2022, nacidos en cada país)
+- js/mundo.js     Mapa del mundo (Natural Earth, dominio público)
+- js/lib/         d3 y topojson-client (librerías del mapa, en local)
+- img/            Logos, pantallas de la app y foto del hero
+- fonts/          Tipografía Figtree (servida desde la propia carpeta)
+
+Notas
+- El formulario de contacto es de demostración: valida los campos pero no envía correos.
+- Globo: personas nacidas en cada país que viven en la C.A. de Euskadi según el INE
+  (Padrón municipal a 1 de enero de 2022, tabla 03006). Es la tabla oficial más reciente
+  con desglose país a país; Eustat e INE 2026 solo publican grupos de países.
+- Pendiente: añadir la fuente del dato «56.000 alumnos» (buscar TODO en index.html).

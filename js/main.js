@@ -1,0 +1,277 @@
+/* BATU · interacciones de la página */
+(function () {
+  'use strict';
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Cabecera: borde al hacer scroll ---------- */
+  var header = document.getElementById('header');
+  var hero = document.getElementById('inicio');
+  function onScroll() {
+    header.classList.toggle('is-scrolled', window.scrollY > 8);
+    // Con el hero del globo, la barra superior aparece al pasar el hero
+    if (header.classList.contains('header--auto') && hero) {
+      header.classList.toggle('is-visible', hero.getBoundingClientRect().bottom < 80);
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ---------- Menú móvil ---------- */
+  var menuBtn = document.getElementById('menu-btn');
+  var nav = document.getElementById('nav');
+  function setMenu(open) {
+    nav.classList.toggle('is-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  }
+  menuBtn.addEventListener('click', function () { setMenu(!nav.classList.contains('is-open')); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+
+  /* ---------- Hero: aviso del colegio en varios idiomas ---------- */
+  var notices = {
+    es: { dir: 'ltr', meta: 'Traducido del euskera', title: 'Excursión del jueves', text: 'Salida a las 9:00 desde la puerta principal. Lleva almuerzo y agua.', label: 'Siguiente paso', step: 'Entrega la autorización firmada antes del miércoles' },
+    eu: { dir: 'ltr', meta: 'Jatorrizko testua', title: 'Osteguneko irteera', text: 'Irteera 9:00etan, sarrera nagusitik. Eraman hamaiketakoa eta ura.', label: 'Hurrengo urratsa', step: 'Eman sinatutako baimena asteazkena baino lehen' },
+    ar: { dir: 'rtl', meta: 'مترجم من الباسكية', title: 'رحلة يوم الخميس', text: 'الانطلاق الساعة 9:00 من الباب الرئيسي. أحضر وجبة خفيفة وماء.', label: 'الخطوة التالية', step: 'سلّم الإذن الموقّع قبل يوم الأربعاء' },
+    fr: { dir: 'ltr', meta: 'Traduit du basque', title: 'Sortie de jeudi', text: 'Départ à 9 h depuis l’entrée principale. Prévoyez un goûter et de l’eau.', label: 'Étape suivante', step: 'Rendez l’autorisation signée avant mercredi' },
+    ro: { dir: 'ltr', meta: 'Tradus din bască', title: 'Excursia de joi', text: 'Plecarea la ora 9:00, de la intrarea principală. Luați o gustare și apă.', label: 'Pasul următor', step: 'Predați autorizația semnată până miercuri' }
+  };
+  var order = ['es', 'eu', 'ar', 'fr', 'ro'];
+
+  var notice = document.getElementById('notice');
+  if (notice) {
+    var body = document.getElementById('notice-body');
+    var stepBox = notice.querySelector('.notice__step');
+    var titleEl = body.querySelector('.notice__title');
+    var textEl = body.querySelector('.notice__text');
+    var labelEl = document.getElementById('notice-step-label');
+    var stepEl = document.getElementById('notice-step');
+    var metaEl = notice.querySelector('.notice__time');
+    var tabs = notice.querySelectorAll('[data-lang]');
+    var current = 'es';
+    var timer = null;
+    var userPicked = false;
+
+    function render(lang) {
+      var n = notices[lang];
+      titleEl.textContent = n.title;
+      textEl.textContent = n.text;
+      labelEl.textContent = n.label;
+      stepEl.textContent = n.step;
+      metaEl.textContent = n.meta;
+      body.setAttribute('dir', n.dir);
+      stepBox.setAttribute('dir', n.dir);
+      body.setAttribute('lang', lang);
+      stepBox.setAttribute('lang', lang);
+      notice.setAttribute('dir', n.dir === 'rtl' ? 'rtl' : 'ltr');
+      notice.querySelector('.notice__head').setAttribute('dir', 'ltr');
+      notice.querySelector('.notice__langs').setAttribute('dir', 'ltr');
+      tabs.forEach(function (t) { t.setAttribute('aria-selected', String(t.dataset.lang === lang)); });
+    }
+
+    function show(lang) {
+      if (lang === current) return;
+      current = lang;
+      if (reduceMotion) { render(lang); return; }
+      body.classList.add('is-out');
+      stepBox.classList.add('is-out');
+      setTimeout(function () {
+        render(lang);
+        body.classList.remove('is-out');
+        stepBox.classList.remove('is-out');
+      }, 220);
+    }
+
+    function next() { show(order[(order.indexOf(current) + 1) % order.length]); }
+    function start() { if (!reduceMotion && !userPicked && !timer) timer = setInterval(next, 3200); }
+    function stop() { clearInterval(timer); timer = null; }
+
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { userPicked = true; stop(); show(t.dataset.lang); });
+    });
+    notice.addEventListener('mouseenter', stop);
+    notice.addEventListener('mouseleave', start);
+    notice.addEventListener('focusin', stop);
+
+    render('es');
+    metaEl.textContent = notices.es.meta;
+    setTimeout(start, 1600);
+  }
+
+  /* ---------- Familias: acordeón suave que cambia la pantalla del móvil ---------- */
+  var acc = document.getElementById('acc');
+  var accImg = document.getElementById('acc-img');
+  var screen = document.getElementById('acc-screen');
+  if (acc && accImg && screen) {
+    var items = acc.querySelectorAll('.acc__item');
+    var swapTimer = null;
+    var incoming = null;
+
+    // Precarga de las pantallas para que el cambio no parpadee
+    items.forEach(function (it) { var im = new Image(); im.src = it.dataset.img; });
+
+    function showScreen(src, alt) {
+      if (accImg.getAttribute('src') === src && !incoming) return;
+      clearTimeout(swapTimer);
+      if (incoming) { incoming.remove(); incoming = null; }
+
+      // La pantalla nueva entra por encima con un fundido y un leve desplazamiento
+      incoming = document.createElement('img');
+      incoming.className = 'screen__next';
+      incoming.src = src;
+      incoming.alt = '';
+      screen.appendChild(incoming);
+      screen.classList.add('is-changing');
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { incoming && incoming.classList.add('is-on'); });
+      });
+
+      swapTimer = setTimeout(function () {
+        accImg.src = src;
+        accImg.alt = alt;
+        if (incoming) { incoming.remove(); incoming = null; }
+        screen.classList.remove('is-changing');
+      }, reduceMotion ? 260 : 720);
+    }
+
+    function openItem(item) {
+      items.forEach(function (it) {
+        var open = it === item;
+        var panel = it.querySelector('.acc__panel');
+        it.classList.toggle('is-open', open);
+        it.querySelector('.acc__btn').setAttribute('aria-expanded', String(open));
+        if (open) panel.removeAttribute('inert'); else panel.setAttribute('inert', '');
+      });
+      showScreen(item.dataset.img, item.dataset.alt);
+    }
+
+    items.forEach(function (it) {
+      it.querySelector('.acc__btn').addEventListener('click', function () {
+        if (!it.classList.contains('is-open')) openItem(it);
+      });
+    });
+  }
+
+  /* ---------- Formulario de contacto (demo, sin servidor) ---------- */
+  var form = document.getElementById('form');
+  if (form) {
+    var msg = document.getElementById('form-msg');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = form.querySelector('#f-name');
+      var email = form.querySelector('#f-email');
+      var ok = form.querySelector('#f-ok');
+      var errors = [];
+
+      [name, email].forEach(function (el) { el.closest('.field').classList.remove('has-error'); el.removeAttribute('aria-invalid'); });
+      ok.closest('.check').classList.remove('has-error');
+
+      if (!name.value.trim()) { errors.push(name); }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { errors.push(email); }
+      errors.forEach(function (el) { el.closest('.field').classList.add('has-error'); el.setAttribute('aria-invalid', 'true'); });
+      if (!ok.checked) { ok.closest('.check').classList.add('has-error'); }
+
+      msg.className = 'form__msg';
+      if (errors.length || !ok.checked) {
+        msg.classList.add('is-error');
+        msg.textContent = errors.length ? 'Revisa tu nombre y tu correo electrónico.' : 'Para enviar el mensaje, acepta el uso de tus datos.';
+        (errors[0] || ok).focus();
+        return;
+      }
+
+      msg.classList.add('is-ok');
+      msg.textContent = 'Gracias, ' + name.value.trim().split(' ')[0] + '. Te responderemos en tu correo.';
+      form.reset();
+    });
+  }
+})();
+
+/* Onda al pulsar los botones (respuesta visible al toque) */
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.addEventListener('pointerdown', function (e) {
+    var b = e.target.closest && e.target.closest('.btn');
+    if (!b) return;
+    var clip = b.querySelector('.btn__clip');
+    if (!clip) { clip = document.createElement('span'); clip.className = 'btn__clip'; b.appendChild(clip); }
+    var r = b.getBoundingClientRect();
+    var dot = document.createElement('span');
+    dot.className = 'btn__ripple';
+    dot.style.left = (e.clientX - r.left) + 'px';
+    dot.style.top = (e.clientY - r.top) + 'px';
+    clip.appendChild(dot);
+    dot.addEventListener('animationend', function () { dot.remove(); });
+  });
+})();
+
+/* Realidad aumentada: el bocadillo del personaje cambia de idioma */
+(function () {
+  var b = document.getElementById('cam-bubble');
+  if (!b) return;
+  var frases = [
+    { lang: 'es', t: '¡Hola! Esto es el Peine del Viento. Lo hizo el escultor Eduardo Chillida en 1977.' },
+    { lang: 'eu', t: 'Kaixo! Hau Haizearen Orrazia da. Eduardo Chillida eskultoreak egin zuen 1977an.' },
+    { lang: 'ar', dir: 'rtl', t: 'مرحبًا! هذا هو «مشط الريح». صنعه النحات إدواردو تشيليدا عام 1977.' },
+    { lang: 'fr', t: 'Bonjour ! Voici le Peigne du Vent, créé par le sculpteur Eduardo Chillida en 1977.' },
+    { lang: 'ro', t: 'Bună! Acesta este Pieptenele Vântului, creat de sculptorul Eduardo Chillida în 1977.' }
+  ];
+  var i = 0;
+  setInterval(function () {
+    if (document.hidden) return;
+    b.classList.add('is-out');
+    setTimeout(function () {
+      i = (i + 1) % frases.length;
+      var f = frases[i];
+      b.textContent = f.t;
+      b.setAttribute('lang', f.lang);
+      if (f.dir) b.setAttribute('dir', f.dir); else b.removeAttribute('dir');
+      b.classList.remove('is-out');
+    }, 300);
+  }, 3200);
+})();
+
+/* Equipo: cada persona se sienta en su silla */
+(function () {
+  var team = document.querySelector('.team');
+  var row = document.getElementById('team-row');
+  if (!team || !row) return;
+  var members = Array.prototype.slice.call(row.querySelectorAll('.member'));
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  team.classList.add('is-ready');
+
+  function seat(i) {
+    members[i].classList.add('is-seated');
+    if (i === members.length - 1) setTimeout(function () { team.classList.add('is-full'); }, reduce ? 0 : 600);
+  }
+  function start() {
+    members.forEach(function (m, i) { setTimeout(function () { seat(i); }, reduce ? 0 : 250 + i * 380); });
+  }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); start(); }
+    }, { threshold: 0.35 });
+    io.observe(row);
+  } else start();
+
+  /* Vuelta de moneda (solo si ya está sentada y no está girando) */
+  function flip(m) {
+    if (!m.classList.contains('is-seated') || m.classList.contains('is-flipping')) return;
+    m.classList.add('is-flipping');
+  }
+
+  /* Activar a una persona: ratón, teclado o toque */
+  function activate(m) {
+    members.forEach(function (x) { x.classList.toggle('is-active', x === m); });
+    row.classList.toggle('has-active', !!m);
+  }
+  members.forEach(function (m) {
+    m.addEventListener('mouseenter', function () { activate(m); flip(m); });
+    m.querySelector('.member__coin').addEventListener('animationend', function () { m.classList.remove('is-flipping'); });
+    m.addEventListener('focus', function () { activate(m); });
+    m.addEventListener('click', function () { activate(m.classList.contains('is-active') && matchMedia('(hover: none)').matches ? null : m); });
+  });
+  row.addEventListener('mouseleave', function () { activate(null); });
+  row.addEventListener('focusout', function (e) { if (!row.contains(e.relatedTarget)) activate(null); });
+  document.addEventListener('click', function (e) { if (!row.contains(e.target)) activate(null); });
+})();
