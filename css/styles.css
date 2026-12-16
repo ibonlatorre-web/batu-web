@@ -932,3 +932,55 @@ a:focus-visible > .roll .roll__in, a:focus-visible > .roll::after,
   50% { translate: 0 -12%; animation-timing-function: cubic-bezier(.33, 0, .66, .33); }
   100% { translate: 0 0; }
 }
+
+/* ==========================================================
+   Hero: manchas de color de marca detrás del globo, que respiran
+   ========================================================== */
+.globe__svg { position: relative; z-index: 1; }
+.aura { position: absolute; inset: -18%; z-index: 0; pointer-events: none; }
+.aura::after { /* grano fino, como papel */
+  content: ""; position: absolute; inset: 0; opacity: .18; mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  -webkit-mask: radial-gradient(closest-side, #000 60%, transparent); mask: radial-gradient(closest-side, #000 60%, transparent);
+}
+.aura__b { position: absolute; display: block; filter: blur(14px); opacity: .9; will-change: transform, border-radius; }
+.aura__b--1 { /* amarillo a rojo */
+  left: 6%; top: 10%; width: 58%; height: 54%;
+  background: radial-gradient(circle at 30% 30%, #FDC950 0%, rgba(253, 201, 80, .7) 35%, rgba(218, 50, 70, .55) 75%, rgba(218, 50, 70, 0) 100%);
+  border-radius: 58% 42% 63% 37% / 45% 55% 45% 55%;
+  animation: aura-breathe 11s ease-in-out infinite, aura-morph-a 17s ease-in-out infinite;
+}
+.aura__b--2 { /* lila a malva */
+  right: 4%; top: 14%; width: 56%; height: 60%;
+  background: radial-gradient(circle at 65% 40%, #D4A1CA 0%, rgba(212, 161, 202, .8) 40%, rgba(147, 94, 122, .5) 80%, rgba(147, 94, 122, 0) 100%);
+  border-radius: 41% 59% 38% 62% / 57% 39% 61% 43%;
+  animation: aura-breathe 13s ease-in-out -4s infinite, aura-morph-b 19s ease-in-out infinite;
+}
+.aura__b--3 { /* rojo de acento, abajo */
+  left: 22%; bottom: 6%; width: 50%; height: 44%;
+  background: radial-gradient(circle at 50% 60%, rgba(218, 50, 70, .75) 0%, rgba(240, 138, 75, .5) 50%, rgba(253, 201, 80, 0) 100%);
+  border-radius: 63% 37% 54% 46% / 38% 58% 42% 62%;
+  animation: aura-breathe 15s ease-in-out -7s infinite, aura-morph-a 21s ease-in-out -6s infinite reverse;
+}
+.aura__b--4 { /* malva profundo, pequeño */
+  right: 14%; bottom: 14%; width: 30%; height: 30%;
+  background: radial-gradient(circle, rgba(147, 94, 122, .8) 0%, rgba(147, 94, 122, 0) 70%);
+  border-radius: 50% 50% 46% 54% / 58% 42% 58% 42%;
+  animation: aura-breathe 9s ease-in-out -2s infinite, aura-morph-b 14s ease-in-out -3s infinite;
+}
+/* Respirar: crece y encoge muy despacio, con un leve giro */
+@keyframes aura-breathe {
+  0%, 100% { transform: scale(1) rotate(0deg) translate(0, 0); }
+  50% { transform: scale(1.1) rotate(6deg) translate(2%, -2%); }
+}
+@keyframes aura-morph-a {
+  0%, 100% { border-radius: 58% 42% 63% 37% / 45% 55% 45% 55%; }
+  33% { border-radius: 40% 60% 45% 55% / 60% 40% 58% 42%; }
+  66% { border-radius: 65% 35% 40% 60% / 42% 62% 38% 58%; }
+}
+@keyframes aura-morph-b {
+  0%, 100% { border-radius: 41% 59% 38% 62% / 57% 39% 61% 43%; }
+  50% { border-radius: 60% 40% 62% 38% / 40% 60% 42% 58%; }
+}
+@media (max-width: 900px) { .aura { inset: -10%; } .aura__b { filter: blur(10px); } }
+.globe__tip, .globe__hint { z-index: 2; }
