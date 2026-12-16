@@ -275,3 +275,25 @@
   row.addEventListener('focusout', function (e) { if (!row.contains(e.relatedTarget)) activate(null); });
   document.addEventListener('click', function (e) { if (!row.contains(e.target)) activate(null); });
 })();
+
+/* Hero: las manchas de color siguen al cursor, cada una a su ritmo */
+(function () {
+  var hero = document.querySelector('.hero2');
+  var blobs = document.querySelectorAll('.aura__b');
+  if (!hero || !blobs.length || !window.matchMedia('(pointer: fine)').matches) return;
+  var k = [0.10, -0.07, 0.14, 0.2]; // cuánto se mueve cada una (las negativas, al revés)
+  var tx = 0, ty = 0, x = 0, y = 0, running = false;
+  function step() {
+    x += (tx - x) * 0.06; y += (ty - y) * 0.06; // movimiento suave, con inercia
+    for (var i = 0; i < blobs.length; i++) blobs[i].style.translate = (x * k[i]).toFixed(1) + 'px ' + (y * k[i]).toFixed(1) + 'px';
+    if (Math.abs(tx - x) > 0.3 || Math.abs(ty - y) > 0.3) requestAnimationFrame(step); else running = false;
+  }
+  function go() { if (!running) { running = true; requestAnimationFrame(step); } }
+  hero.addEventListener('pointermove', function (e) {
+    var r = document.getElementById('globe-wrap').getBoundingClientRect();
+    tx = e.clientX - (r.left + r.width / 2);
+    ty = e.clientY - (r.top + r.height / 2);
+    go();
+  });
+  hero.addEventListener('pointerleave', function () { tx = 0; ty = 0; go(); });
+})();
