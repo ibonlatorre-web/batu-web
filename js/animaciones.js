@@ -110,24 +110,6 @@
     paint();
   }
 
-  /* ---------- 5. Barra de progreso de lectura en la cabecera ---------- */
-  var header = document.getElementById('header');
-  if (header) {
-    var bar = document.createElement('span');
-    bar.className = 'progress';
-    bar.setAttribute('aria-hidden', 'true');
-    header.appendChild(bar);
-    var pt = false;
-    window.addEventListener('scroll', function () {
-      if (pt) return; pt = true;
-      requestAnimationFrame(function () {
-        pt = false;
-        var max = document.documentElement.scrollHeight - window.innerHeight;
-        bar.style.transform = 'scaleX(' + (max > 0 ? window.scrollY / max : 0) + ')';
-      });
-    }, { passive: true });
-  }
-
   /* ---------- 6. Texto que rueda en los menús (hover) ---------- */
   var rollLinks = document.querySelectorAll('.side a, .nav a:not(.btn), .footer__cols a');
   Array.prototype.forEach.call(rollLinks, function (a) {
