@@ -465,3 +465,39 @@
   window.addEventListener('resize', req);
   req();
 })();
+
+/* Menú: al pulsar un enlace, su número y su título vuelan hasta la sección
+   (View Transitions). Sin soporte, el navegador hace el scroll suave de siempre. */
+(function () {
+  if (!document.startViewTransition) return;
+  var links = document.querySelectorAll('.side a[href^="#"], .nav a[href^="#"]:not(.btn)');
+  var busy = false;
+  function setName(el, n) { if (el) el.style.viewTransitionName = n; }
+  Array.prototype.forEach.call(links, function (a) {
+    a.addEventListener('click', function (e) {
+      var target = document.querySelector(a.getAttribute('href'));
+      if (!target || busy || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      var label = target.querySelector('.label');
+      var title = target.querySelector('h2');
+      if (!title) return;
+      e.preventDefault();
+      busy = true;
+      var num = a.querySelector(':scope > span:not(.roll)');
+      var text = a.querySelector('.roll') || a;
+      setName(num, 'vt-num'); setName(text, 'vt-title');
+      var nav = document.getElementById('nav');
+      var vt = document.startViewTransition(function () {
+        setName(num, ''); setName(text, '');
+        if (num) setName(label, 'vt-num');
+        setName(title, 'vt-title');
+        if (nav) nav.classList.remove('is-open');
+        var html = document.documentElement, sb = html.style.scrollBehavior;
+        html.style.scrollBehavior = 'auto';
+        target.scrollIntoView({ block: 'start' });
+        html.style.scrollBehavior = sb;
+        history.pushState(null, '', a.getAttribute('href'));
+      });
+      vt.finished.finally(function () { setName(label, ''); setName(title, ''); busy = false; });
+    });
+  });
+})();

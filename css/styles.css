@@ -1277,3 +1277,26 @@ a:focus-visible > .roll .roll__in, a:focus-visible > .roll::after,
 }
 /* Sobre la sección roja de Redes el botón del asistente cambia a amarillo para no perderse */
 .bot.on-red .bot__fab { background: var(--yellow); color: var(--red); box-shadow: 0 10px 28px -10px rgba(60, 8, 16, .6), 0 2px 6px rgba(33, 26, 30, .18); }
+
+/* Menú con View Transitions: el número y el título del enlace vuelan hasta su sección */
+::view-transition-group(vt-num), ::view-transition-group(vt-title) { animation-duration: .8s; animation-timing-function: cubic-bezier(.65, 0, .25, 1); }
+::view-transition-old(vt-title), ::view-transition-new(vt-title),
+::view-transition-old(vt-num), ::view-transition-new(vt-num) { width: auto; height: 100%; object-fit: contain; object-position: left center; animation-duration: .8s; }
+::view-transition-old(vt-title), ::view-transition-old(vt-num) { animation-timing-function: ease-in; }
+::view-transition-old(root) { animation: vt-out .3s cubic-bezier(.4, 0, 1, 1) both; }
+::view-transition-new(root) { animation: vt-in .5s cubic-bezier(0, 0, .2, 1) .3s both; }
+@keyframes vt-out { to { opacity: 0; translate: 0 -24px; } }
+@keyframes vt-in { from { opacity: 0; translate: 0 32px; } }
+
+/* Hero en WebGL: el lienzo sustituye a las manchas en CSS cuando el navegador puede */
+.aura__gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; animation: aura-gl-in 1.2s ease both; }
+.aura--gl .aura__b { animation-play-state: paused; opacity: 0; transition: opacity 1.2s ease; }
+@keyframes aura-gl-in { from { opacity: 0; } }
+
+/* Final: el símbolo de BATU hecho de partículas */
+.outro { position: relative; background: var(--ink); padding: var(--s16) 0 0; text-align: center; }
+.outro canvas { display: block; width: 100%; height: 440px; touch-action: pan-y; }
+.outro__txt { margin: var(--s4) 0 0; padding-bottom: var(--s8); color: rgba(255, 255, 255, .6); font-size: 15px; letter-spacing: .02em; }
+.outro__txt b { color: var(--yellow); font-weight: 600; }
+@media (max-width: 760px) { .outro canvas { height: 300px; } }
+.outro + .footer { padding-top: var(--s12); }
