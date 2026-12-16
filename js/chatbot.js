@@ -15,7 +15,7 @@
   var I18N = window.BATU_BOT_I18N || {};
   var KB = [
     { id: 'que', generic: true, k: ['que es', 'batu', 'app', 'aplicacion', 'para que sirve', 'de que va', 'explica'], go: '#sobre', next: ['precio', 'idiomas', 'como'] },
-    { id: 'precio', k: ['cuanto cuesta', 'precio', 'gratis', 'gratuita', 'pagar', 'coste', 'cuesta', 'dinero', 'euros', 'quien paga', 'financia', 'negocio', 'cost', 'free', 'price'], next: ['entidades', 'conseguir', 'que'] },
+    { id: 'precio', k: ['cuanto cuesta', 'precio', 'gratis', 'gratuita', 'pagar', 'coste', 'cuesta', 'dinero', 'euros', 'quien paga', 'financia', 'negocio', 'cost', 'free', 'price', 'gratuit', 'gratuito', 'prix', 'prezzo', 'preço'], next: ['entidades', 'conseguir', 'que'] },
     { id: 'idiomas', k: ['idioma', 'idiomas', 'lengua', 'traduce', 'traduccion', 'arabe', 'rumano', 'urdu', 'frances', 'euskera', 'ingles', 'escuchar', 'audio', 'voz', 'leer', 'language'], go: '#sobre', next: ['como', 'revision', 'avisos'] },
     { id: 'como', generic: true, k: ['como funciona', 'funciona', 'empezar', 'empiezo', 'registro', 'primeros pasos', 'acabo de llegar', 'recien llegad', 'por donde', 'start'], go: '#como-funciona', next: ['avisos', 'tramites', 'mapa'] },
     { id: 'avisos', k: ['aviso', 'avisos', 'colegio', 'escuela', 'ikastola', 'instituto', 'profesor', 'tutor', 'excursion', 'reunion', 'autorizacion', 'hijos', 'hijo', 'hija', 'school'], go: '#familias', next: ['conseguir', 'revision', 'tramites'] },
@@ -31,7 +31,7 @@
     { id: 'cifras', k: ['cuantos', 'cuantas', 'cifra', 'estadistica', 'migrantes', 'inmigrantes', 'extranjeros', 'poblacion'], go: '#inicio', next: ['que', 'idiomas'] },
     { id: 'equipo', k: ['equipo', 'quien', 'quienes', 'creadores', 'estudiantes', 'ceinpro', 'ikasenpresa', 'proyecto', 'team'], go: '#equipo', next: ['que', 'piloto'] },
     { id: 'contacto', k: ['contacto', 'contactar', 'hablar con', 'persona', 'humano', 'email', 'correo', 'telefono', 'llamar', 'contact'], go: '#contacto', next: ['piloto', 'que'] },
-    { id: 'urgencia', k: ['urgencia', 'urgente', 'emergencia', 'peligro', 'violencia', 'me pegan', '112', 'hospital', 'emergency', 'urgence'], next: ['tramites'] }
+    { id: 'urgencia', k: ['urgencia', 'urgente', 'emergencia', 'peligro', 'violencia', '112', 'hospital', 'emergency', 'urgence'], next: ['tramites'] }
   ];
 
   /* Saludos, gracias y despedidas en varios idiomas: se contestan en el idioma elegido */
@@ -56,17 +56,83 @@
     var l = T().l[id] || '';
     return norm(l).trim().split(' ').filter(function (w) { return w.length >= 4 || nonLatin(w) && w.length >= 2; });
   }
+
+  /* ---------- Preguntas frecuentes (js/chatbot-faq.js) ----------
+     ~650 formas de preguntar en castellano, euskera e inglés, agrupadas
+     en 88 respuestas. Se compara por raíces de palabra (las 6 primeras
+     letras), con peso según lo rara que es cada palabra y tolerando
+     una letra cambiada, de más o de menos (faltas de ortografía). */
+  var FAQ = window.BATU_BOT_FAQ || [];
+  var STOP = ' de la el los las un una unos unas y o a en con por para que se me mi mis te tu tus su sus es son al del lo le les ya si no como hay muy mas pero yo tengo tiene puedo puede hace esta este esto eso ese aqui donde cuando quien cual ha he the a an and or to of in on for is are am do does i my me you your it can how what where when who with be at this that there have has batu soy estoy somos eta edo da dira bat ez bai nire zure du dut naiz zer nola non noiz nor ere baina oso '.split(' ');
+  var STOPSET = {}; STOP.forEach(function (w) { if (w) STOPSET[w] = 1; });
+  function stems(s) {
+    var out = [];
+    norm(s).trim().split(' ').forEach(function (w) {
+      w = w.replace(/[^a-z0-9ñ]/g, '');
+      if (w.length < 2 || STOPSET[w]) return;
+      out.push(w.length > 6 ? w.slice(0, 6) : w);
+    });
+    return out;
+  }
+  var DF = {}, EX = [];
+  FAQ.forEach(function (g, gi) {
+    g[1].forEach(function (q) {
+      var st = stems(q), seen = {};
+      st.forEach(function (x) { if (!seen[x]) { seen[x] = 1; DF[x] = (DF[x] || 0) + 1; } });
+      EX.push({ g: gi, s: Object.keys(seen) });
+    });
+  });
+  function idf(x) { return Math.log(1 + EX.length / (DF[x] || 1)); }
+  function oneOff(a, b) { // ¿se parecen salvo una letra?
+    if (Math.abs(a.length - b.length) > 1) return false;
+    var i = 0, j = 0, d = 0;
+    while (i < a.length && j < b.length) {
+      if (a[i] === b[j]) { i++; j++; continue; }
+      if (++d > 1) return false;
+      if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; }
+    }
+    return d + (a.length - i) + (b.length - j) <= 1;
+  }
+  var WORDS = {};
+  FAQ.forEach(function (g) { g[1].forEach(function (q) { norm(q).trim().split(' ').forEach(function (w) { if (w.length >= 5) WORDS[w] = 1; }); }); });
+  var WLIST = Object.keys(WORDS);
+  function fix(w) { // corrige una palabra larga que no conocemos (una letra de diferencia)
+    if (w.length < 5 || WORDS[w] || STOPSET[w]) return w;
+    for (var i = 0; i < WLIST.length; i++) if (oneOff(w, WLIST[i])) return WLIST[i];
+    return w;
+  }
+  function fixText(s) { return norm(s).trim().split(' ').map(fix).join(' '); }
+  function faqMatch(raw) {
+    var q = {}, qw = 0;
+    stems(fixText(raw)).forEach(function (x) { if (!q[x]) { q[x] = 1; qw += idf(x); } });
+    if (!qw) return null;
+    var best = null, score = 0;
+    EX.forEach(function (e) {
+      var common = 0, ew = 0;
+      e.s.forEach(function (x) { var w = idf(x); ew += w; if (q[x]) common += w; });
+      if (!common) return;
+      var s = common / Math.sqrt(qw * ew);
+      if (s > score) { score = s; best = e.g; }
+    });
+    return best === null ? null : { g: FAQ[best], score: score };
+  }
+  /* En euskera e inglés se contesta en ese idioma; en portugués e italiano, en
+     castellano; en el resto de idiomas, en inglés (estas respuestas solo existen en 3) */
+  var FAQ_LANG = { es: 2, eu: 3, en: 4, pt: 2, it: 2 };
+  function faqReply(m) { return { text: m.g[FAQ_LANG[lang] || 4], next: ['como', 'avisos', 'contacto'] }; }
+
   function reply(item) { return { html: T().a[item.id], go: item.go, next: item.next }; }
 
   function answer(raw) {
     var t = norm(raw);
-    var best = null, score = 0;
+    var best = null, score = 0, hits = 0;
     KB.forEach(function (it) {
       var s = 0;
       it.k.forEach(function (k) { if (hit(t, norm(k).trim())) s += k.indexOf(' ') > -1 ? 2 : 1; });
       if (lang !== 'es') langKeys(it.id).forEach(function (k) { if (hit(t, k)) s += 1; });
+      var r = s;
       if (it.generic) s *= 0.3; // las respuestas generales ceden ante las concretas
-      if (s > score) { score = s; best = it; }
+      if (s > score) { score = s; best = it; hits = r; }
     });
     var short = t.trim().split(' ').length <= 4;
     if (short) {
@@ -77,7 +143,17 @@
       if (THANKS.some(function (k) { return word(t, k); })) return { text: T().ui.ty, next: ['piloto', 'contacto'] };
       if (BYE.some(function (k) { return word(t, k); })) return { text: T().ui.by };
     }
+    var fm = faqMatch(raw);
+    var own = lang === 'es' || lang === 'eu' || lang === 'en'; // idiomas con respuesta propia
+    var f = fm ? fm.score : 0;
+    // un tema de la web con dos o más palabras clave gana, salvo que la pregunta frecuente sea casi idéntica
+    if (!own && best && score > 0) return reply(best); // en los otros 12 idiomas, primero lo que tiene traducción
+    if (hits >= 2 && f < 0.75) return reply(best);
+    if (f >= (own ? 0.5 : 0.8)) return faqReply(fm);
+    // si el tema solo coincide por una palabra suelta, gana la pregunta frecuente parecida
+    if (own && f >= 0.3 && hits <= 1) return faqReply(fm);
     if (best && score > 0) return reply(best);
+    if (f >= 0.28) return faqReply(fm);
     return { text: T().ui.fb, next: ['que', 'precio', 'idiomas', 'contacto'] };
   }
 
