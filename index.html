@@ -297,37 +297,8 @@
             <p>Con la cámara abierta, enfoca el lugar. Aparece un personaje que te lo explica con un bocadillo, como en un cómic, en el idioma de tu familia.</p>
           </li>
         </ol>
-
-        <div class="ar-try">
-          <button class="btn btn--primary" id="arx-open" type="button"><span>Pruébalo con tu cámara</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
-          <p>Apunta a lo que tengas delante y el tambor mayor aparecerá en tu pantalla. La imagen no sale de tu dispositivo.</p>
-        </div>
       </div>
     </section>
-
-    <!-- Prueba de realidad aumentada en la web -->
-    <div class="arx" id="arx" role="dialog" aria-modal="true" aria-labelledby="arx-title" hidden>
-      <div class="arx__stage" id="arx-stage">
-        <video class="arx__video" id="arx-video" playsinline muted autoplay></video>
-        <img class="arx__photo" id="arx-photo" src="img/peine-del-viento.jpg" alt="" hidden>
-        <span class="arx__scan" aria-hidden="true"></span>
-        <div class="arx__actor" id="arx-actor">
-          <p class="arx__bubble" id="arx-bubble" aria-live="polite"></p>
-          <img class="arx__char" src="img/tambor-mayor.svg" alt="Tambor mayor de BATU" width="220" height="314" draggable="false">
-        </div>
-        <p class="arx__msg" id="arx-msg" role="status"></p>
-      </div>
-      <div class="arx__bar">
-        <h2 class="arx__title" id="arx-title">BATU · Realidad aumentada</h2>
-        <div class="arx__langs" id="arx-langs" role="group" aria-label="Idioma del personaje"></div>
-        <button class="arx__speak" id="arx-speak" type="button" aria-label="Escuchar">
-          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Escuchar</span>
-        </button>
-      </div>
-      <button class="arx__close" id="arx-close" type="button" aria-label="Cerrar">
-        <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-    </div>
 
     <!-- 7. PARA ENTIDADES -->
     <section class="section partners" id="entidades" aria-labelledby="ent-title">
@@ -649,7 +620,6 @@
   <script src="js/paises.js"></script>
   <script src="js/globo.js"></script>
   <script src="js/main.js"></script>
-  <script src="js/ar.js"></script>
   <script src="js/animaciones.js"></script>
 </body>
 </html>
