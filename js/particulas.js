@@ -99,8 +99,8 @@
 
   function onVisible(v) {
     visible = v;
-    if (v && !together) { together = true; t0 = 0; box.classList.add('is-on'); wake(); }
-    if (!v && together) { scatter(); box.classList.remove('is-on'); }
+    if (v && !together) { together = true; t0 = 0; box.classList.add('is-on'); clearTimeout(box._d); box._d = setTimeout(function () { box.classList.add('is-done'); }, 1400); wake(); }
+    if (!v && together) { scatter(); clearTimeout(box._d); box.classList.remove('is-on', 'is-done'); }
   }
 
   function init() {

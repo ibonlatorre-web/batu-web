@@ -1300,11 +1300,13 @@ a:focus-visible > .roll .roll__in, a:focus-visible > .roll::after,
 /* Eslogan: las palabras suben una a una cuando se forma el símbolo y se colorean al pasar el ratón */
 .outro__txt span { display: inline-block; cursor: default; opacity: 0; translate: 0 18px; transition: opacity .6s ease, translate .7s cubic-bezier(.3, 1.4, .5, 1), color .25s ease; }
 .outro.is-on .outro__txt span { opacity: 1; translate: 0 0; }
-.outro.is-on .outro__txt span:nth-child(1) { transition-delay: .9s, .9s, 0s; }
-.outro.is-on .outro__txt span:nth-child(2) { transition-delay: 1.05s, 1.05s, 0s; }
-.outro.is-on .outro__txt span:nth-child(3) { transition-delay: 1.2s, 1.2s, 0s; }
-.outro.is-on .outro__txt span:nth-child(4) { transition-delay: 1.35s, 1.35s, 0s; }
+.outro.is-on .outro__txt span:nth-child(1) { transition-delay: .3s, .3s, 0s; }
+.outro.is-on .outro__txt span:nth-child(2) { transition-delay: .4s, .4s, 0s; }
+.outro.is-on .outro__txt span:nth-child(3) { transition-delay: .5s, .5s, 0s; }
+.outro.is-on .outro__txt span:nth-child(4) { transition-delay: .6s, .6s, 0s; }
 .outro.is-on .outro__txt span:hover { translate: 0 -6px; transition-delay: 0s; }
+/* Ya colocadas, sin retraso: al quitar el ratón la palabra baja al momento */
+.outro.is-done .outro__txt span { transition-delay: 0s !important; transition-duration: .3s, .35s, .25s; }
 .outro__txt span:nth-child(1):hover { color: var(--yellow); }
 .outro__txt span:nth-child(2):hover { color: var(--lilac, #D4A1CA); }
 .outro__txt span:nth-child(3):hover { color: #F08A4B; }
