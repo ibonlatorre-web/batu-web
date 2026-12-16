@@ -1103,3 +1103,9 @@ a:focus-visible > .roll .roll__in, a:focus-visible > .roll::after,
 .bot__msg[lang="ur"] { font-family: "Noto Nastaliq Urdu", var(--font-ar); line-height: 1.9; }
 .bot__input:disabled { background: var(--paper); }
 .bot__send:disabled { opacity: .4; cursor: default; }
+
+/* Contacto: correo directo y campo trampa para robots */
+.contact__mail { margin-top: 24px; font-size: 17px; color: rgba(33, 26, 30, .85); }
+.contact__mail a { color: var(--ink, #211A1E); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.form__msg a { color: inherit; font-weight: 600; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

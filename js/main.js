@@ -153,10 +153,15 @@
     });
   }
 
-  /* ---------- Formulario de contacto (demo, sin servidor) ---------- */
+  /* ---------- Formulario de contacto ----------
+     La web no tiene servidor: FormSubmit (formsubmit.co) recibe el formulario
+     y lo reenvía al correo de BATU. La primera vez manda a ese correo un
+     mensaje para activarlo. */
+  var MAIL = 'contactobatu@gmail.com';
   var form = document.getElementById('form');
   if (form) {
     var msg = document.getElementById('form-msg');
+    var btn = form.querySelector('button[type="submit"]');
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var name = form.querySelector('#f-name');
@@ -179,10 +184,36 @@
         (errors[0] || ok).focus();
         return;
       }
+      if (form.querySelector('#f-web').value) return; // robot
 
-      msg.classList.add('is-ok');
-      msg.textContent = 'Gracias, ' + name.value.trim().split(' ')[0] + '. Te responderemos en tu correo.';
-      form.reset();
+      var first = name.value.trim().split(' ')[0];
+      var data = {
+        nombre: name.value.trim(),
+        email: email.value.trim(),
+        perfil: form.querySelector('#f-type').value,
+        mensaje: form.querySelector('#f-msg').value.trim() || '(sin mensaje)',
+        _subject: 'Web BATU · ' + form.querySelector('#f-type').value + ' · ' + name.value.trim(),
+        _replyto: email.value.trim(),
+        _template: 'table',
+        _captcha: 'false'
+      };
+      btn.disabled = true;
+      msg.textContent = 'Enviando…';
+      fetch('https://formsubmit.co/ajax/' + MAIL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      }).then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) !== 'true') throw j; }); })
+        .then(function () {
+          msg.className = 'form__msg is-ok';
+          msg.textContent = 'Gracias, ' + first + '. Te responderemos en tu correo.';
+          form.reset();
+        })
+        .catch(function () {
+          msg.className = 'form__msg is-error';
+          msg.innerHTML = 'No se ha podido enviar. Escríbenos a <a href="mailto:' + MAIL + '">' + MAIL + '</a>.';
+        })
+        .then(function () { btn.disabled = false; });
     });
   }
 })();

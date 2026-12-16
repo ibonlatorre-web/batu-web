@@ -20,7 +20,7 @@ es: { n: 'Castellano', ui: { hi: '¡Hola! Soy el asistente de BATU. 👋', ask: 
     privacidad: '<p>Tus datos y documentos se tratan con la <strong>máxima protección</strong>. BATU solo pregunta lo justo para ayudarte.</p>',
     cifras: '<p>En Euskadi viven <strong>330.451</strong> personas nacidas en el extranjero, el 14,8 % de la población (Eustat, 2026).</p>',
     equipo: '<p>BATU es un proyecto de <strong>Ikasenpresa</strong> creado por seis estudiantes de Ceinpro.</p>',
-    contacto: '<p>Escríbenos desde el <strong>formulario de contacto</strong> al final de la página. Te responden personas.</p>',
+    contacto: '<p>Escríbenos desde el <strong>formulario de contacto</strong> al final de la página. Te responden personas.</p><p>✉️ <a href="mailto:contactobatu@gmail.com">contactobatu@gmail.com</a></p>',
     urgencia: '<p><strong>Si es una emergencia, llama al 112.</strong> Es gratis, atiende las 24 horas y en varios idiomas.</p>'
   } },
 eu: { n: 'Euskara', ui: { hi: 'Kaixo! BATUren laguntzailea naiz. 👋', ask: 'Zer jakin nahi duzu? Aukeratu galdera bat edo idatzi zurea.', ph: 'Idatzi zure galdera…', st: 'Linean · berehala erantzuten du', fb: 'Ez dizut ulertu. 🤔 Probatu galdera hauetako batekin:', ty: 'Ez horregatik! Beste zalantzarik baduzu, hemen nago.', by: 'Agur! Eskerrik asko BATUra etortzeagatik. 👋', ft: 'Demoa · BATU taldeak prestatutako erantzunak', te: 'Zalantzak? Galdetu niri 👋', go: 'Ikusi webgunean', lang: 'Hizkuntza' },
@@ -42,7 +42,7 @@ eu: { n: 'Euskara', ui: { hi: 'Kaixo! BATUren laguntzailea naiz. 👋', ask: 'Ze
     privacidad: '<p>Zure datuak eta dokumentuak <strong>babes handienarekin</strong> tratatzen dira. BATUk laguntzeko behar duena baino ez du galdetzen.</p>',
     cifras: '<p>Euskadin atzerrian jaiotako <strong>330.451</strong> pertsona bizi dira, biztanleriaren % 14,8 (Eustat, 2026).</p>',
     equipo: '<p>BATU <strong>Ikasenpresa</strong> proiektu bat da, Ceinproko sei ikaslek sortua.</p>',
-    contacto: '<p>Idatzi iezaguzu orriaren amaierako <strong>harremanetarako formulariotik</strong>. Pertsonek erantzungo dizute.</p>',
+    contacto: '<p>Idatzi iezaguzu orriaren amaierako <strong>harremanetarako formulariotik</strong>. Pertsonek erantzungo dizute.</p><p>✉️ <a href="mailto:contactobatu@gmail.com">contactobatu@gmail.com</a></p>',
     urgencia: '<p><strong>Larrialdi bat bada, deitu 112ra.</strong> Doakoa da, 24 orduz eta hainbat hizkuntzatan.</p>'
   } },
 ar: { n: 'العربية', dir: 'rtl', ui: { hi: 'مرحبًا! أنا مساعد BATU. 👋', ask: 'ماذا تريد أن تعرف؟ اختر سؤالًا أو اكتب سؤالك.', ph: 'اكتب سؤالك…', st: 'متصل · يرد فورًا', fb: 'لم أفهم. 🤔 جرّب أحد هذه الأسئلة:', ty: 'عفوًا! إذا كان لديك سؤال آخر، أنا هنا.', by: 'مع السلامة! شكرًا لزيارتك BATU. 👋', ft: 'عرض تجريبي · إجابات أعدّها فريق BATU', te: 'لديك سؤال؟ اسألني 👋', go: 'شاهده في الموقع', lang: 'اللغة' },
@@ -64,7 +64,7 @@ ar: { n: 'العربية', dir: 'rtl', ui: { hi: 'مرحبًا! أنا مساع�
     privacidad: '<p>تُعامل بياناتك ووثائقك <strong>بأقصى درجات الحماية</strong>. لا يسأل BATU إلا ما يحتاجه لمساعدتك.</p>',
     cifras: '<p>يعيش في إقليم الباسك <strong>330.451</strong> شخصًا مولودًا في الخارج، أي 14,8 % من السكان (Eustat، 2026).</p>',
     equipo: '<p>BATU مشروع من <strong>Ikasenpresa</strong> أنشأه ستة طلاب من Ceinpro.</p>',
-    contacto: '<p>اكتب لنا عبر <strong>نموذج الاتصال</strong> في أسفل الصفحة. سيرد عليك أشخاص حقيقيون.</p>',
+    contacto: '<p>اكتب لنا عبر <strong>نموذج الاتصال</strong> في أسفل الصفحة. سيرد عليك أشخاص حقيقيون.</p><p>✉️ <a href="mailto:contactobatu@gmail.com">contactobatu@gmail.com</a></p>',
     urgencia: '<p><strong>في حالة الطوارئ، اتصل بالرقم 112.</strong> مجاني، يعمل 24 ساعة وبعدة لغات.</p>'
   } },
 ro: { n: 'Română', ui: { hi: 'Bună! Sunt asistentul BATU. 👋', ask: 'Ce vrei să afli? Alege o întrebare sau scrie-o pe a ta.', ph: 'Scrie întrebarea ta…', st: 'Online · răspunde imediat', fb: 'Nu am înțeles. 🤔 Încearcă una dintre aceste întrebări:', ty: 'Cu plăcere! Dacă mai ai o întrebare, sunt aici.', by: 'La revedere! Mulțumim că ai trecut pe la BATU. 👋', ft: 'Demo · răspunsuri pregătite de echipa BATU', te: 'Ai întrebări? Întreabă-mă 👋', go: 'Vezi pe site', lang: 'Limba' },
@@ -86,7 +86,7 @@ ro: { n: 'Română', ui: { hi: 'Bună! Sunt asistentul BATU. 👋', ask: 'Ce vre
     privacidad: '<p>Datele și documentele tale sunt tratate cu <strong>protecție maximă</strong>. BATU întreabă doar strictul necesar ca să te ajute.</p>',
     cifras: '<p>În Țara Bascilor trăiesc <strong>330.451</strong> de persoane născute în străinătate, 14,8 % din populație (Eustat, 2026).</p>',
     equipo: '<p>BATU este un proiect <strong>Ikasenpresa</strong> creat de șase elevi de la Ceinpro.</p>',
-    contacto: '<p>Scrie-ne din <strong>formularul de contact</strong> de la finalul paginii. Îți răspund oameni.</p>',
+    contacto: '<p>Scrie-ne din <strong>formularul de contact</strong> de la finalul paginii. Îți răspund oameni.</p><p>✉️ <a href="mailto:contactobatu@gmail.com">contactobatu@gmail.com</a></p>',
     urgencia: '<p><strong>Dacă este o urgență, sună la 112.</strong> Este gratuit, non-stop și în mai multe limbi.</p>'
   } },
 fr: { n: 'Français', ui: { hi: 'Bonjour ! Je suis l’assistant de BATU. 👋', ask: 'Que veux-tu savoir ? Choisis une question ou écris la tienne.', ph: 'Écris ta question…', st: 'En ligne · répond tout de suite', fb: 'Je n’ai pas compris. 🤔 Essaie l’une de ces questions :', ty: 'Avec plaisir ! Si tu as une autre question, je suis là.', by: 'Au revoir ! Merci d’être passé sur BATU. 👋', ft: 'Démo · réponses préparées par l’équipe BATU', te: 'Une question ? Demande-moi 👋', go: 'Voir sur le site', lang: 'Langue' },
@@ -108,7 +108,7 @@ fr: { n: 'Français', ui: { hi: 'Bonjour ! Je suis l’assistant de BATU. 👋',
     privacidad: '<p>Tes données et documents sont traités avec la <strong>plus grande protection</strong>. BATU ne demande que le nécessaire pour t’aider.</p>',
     cifras: '<p>Au Pays basque vivent <strong>330 451</strong> personnes nées à l’étranger, soit 14,8 % de la population (Eustat, 2026).</p>',
     equipo: '<p>BATU est un projet <strong>Ikasenpresa</strong> créé par six élèves de Ceinpro.</p>',
-    contacto: '<p>Écris-nous depuis le <strong>formulaire de contact</strong> en bas de la page. Ce sont des personnes qui te répondent.</p>',
+    contacto: '<p>Écris-nous depuis le <strong>formulaire de contact</strong> en bas de la page. Ce sont des personnes qui te répondent.</p><p>✉️ <a href="mailto:contactobatu@gmail.com">contactobatu@gmail.com</a></p>',
     urgencia: '<p><strong>En cas d’urgence, appelle le 112.</strong> C’est gratuit, 24 h/24 et en plusieurs langues.</p>'
   } },
 en: { n: 'English', ui: { hi: 'Hi! I’m the BATU assistant. 👋', ask: 'What would you like to know? Pick a question or type your own.', ph: 'Type your question…', st: 'Online · replies instantly', fb: 'I didn’t get that. 🤔 Try one of these questions:', ty: 'You’re welcome! If you have another question, I’m here.', by: 'Bye! Thanks for visiting BATU. 👋', ft: 'Demo · answers prepared by the BATU team', te: 'Questions? Ask me 👋', go: 'See it on the site', lang: 'Language' },
@@ -130,7 +130,7 @@ en: { n: 'English', ui: { hi: 'Hi! I’m the BATU assistant. 👋', ask: 'What w
     privacidad: '<p>Your data and documents are handled with the <strong>highest protection</strong>. BATU only asks what it needs to help you.</p>',
     cifras: '<p><strong>330,451</strong> people born abroad live in the Basque Country, 14.8% of the population (Eustat, 2026).</p>',
     equipo: '<p>BATU is an <strong>Ikasenpresa</strong> project created by six Ceinpro students.</p>',
-    contacto: '<p>Write to us using the <strong>contact form</strong> at the bottom of the page. Real people will answer.</p>',
+    contacto: '<p>Write to us using the <strong>contact form</strong> at the bottom of the page. Real people will answer.</p><p>✉️ <a href="mailto:contactobatu@gmail.com">contactobatu@gmail.com</a></p>',
     urgencia: '<p><strong>In an emergency, call 112.</strong> It’s free, 24/7 and available in several languages.</p>'
   } },
 pt: { n: 'Português', ui: { hi: 'Olá! Sou o assistente da BATU. 👋', ask: 'O que queres saber? Escolhe uma pergunta ou escreve a tua.', ph: 'Escreve a tua pergunta…', st: 'Online · responde na hora', fb: 'Não percebi. 🤔 Experimenta uma destas perguntas:', ty: 'De nada! Se tiveres outra dúvida, estou aqui.', by: 'Tchau! Obrigado por visitares a BATU. 👋', ft: 'Demo · respostas preparadas pela equipa BATU', te: 'Dúvidas? Pergunta-me 👋', go: 'Ver no site', lang: 'Idioma' },
@@ -152,7 +152,7 @@ pt: { n: 'Português', ui: { hi: 'Olá! Sou o assistente da BATU. 👋', ask: 'O
     privacidad: '<p>Os teus dados e documentos são tratados com a <strong>máxima proteção</strong>. A BATU só pergunta o necessário para te ajudar.</p>',
     cifras: '<p>No País Basco vivem <strong>330.451</strong> pessoas nascidas no estrangeiro, 14,8 % da população (Eustat, 2026).</p>',
     equipo: '<p>A BATU é um projeto <strong>Ikasenpresa</strong> criado por seis estudantes do Ceinpro.</p>',
-    contacto: '<p>Escreve-nos pelo <strong>formulário de contacto</strong> no fim da página. Respondem-te pessoas.</p>',
+    contacto: '<p>Escreve-nos pelo <strong>formulário de contacto</strong> no fim da página. Respondem-te pessoas.</p><p>✉️ <a href="mailto:contactobatu@gmail.com">contactobatu@gmail.com</a></p>',
     urgencia: '<p><strong>Em caso de emergência, liga para o 112.</strong> É grátis, 24 horas e em vários idiomas.</p>'
   } },
 ur: { n: 'اردو', dir: 'rtl', ui: { hi: 'السلام علیکم! میں BATU کا معاون ہوں۔ 👋', ask: 'آپ کیا جاننا چاہتے ہیں؟ کوئی سوال چنیں یا اپنا سوال لکھیں۔', ph: 'اپنا سوال لکھیں…', st: 'آن لائن · فوراً جواب دیتا ہے', fb: 'میں سمجھ نہیں سکا۔ 🤔 ان میں سے کوئی سوال آزمائیں:', ty: 'کوئی بات نہیں! اگر کوئی اور سوال ہو تو میں یہاں ہوں۔', by: 'خدا حافظ! BATU پر آنے کا شکریہ۔ 👋', ft: 'ڈیمو · جوابات BATU ٹیم نے تیار کیے ہیں', te: 'کوئی سوال؟ مجھ سے پوچھیں 👋', go: 'ویب سائٹ پر دیکھیں', lang: 'زبان' },
@@ -174,7 +174,7 @@ ur: { n: 'اردو', dir: 'rtl', ui: { hi: 'السلام علیکم! میں BATU
     privacidad: '<p>آپ کا ڈیٹا اور دستاویزات <strong>مکمل حفاظت</strong> کے ساتھ رکھے جاتے ہیں۔ BATU صرف وہی پوچھتی ہے جو مدد کے لیے ضروری ہو۔</p>',
     cifras: '<p>باسک ملک میں بیرونِ ملک پیدا ہونے والے <strong>330,451</strong> افراد رہتے ہیں، یعنی آبادی کا 14.8% (Eustat، 2026)۔</p>',
     equipo: '<p>BATU ایک <strong>Ikasenpresa</strong> منصوبہ ہے جسے Ceinpro کے چھ طلبہ نے بنایا ہے۔</p>',
-    contacto: '<p>صفحے کے آخر میں <strong>رابطہ فارم</strong> سے ہمیں لکھیں۔ آپ کو انسان جواب دیں گے۔</p>',
+    contacto: '<p>صفحے کے آخر میں <strong>رابطہ فارم</strong> سے ہمیں لکھیں۔ آپ کو انسان جواب دیں گے۔</p><p>✉️ <a href="mailto:contactobatu@gmail.com">contactobatu@gmail.com</a></p>',
     urgencia: '<p><strong>ایمرجنسی میں 112 پر کال کریں۔</strong> یہ مفت ہے، 24 گھنٹے اور کئی زبانوں میں۔</p>'
   } },
 zh: { n: '中文', ui: { hi: '你好！我是 BATU 助手。👋', ask: '你想了解什么？选择一个问题或输入你的问题。', ph: '输入你的问题…', st: '在线 · 即时回复', fb: '我没听懂。🤔 试试下面这些问题：', ty: '不客气！如果还有问题，我随时在。', by: '再见！感谢访问 BATU。👋', ft: '演示 · 回答由 BATU 团队准备', te: '有疑问？问我吧 👋', go: '在网站上查看', lang: '语言' },
@@ -196,7 +196,7 @@ zh: { n: '中文', ui: { hi: '你好！我是 BATU 助手。👋', ask: '你想�
     privacidad: '<p>你的数据和文件会得到<strong>最严格的保护</strong>。BATU 只询问帮助你所必需的信息。</p>',
     cifras: '<p>巴斯克地区有 <strong>330,451</strong> 名出生在国外的居民，占人口的 14.8%（Eustat，2026）。</p>',
     equipo: '<p>BATU 是一个 <strong>Ikasenpresa</strong> 项目，由 Ceinpro 的六名学生创建。</p>',
-    contacto: '<p>请通过页面底部的<strong>联系表单</strong>给我们写信，会有真人回复你。</p>',
+    contacto: '<p>请通过页面底部的<strong>联系表单</strong>给我们写信，会有真人回复你。</p><p>✉️ <a href="mailto:contactobatu@gmail.com">contactobatu@gmail.com</a></p>',
     urgencia: '<p><strong>紧急情况请拨打 112。</strong>免费、24 小时、多种语言服务。</p>'
   } },
 ru: { n: 'Русский', ui: { hi: 'Привет! Я помощник BATU. 👋', ask: 'Что вы хотите узнать? Выберите вопрос или напишите свой.', ph: 'Напишите вопрос…', st: 'В сети · отвечает сразу', fb: 'Я не понял. 🤔 Попробуйте один из этих вопросов:', ty: 'Пожалуйста! Если появится ещё вопрос, я здесь.', by: 'До свидания! Спасибо, что заглянули в BATU. 👋', ft: 'Демо · ответы подготовлены командой BATU', te: 'Есть вопросы? Спросите меня 👋', go: 'Посмотреть на сайте', lang: 'Язык' },
@@ -218,7 +218,7 @@ ru: { n: 'Русский', ui: { hi: 'Привет! Я помощник BATU. �
     privacidad: '<p>Ваши данные и документы находятся под <strong>максимальной защитой</strong>. BATU спрашивает только то, что нужно для помощи.</p>',
     cifras: '<p>В Стране Басков живут <strong>330 451</strong> человек, родившихся за рубежом, — 14,8 % населения (Eustat, 2026).</p>',
     equipo: '<p>BATU — проект <strong>Ikasenpresa</strong>, созданный шестью студентами Ceinpro.</p>',
-    contacto: '<p>Напишите нам через <strong>форму обратной связи</strong> внизу страницы. Ответят живые люди.</p>',
+    contacto: '<p>Напишите нам через <strong>форму обратной связи</strong> внизу страницы. Ответят живые люди.</p><p>✉️ <a href="mailto:contactobatu@gmail.com">contactobatu@gmail.com</a></p>',
     urgencia: '<p><strong>В экстренной ситуации звоните 112.</strong> Бесплатно, круглосуточно и на нескольких языках.</p>'
   } },
 uk: { n: 'Українська', ui: { hi: 'Привіт! Я помічник BATU. 👋', ask: 'Що ви хочете дізнатися? Оберіть питання або напишіть своє.', ph: 'Напишіть питання…', st: 'Онлайн · відповідає одразу', fb: 'Я не зрозумів. 🤔 Спробуйте одне з цих питань:', ty: 'Будь ласка! Якщо буде ще питання, я тут.', by: 'До побачення! Дякуємо, що завітали до BATU. 👋', ft: 'Демо · відповіді підготувала команда BATU', te: 'Є питання? Запитайте мене 👋', go: 'Переглянути на сайті', lang: 'Мова' },
@@ -240,7 +240,7 @@ uk: { n: 'Українська', ui: { hi: 'Привіт! Я помічник BA
     privacidad: '<p>Ваші дані та документи під <strong>максимальним захистом</strong>. BATU запитує лише те, що потрібно для допомоги.</p>',
     cifras: '<p>У Країні Басків живуть <strong>330 451</strong> людина, народжена за кордоном, — 14,8 % населення (Eustat, 2026).</p>',
     equipo: '<p>BATU — проєкт <strong>Ikasenpresa</strong>, створений шістьма студентами Ceinpro.</p>',
-    contacto: '<p>Напишіть нам через <strong>форму зворотного зв’язку</strong> внизу сторінки. Відповідатимуть люди.</p>',
+    contacto: '<p>Напишіть нам через <strong>форму зворотного зв’язку</strong> внизу сторінки. Відповідатимуть люди.</p><p>✉️ <a href="mailto:contactobatu@gmail.com">contactobatu@gmail.com</a></p>',
     urgencia: '<p><strong>У разі надзвичайної ситуації телефонуйте 112.</strong> Безкоштовно, цілодобово й кількома мовами.</p>'
   } },
 ka: { n: 'ქართული', ui: { hi: 'გამარჯობა! მე ვარ BATU-ს ასისტენტი. 👋', ask: 'რისი გაგება გსურთ? აირჩიეთ კითხვა ან დაწერეთ თქვენი.', ph: 'დაწერეთ კითხვა…', st: 'ონლაინ · პასუხობს მაშინვე', fb: 'ვერ გავიგე. 🤔 სცადეთ ერთ-ერთი ეს კითხვა:', ty: 'არაფრის! სხვა კითხვა თუ გაქვთ, აქ ვარ.', by: 'ნახვამდის! მადლობა, რომ ეწვიეთ BATU-ს. 👋', ft: 'დემო · პასუხები მოამზადა BATU-ს გუნდმა', te: 'კითხვა გაქვთ? მკითხეთ 👋', go: 'ნახეთ საიტზე', lang: 'ენა' },
@@ -262,7 +262,7 @@ ka: { n: 'ქართული', ui: { hi: 'გამარჯობა! მე
     privacidad: '<p>თქვენი მონაცემები და დოკუმენტები <strong>მაქსიმალურად დაცულია</strong>. BATU მხოლოდ იმას გეკითხებათ, რაც დასახმარებლად სჭირდება.</p>',
     cifras: '<p>ბასკეთში ცხოვრობს საზღვარგარეთ დაბადებული <strong>330 451</strong> ადამიანი, მოსახლეობის 14,8 % (Eustat, 2026).</p>',
     equipo: '<p>BATU არის <strong>Ikasenpresa</strong>-ს პროექტი, რომელიც Ceinpro-ს ექვსმა სტუდენტმა შექმნა.</p>',
-    contacto: '<p>მოგვწერეთ გვერდის ბოლოში არსებული <strong>საკონტაქტო ფორმით</strong>. გიპასუხებენ ადამიანები.</p>',
+    contacto: '<p>მოგვწერეთ გვერდის ბოლოში არსებული <strong>საკონტაქტო ფორმით</strong>. გიპასუხებენ ადამიანები.</p><p>✉️ <a href="mailto:contactobatu@gmail.com">contactobatu@gmail.com</a></p>',
     urgencia: '<p><strong>გადაუდებელ შემთხვევაში დარეკეთ 112-ზე.</strong> უფასოა, 24 საათი და რამდენიმე ენაზე.</p>'
   } },
 bg: { n: 'Български', ui: { hi: 'Здравейте! Аз съм асистентът на BATU. 👋', ask: 'Какво искате да научите? Изберете въпрос или напишете свой.', ph: 'Напишете въпроса си…', st: 'На линия · отговаря веднага', fb: 'Не разбрах. 🤔 Опитайте с някой от тези въпроси:', ty: 'Моля! Ако имате друг въпрос, тук съм.', by: 'Довиждане! Благодарим, че посетихте BATU. 👋', ft: 'Демо · отговорите са подготвени от екипа на BATU', te: 'Въпроси? Попитайте ме 👋', go: 'Вижте в сайта', lang: 'Език' },
@@ -284,7 +284,7 @@ bg: { n: 'Български', ui: { hi: 'Здравейте! Аз съм аси
     privacidad: '<p>Вашите данни и документи са под <strong>максимална защита</strong>. BATU пита само това, което е нужно, за да ви помогне.</p>',
     cifras: '<p>В Страната на баските живеят <strong>330 451</strong> души, родени в чужбина — 14,8 % от населението (Eustat, 2026).</p>',
     equipo: '<p>BATU е проект на <strong>Ikasenpresa</strong>, създаден от шестима ученици от Ceinpro.</p>',
-    contacto: '<p>Пишете ни чрез <strong>формата за контакт</strong> в края на страницата. Ще ви отговорят хора.</p>',
+    contacto: '<p>Пишете ни чрез <strong>формата за контакт</strong> в края на страницата. Ще ви отговорят хора.</p><p>✉️ <a href="mailto:contactobatu@gmail.com">contactobatu@gmail.com</a></p>',
     urgencia: '<p><strong>При спешен случай се обадете на 112.</strong> Безплатно е, денонощно и на няколко езика.</p>'
   } },
 it: { n: 'Italiano', ui: { hi: 'Ciao! Sono l’assistente di BATU. 👋', ask: 'Cosa vuoi sapere? Scegli una domanda o scrivi la tua.', ph: 'Scrivi la tua domanda…', st: 'Online · risponde subito', fb: 'Non ho capito. 🤔 Prova con una di queste domande:', ty: 'Prego! Se hai un’altra domanda, sono qui.', by: 'Ciao! Grazie per aver visitato BATU. 👋', ft: 'Demo · risposte preparate dal team di BATU', te: 'Dubbi? Chiedimi 👋', go: 'Vedi sul sito', lang: 'Lingua' },
@@ -306,7 +306,7 @@ it: { n: 'Italiano', ui: { hi: 'Ciao! Sono l’assistente di BATU. 👋', ask: '
     privacidad: '<p>I tuoi dati e documenti sono trattati con la <strong>massima protezione</strong>. BATU chiede solo il necessario per aiutarti.</p>',
     cifras: '<p>Nei Paesi Baschi vivono <strong>330.451</strong> persone nate all’estero, il 14,8 % della popolazione (Eustat, 2026).</p>',
     equipo: '<p>BATU è un progetto <strong>Ikasenpresa</strong> creato da sei studenti del Ceinpro.</p>',
-    contacto: '<p>Scrivici dal <strong>modulo di contatto</strong> in fondo alla pagina. Ti rispondono persone vere.</p>',
+    contacto: '<p>Scrivici dal <strong>modulo di contatto</strong> in fondo alla pagina. Ti rispondono persone vere.</p><p>✉️ <a href="mailto:contactobatu@gmail.com">contactobatu@gmail.com</a></p>',
     urgencia: '<p><strong>In caso di emergenza, chiama il 112.</strong> È gratuito, 24 ore su 24 e in più lingue.</p>'
   } },
 wo: { n: 'Wolof', ui: { hi: 'Salaam aleekum! Maa ngi di ndimbalkat BATU. 👋', ask: 'Lan nga bëgg xam? Tànnal benn laaj walla bindal sa laaj.', ph: 'Bindal sa laaj…', st: 'Mi ngi fi · tontu ci saa si', fb: 'Dégguma ko. 🤔 Jéemal benn ci laaj yii:', ty: 'Amul solo! Bu nga amee beneen laaj, maa ngi fi.', by: 'Ba beneen yoon! Jërëjëf ci seet BATU. 👋', ft: 'Demo · tontu yi, ekipu BATU moo leen waajal', te: 'Am nga laaj? Laaj ma 👋', go: 'Xool ko ci site bi', lang: 'Làkk' },
@@ -328,7 +328,7 @@ wo: { n: 'Wolof', ui: { hi: 'Salaam aleekum! Maa ngi di ndimbalkat BATU. 👋', 
     privacidad: '<p>Say xibaar ak say kayit, ñu ngi leen <strong>aar bu baax</strong>. BATU laajul lu dul li mu soxla ngir dimbali la.</p>',
     cifras: '<p>Ci Péyu Bask, <strong>330.451</strong> nit ñu juddoo bitim-réew ñoo fa dëkk, 14,8 % ci askan wi (Eustat, 2026).</p>',
     equipo: '<p>BATU projet <strong>Ikasenpresa</strong> la, juróom-benni ndongo yu Ceinpro ñoo ko sos.</p>',
-    contacto: '<p>Bindal nu ci <strong>formulaire contact</strong> bi ci suufu page bi. Nit ñoo lay tontu.</p>',
+    contacto: '<p>Bindal nu ci <strong>formulaire contact</strong> bi ci suufu page bi. Nit ñoo lay tontu.</p><p>✉️ <a href="mailto:contactobatu@gmail.com">contactobatu@gmail.com</a></p>',
     urgencia: '<p><strong>Bu dee jafe-jafe bu gaaw, wootal 112.</strong> Amul pay, 24 waxtu, te ci làkk yu bare.</p>'
   } }
 };
