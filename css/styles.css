@@ -1182,13 +1182,16 @@ a:focus-visible > .roll .roll__in, a:focus-visible > .roll::after,
 .phone > .cam { aspect-ratio: auto; }
 .phone__bezel { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0 !important; pointer-events: none; transform: translateZ(1px); z-index: 2; }
 .phone__layer {
-  position: absolute; left: 1.4%; right: 1.4%; top: .9%; bottom: .9%;
-  border-radius: 17% / 8.3%; corner-shape: squircle; pointer-events: none;
+  position: absolute; inset: 0; pointer-events: none;
+  /* recortada con la silueta exacta del iPhone, para que no asome por las esquinas */
+  -webkit-mask: url(../img/iphone-silueta.png) center / 100% 100% no-repeat;
+  mask: url(../img/iphone-silueta.png) center / 100% 100% no-repeat;
   background: linear-gradient(90deg, #8E9093, #D7D8DA 12%, #A9ABAE 50%, #D7D8DA 88%, #8E9093);
   transform: translateZ(calc(var(--z) * -1px));
 }
 .phone--black .phone__layer { background: linear-gradient(90deg, #1C1C1E, #4A4A4D 12%, #2C2C2E 50%, #4A4A4D 88%, #1C1C1E); }
-.phone__layer--back { background: #C9CACC; box-shadow: 30px 40px 60px -18px rgba(33, 26, 30, .5); }
+.phone__layer--back { background: #C9CACC; }
+.phone__shadow { position: absolute; left: 8%; right: 4%; top: 6%; bottom: 2%; border-radius: 18% / 9%; pointer-events: none; background: rgba(33, 26, 30, .45); filter: blur(26px); transform: translateZ(-14px) translate(18px, 26px); }
 .phone__glass {
   position: absolute; left: 5.333%; top: 2.5%; width: 89.333%; height: 95%; z-index: 3;
   border-radius: var(--scr-r); corner-shape: squircle; pointer-events: none;

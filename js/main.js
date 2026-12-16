@@ -347,6 +347,8 @@
       l.setAttribute('aria-hidden', 'true');
       frag.appendChild(l);
     }
+    var sh = document.createElement('i'); sh.className = 'phone__shadow'; sh.setAttribute('aria-hidden', 'true');
+    frag.insertBefore(sh, frag.firstChild);
     ph.insertBefore(frag, ph.firstChild);
     var bezel = document.createElement('img');
     bezel.className = 'phone__bezel'; bezel.alt = ''; bezel.setAttribute('aria-hidden', 'true');
