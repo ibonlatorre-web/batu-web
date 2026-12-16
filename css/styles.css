@@ -1136,3 +1136,22 @@ a:focus-visible > .roll .roll__in, a:focus-visible > .roll::after,
   .social__badge { width: 72px; height: 72px; border-radius: 22px; }
   .social__badge svg { width: 40px; height: 40px; }
 }
+
+/* ==========================================================
+   Esquinas continuas (squircle), como las de Apple.
+   La curva entra poco a poco en la esquina en vez de empezar de golpe.
+   Chrome y Edge 139+ lo dibujan; Safari y Firefox se quedan con la
+   esquina redondeada normal. Como el squircle se ve algo más cerrado,
+   los radios suben un poco. Los círculos, las píldoras y las manchas
+   del hero siguen redondos.
+   ========================================================== */
+@supports (corner-shape: squircle) {
+  :root { --r-ctrl: 14px; --r-card: 22px; --r-panel: 28px; }
+  *, *::before, *::after { corner-shape: squircle; }
+  .phone img, .screen img { border-radius: 44px; }
+  .ig-btn { border-radius: 24px; }
+  .ig-btn::after { border-radius: 32px; }
+  .aura, .aura::after, .aura__b,
+  .bot__avatar, .bot__chips button, .bot__dot, .bot__fab, .bot__fab::after, .bot__go,
+  .bot__status i, .bot__typing span, .btn__ripple, .cam__chip, .cam__shutter, .dot, .panel__dots i { corner-shape: round; }
+}
