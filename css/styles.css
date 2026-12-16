@@ -978,3 +978,98 @@ a:focus-visible > .roll .roll__in, a:focus-visible > .roll::after,
 }
 @media (max-width: 900px) { .aura { inset: -10%; } .aura__b { filter: blur(10px); } }
 .globe__tip, .globe__hint { z-index: 2; }
+
+/* ==========================================================
+   Asistente BATU (chatbot de demostración)
+   ========================================================== */
+.bot { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 150; font-family: var(--font); }
+.bot__ic { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Botón flotante: entra desde abajo con rebote y sale encogiéndose */
+.bot__fab { position: relative; display: grid; place-items: center; width: 62px; height: 62px; border: 0; border-radius: 50%;
+  background: var(--red); color: #fff; cursor: pointer; box-shadow: 0 10px 28px -8px rgba(218, 50, 70, .7), 0 2px 6px rgba(33, 26, 30, .18);
+  transform: translateY(140%) scale(.4) rotate(-20deg); opacity: 0; pointer-events: none;
+  transition: transform .3s cubic-bezier(.5, 0, .75, 0), opacity .2s ease .1s, background-color .2s var(--ease); }
+.bot__fab::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; } /* zona de toque más grande */
+.bot.is-shown .bot__fab { transform: none; opacity: 1; pointer-events: auto;
+  transition: transform .7s cubic-bezier(.3, 1.6, .5, 1), opacity .25s ease, background-color .2s var(--ease); }
+.bot__fab:hover { background: #C42A3D; }
+.bot__fab:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.bot__fab .bot__ic { position: absolute; width: 26px; height: 26px; transition: transform .35s cubic-bezier(.3, 1.4, .5, 1), opacity .2s ease; }
+.bot__ic--x { opacity: 0; transform: rotate(-90deg) scale(.5); }
+.bot.is-open .bot__ic--chat { opacity: 0; transform: rotate(90deg) scale(.5); }
+.bot.is-open .bot__ic--x { opacity: 1; transform: none; }
+/* Pulso suave mientras no se ha abierto nunca */
+.bot__dot { position: absolute; top: 4px; right: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--yellow); border: 2.5px solid #fff; }
+.bot.was-opened .bot__dot { display: none; }
+.bot.is-shown:not(.was-opened) .bot__fab { animation: bot-pulse 2.6s ease-out 1.2s infinite; }
+@keyframes bot-pulse { 0% { box-shadow: 0 10px 28px -8px rgba(218, 50, 70, .7), 0 0 0 0 rgba(218, 50, 70, .45); } 70%, 100% { box-shadow: 0 10px 28px -8px rgba(218, 50, 70, .7), 0 0 0 16px rgba(218, 50, 70, 0); } }
+
+/* Bocadillo de invitación */
+.bot__teaser { position: absolute; right: 74px; bottom: 12px; white-space: nowrap; padding: 10px 14px; border-radius: 14px 14px 4px 14px;
+  background: #fff; color: var(--ink); font-size: 14px; font-weight: 600; box-shadow: 0 8px 24px -10px rgba(33, 26, 30, .35), 0 0 0 1px var(--line);
+  opacity: 0; transform: translateX(10px) scale(.9); transform-origin: right center; pointer-events: none; transition: opacity .25s ease, transform .35s var(--ease); }
+.bot__teaser.is-on { opacity: 1; transform: none; }
+
+/* Panel del chat */
+.bot__panel { position: absolute; right: 0; bottom: 78px; width: min(380px, calc(100vw - 32px)); height: min(580px, calc(100svh - 120px));
+  display: flex; flex-direction: column; background: #fff; border-radius: 22px; overflow: hidden;
+  box-shadow: 0 30px 70px -20px rgba(33, 26, 30, .45), 0 0 0 1px rgba(33, 26, 30, .06);
+  transform-origin: calc(100% - 31px) calc(100% + 40px); opacity: 0; transform: scale(.6) translateY(20px);
+  transition: opacity .2s ease, transform .25s cubic-bezier(.5, 0, .75, 0); }
+.bot__panel[hidden] { display: none; }
+.bot.is-open .bot__panel { opacity: 1; transform: none; transition: opacity .2s ease, transform .45s cubic-bezier(.3, 1.3, .5, 1); }
+
+.bot__head { display: flex; align-items: center; gap: 12px; padding: 14px 14px 14px 16px; background: var(--ink); color: #fff; }
+.bot__avatar { display: grid; place-items: center; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--red); }
+.bot__avatar img { width: 22px; height: auto; }
+.bot__name { font-size: 16px; font-weight: 700; line-height: 1.2; }
+.bot__status { display: flex; align-items: center; gap: 6px; font-size: 12.5px; color: rgba(255, 255, 255, .7); }
+.bot__status i { width: 8px; height: 8px; border-radius: 50%; background: #5BD18B; box-shadow: 0 0 0 3px rgba(91, 209, 139, .25); }
+.bot__close { margin-left: auto; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 10px; background: transparent; color: #fff; cursor: pointer; }
+.bot__close:hover { background: rgba(255, 255, 255, .1); }
+
+.bot__log { flex: 1; overflow-y: auto; padding: 16px 14px 8px; background: var(--paper); display: flex; flex-direction: column; gap: 10px; overscroll-behavior: contain; }
+.bot__msg { max-width: 86%; padding: 10px 13px; font-size: 14.5px; line-height: 1.45; border-radius: 16px; animation: bot-in .35s var(--ease) both; }
+.bot__msg p + p, .bot__msg p + ol, .bot__msg p + ul, .bot__msg ol + p, .bot__msg ul + p { margin-top: 6px; }
+.bot__msg ol, .bot__msg ul { padding-left: 18px; margin: 4px 0 0; }
+.bot__msg ul { list-style: disc; } .bot__msg ol { list-style: decimal; }
+.bot__msg li + li { margin-top: 3px; }
+.bot__msg--bot { align-self: flex-start; background: #fff; color: var(--ink); border-bottom-left-radius: 5px; box-shadow: 0 1px 2px rgba(33, 26, 30, .06); }
+.bot__msg--me { align-self: flex-end; background: var(--red); color: #fff; border-bottom-right-radius: 5px; }
+.bot__msg strong { font-weight: 700; }
+.bot__msg em { color: var(--ink-3); }
+@keyframes bot-in { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }
+.bot__go { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 7px 12px; border-radius: 999px; background: var(--paper);
+  color: var(--ink); font-size: 13.5px; font-weight: 600; text-decoration: none; border: 1px solid var(--line-strong); transition: border-color .2s var(--ease); }
+.bot__go:hover { border-color: var(--ink); }
+.bot__go .bot__ic { width: 16px; height: 16px; transition: translate .2s var(--ease); }
+.bot__go:hover .bot__ic { translate: 3px 0; }
+
+/* Escribiendo… */
+.bot__typing { display: flex; gap: 4px; padding: 13px 14px; }
+.bot__typing span { width: 7px; height: 7px; border-radius: 50%; background: #B9AFB4; animation: bot-dots 1.1s ease-in-out infinite; }
+.bot__typing span:nth-child(2) { animation-delay: .15s; }
+.bot__typing span:nth-child(3) { animation-delay: .3s; }
+@keyframes bot-dots { 0%, 60%, 100% { transform: translateY(0); opacity: .5; } 30% { transform: translateY(-4px); opacity: 1; } }
+
+.bot__chips { display: flex; gap: 6px; flex-wrap: wrap; padding: 4px 14px 10px; background: var(--paper); }
+.bot__chips:empty { display: none; }
+.bot__chips button { padding: 8px 12px; min-height: 36px; border-radius: 999px; border: 1.5px solid var(--red); background: #fff; color: var(--red);
+  font-size: 13.5px; font-weight: 600; cursor: pointer; animation: bot-in .3s var(--ease) both; transition: background-color .2s var(--ease), color .2s var(--ease); }
+.bot__chips button:nth-child(2) { animation-delay: .05s; } .bot__chips button:nth-child(3) { animation-delay: .1s; }
+.bot__chips button:nth-child(4) { animation-delay: .15s; } .bot__chips button:nth-child(5) { animation-delay: .2s; } .bot__chips button:nth-child(6) { animation-delay: .25s; }
+.bot__chips button:hover { background: var(--red); color: #fff; }
+
+.bot__form { display: flex; gap: 8px; padding: 10px 12px; border-top: 1px solid var(--line); background: #fff; }
+.bot__input { flex: 1; min-width: 0; height: 44px; padding: 0 14px; border: 1.5px solid var(--line-strong); border-radius: 12px; font-size: 16px; background: #fff; }
+.bot__input:focus { outline: none; border-color: var(--ink); }
+.bot__send { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 12px; background: var(--red); color: #fff; cursor: pointer; }
+.bot__send:hover { background: #C42A3D; }
+.bot__foot { padding: 0 14px 10px; background: #fff; font-size: 11.5px; color: var(--ink-3); text-align: center; }
+
+@media (max-width: 640px) {
+  .bot { right: 14px; bottom: 14px; }
+  .bot__panel { position: fixed; left: 8px; right: 8px; bottom: 88px; width: auto; height: min(70svh, 560px); transform-origin: calc(100% - 37px) calc(100% + 40px); }
+  .bot__teaser { display: none; }
+}
