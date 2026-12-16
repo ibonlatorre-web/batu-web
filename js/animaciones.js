@@ -171,7 +171,7 @@
 
 
   /* ---------- 11. Móviles con inclinación 3D al pasar el ratón ---------- */
-  var tilts = document.querySelectorAll('.phone, .panel, .notice');
+  var tilts = document.querySelectorAll('.panel, .notice');
   Array.prototype.forEach.call(tilts, function (el) {
     el.classList.add('tilt');
     var host = el.parentNode;

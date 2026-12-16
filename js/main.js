@@ -330,3 +330,49 @@
   });
   hero.addEventListener('pointerleave', function () { tx = 0; ty = 0; go(); });
 })();
+
+/* Móviles en 3D: añade grosor, botones, isla dinámica y cristal, y los gira
+   con el ratón. Se mueven aunque el sistema pida reducir animaciones:
+   es un giro suave que solo sigue al cursor. */
+(function () {
+  var phones = document.querySelectorAll('.phone');
+  var fine = window.matchMedia('(pointer: fine)').matches;
+  var DEPTH = 9;
+  Array.prototype.forEach.call(phones, function (ph) {
+    var frag = document.createDocumentFragment();
+    for (var i = DEPTH; i >= 1; i--) {
+      var l = document.createElement('i');
+      l.className = 'phone__layer' + (i === DEPTH ? ' phone__layer--back' : '');
+      l.style.setProperty('--z', i);
+      l.setAttribute('aria-hidden', 'true');
+      frag.appendChild(l);
+    }
+    ['power', 'action', 'vol1', 'vol2'].forEach(function (b) {
+      var e = document.createElement('i'); e.className = 'phone__btn phone__btn--' + b; e.setAttribute('aria-hidden', 'true'); frag.appendChild(e);
+    });
+    ph.insertBefore(frag, ph.firstChild);
+    var island = document.createElement('i'); island.className = 'phone__island'; island.setAttribute('aria-hidden', 'true');
+    var glass = document.createElement('i'); glass.className = 'phone__glass'; glass.setAttribute('aria-hidden', 'true');
+    ph.appendChild(island); ph.appendChild(glass);
+
+    if (!fine) return;
+    var host = ph.closest('.ar__step') || ph.parentNode;
+    var idle;
+    host.addEventListener('pointermove', function (e) {
+      var r = ph.getBoundingClientRect();
+      var x = Math.max(-0.7, Math.min(0.7, (e.clientX - r.left) / r.width - 0.5));
+      var y = Math.max(-0.7, Math.min(0.7, (e.clientY - r.top) / r.height - 0.5));
+      ph.classList.add('is-moving');
+      clearTimeout(idle); idle = setTimeout(function () { ph.classList.remove('is-moving'); }, 200);
+      ph.style.setProperty('--ry', (x * 34).toFixed(2) + 'deg');
+      ph.style.setProperty('--rx', (-y * 16).toFixed(2) + 'deg');
+      ph.style.setProperty('--gx', ((x + 0.5) * 100).toFixed(1) + '%');
+      ph.style.setProperty('--gy', ((y + 0.5) * 100).toFixed(1) + '%');
+      ph.style.setProperty('--sheen', (70 - x * 60).toFixed(1) + '%');
+    });
+    host.addEventListener('pointerleave', function () {
+      ph.classList.remove('is-moving');
+      ['--ry', '--rx', '--gx', '--gy', '--sheen'].forEach(function (k) { ph.style.removeProperty(k); });
+    });
+  });
+})();
