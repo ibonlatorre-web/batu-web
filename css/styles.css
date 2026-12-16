@@ -1152,56 +1152,49 @@ a:focus-visible > .roll .roll__in, a:focus-visible > .roll::after,
   .ig-btn::after { border-radius: 32px; }
   .aura, .aura::after, .aura__b,
   .bot__avatar, .bot__chips button, .bot__dot, .bot__fab, .bot__fab::after, .bot__go,
-  .bot__status i, .bot__typing span, .btn__ripple, .phone__island, .cam__chip, .cam__shutter, .dot, .panel__dots i { corner-shape: round; }
+  .bot__status i, .bot__typing span, .btn__ripple, .cam__chip, .cam__shutter, .dot, .panel__dots i { corner-shape: round; }
 }
 
 /* ==========================================================
-   Móviles en 3D: maqueta tipo iPhone hecha con CSS.
-   Marco de titanio, grosor (capas en profundidad), botones laterales,
-   isla dinámica y reflejo del cristal. Reposan girados y siguen al ratón.
-   Las capas, la isla y los botones los añade js/main.js.
+   Móviles: marco oficial de iPhone 18 Pro (Apple Design Resources,
+   «Product Bezels») con la captura de BATU dentro del hueco de la
+   pantalla. Debajo, unas capas dan grosor al girar; encima, un reflejo
+   en el cristal. Reposa girado y sigue al ratón (js/main.js).
+   Medidas del PNG original (1350 × 2760): pantalla en x 72–1278, y 69–2691.
    ========================================================== */
 .phone {
-  --ry: -14deg; --rx: 5deg; --gx: 30%; --gy: 10%;
-  --scr-r: 12.8% / 5.9%;
-  padding: 3.4%;
-  border-radius: 15.5% / 7.2%;
-  background: linear-gradient(145deg, #5B5A5F 0%, #2B2A2E 18%, #1A191C 50%, #3A393D 82%, #6A696E 100%);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18), inset 0 0 0 3px #0D0C0E;
+  --ry: -12deg; --rx: 4deg; --gx: 30%; --gy: 10%;
+  --scr-r: 14.3% / 6.6%;
+  padding: 0; background: none; box-shadow: none; border-radius: 0;
+  aspect-ratio: 1350 / 2760;
   transform-style: preserve-3d;
   transform: perspective(1400px) rotateY(var(--ry)) rotateX(var(--rx));
   transition: transform .9s cubic-bezier(.2, .8, .2, 1);
 }
 .phone.is-moving { transition: transform .18s linear; }
-.phone img, .screen, .screen img, .cam { border-radius: var(--scr-r); }
-.phone > img, .phone > .screen, .phone > .cam { position: relative; transform: translateZ(.5px); }
+.phone > img:not(.phone__bezel), .phone > .screen, .phone > .cam {
+  position: absolute; left: 5.333%; top: 2.5%; width: 89.333%; height: 95%;
+  object-fit: cover; object-position: top center;
+  border-radius: var(--scr-r); corner-shape: squircle;
+  transform: translateZ(.5px);
+}
+.phone > .screen img { height: 100%; object-fit: cover; object-position: top center; border-radius: 0; }
+.phone > .cam { aspect-ratio: auto; }
+.phone__bezel { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0 !important; pointer-events: none; transform: translateZ(1px); z-index: 2; }
 .phone__layer {
-  position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  background: linear-gradient(180deg, #6E6D72, #3B3A3E 40%, #2A292D 60%, #58575C);
+  position: absolute; left: 1.4%; right: 1.4%; top: .9%; bottom: .9%;
+  border-radius: 17% / 8.3%; corner-shape: squircle; pointer-events: none;
+  background: linear-gradient(90deg, #8E9093, #D7D8DA 12%, #A9ABAE 50%, #D7D8DA 88%, #8E9093);
   transform: translateZ(calc(var(--z) * -1px));
 }
-.phone__layer--back { background: #1E1D20; box-shadow: 30px 40px 60px -18px rgba(33, 26, 30, .55); }
-.phone__btn {
-  position: absolute; width: 4px; border-radius: 3px; pointer-events: none;
-  background: linear-gradient(90deg, #2A292D, #77767B);
-  transform: translateZ(-5px);
-}
-.phone__btn--power { right: -3px; top: 27%; height: 11%; background: linear-gradient(90deg, #77767B, #2A292D); }
-.phone__btn--action { left: -3px; top: 17%; height: 4%; }
-.phone__btn--vol1 { left: -3px; top: 24%; height: 7.5%; }
-.phone__btn--vol2 { left: -3px; top: 33%; height: 7.5%; }
-.phone__island {
-  position: absolute; left: 50%; top: calc(3.4% * 0.46 + 1.9%); z-index: 3;
-  width: 30%; aspect-ratio: 126 / 37; translate: -50% 0;
-  border-radius: 999px; background: #050405; pointer-events: none;
-  transform: translateZ(1px);
-}
-.phone__island::after { content: ""; position: absolute; right: 12%; top: 50%; width: 15%; aspect-ratio: 1; translate: 0 -50%; border-radius: 50%; corner-shape: round; background: radial-gradient(circle at 35% 35%, #2C3550, #0B0D14 70%); }
+.phone--black .phone__layer { background: linear-gradient(90deg, #1C1C1E, #4A4A4D 12%, #2C2C2E 50%, #4A4A4D 88%, #1C1C1E); }
+.phone__layer--back { background: #C9CACC; box-shadow: 30px 40px 60px -18px rgba(33, 26, 30, .5); }
 .phone__glass {
-  position: absolute; inset: 3.4%; z-index: 4; border-radius: var(--scr-r); pointer-events: none;
+  position: absolute; left: 5.333%; top: 2.5%; width: 89.333%; height: 95%; z-index: 3;
+  border-radius: var(--scr-r); corner-shape: squircle; pointer-events: none;
   background:
-    linear-gradient(115deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .16) 42%, rgba(255, 255, 255, 0) 54%),
-    radial-gradient(70% 45% at var(--gx) var(--gy), rgba(255, 255, 255, .14), rgba(255, 255, 255, 0) 70%);
+    linear-gradient(115deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, .14) 42%, rgba(255, 255, 255, 0) 54%),
+    radial-gradient(70% 45% at var(--gx) var(--gy), rgba(255, 255, 255, .12), rgba(255, 255, 255, 0) 70%);
   background-size: 260% 100%, 100% 100%;
   background-position: var(--sheen, 70%) 0, 0 0;
   transform: translateZ(1.5px);

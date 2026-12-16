@@ -331,29 +331,29 @@
   hero.addEventListener('pointerleave', function () { tx = 0; ty = 0; go(); });
 })();
 
-/* Móviles en 3D: añade grosor, botones, isla dinámica y cristal, y los gira
-   con el ratón. Se mueven aunque el sistema pida reducir animaciones:
-   es un giro suave que solo sigue al cursor. */
+/* Móviles: marco real de iPhone 18 Pro con grosor y reflejo, que gira con
+   el ratón. Se mueve aunque el sistema pida reducir animaciones: es un
+   giro suave que solo sigue al cursor. */
 (function () {
   var phones = document.querySelectorAll('.phone');
   var fine = window.matchMedia('(pointer: fine)').matches;
-  var DEPTH = 9;
+  var DEPTH = 7;
   Array.prototype.forEach.call(phones, function (ph) {
     var frag = document.createDocumentFragment();
     for (var i = DEPTH; i >= 1; i--) {
       var l = document.createElement('i');
       l.className = 'phone__layer' + (i === DEPTH ? ' phone__layer--back' : '');
-      l.style.setProperty('--z', i);
+      l.style.setProperty('--z', i * 1.3);
       l.setAttribute('aria-hidden', 'true');
       frag.appendChild(l);
     }
-    ['power', 'action', 'vol1', 'vol2'].forEach(function (b) {
-      var e = document.createElement('i'); e.className = 'phone__btn phone__btn--' + b; e.setAttribute('aria-hidden', 'true'); frag.appendChild(e);
-    });
     ph.insertBefore(frag, ph.firstChild);
-    var island = document.createElement('i'); island.className = 'phone__island'; island.setAttribute('aria-hidden', 'true');
+    var bezel = document.createElement('img');
+    bezel.className = 'phone__bezel'; bezel.alt = ''; bezel.setAttribute('aria-hidden', 'true');
+    bezel.src = ph.classList.contains('phone--black') ? 'img/iphone-black.webp' : 'img/iphone-silver.webp';
+    bezel.width = 700; bezel.height = 1431; bezel.decoding = 'async';
     var glass = document.createElement('i'); glass.className = 'phone__glass'; glass.setAttribute('aria-hidden', 'true');
-    ph.appendChild(island); ph.appendChild(glass);
+    ph.appendChild(bezel); ph.appendChild(glass);
 
     if (!fine) return;
     var host = ph.closest('.ar__step') || ph.parentNode;
