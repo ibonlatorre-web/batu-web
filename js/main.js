@@ -410,7 +410,7 @@
       var op = c <= 0.15 ? 0 : Math.min(1, (c - 0.15) / 0.35);
       el.style.transform = 'rotateY(' + a.toFixed(2) + 'deg) translateZ(' + R + 'px)';
       el.style.opacity = op.toFixed(3);
-      el.style.filter = 'brightness(' + (0.45 + 0.55 * Math.max(0, c) * Math.max(0, c)).toFixed(3) + ')';
+      el.style.filter = 'brightness(' + (0.72 + 0.28 * Math.max(0, c) * Math.max(0, c)).toFixed(3) + ')';
       el.classList.toggle('is-front', Math.abs(a) < step / 2);
       var v = vids[i];
       if (v) {
@@ -444,4 +444,24 @@
     if (visible && !was) requestAnimationFrame(tick);
     if (!visible) draw();
   }, { rootMargin: '100px' }).observe(ring);
+})();
+
+/* El botón rojo del asistente se pone amarillo cuando pasa por encima de la sección roja de Redes */
+(function () {
+  var sec = document.getElementById('redes');
+  if (!sec) return;
+  var raf = 0;
+  function check() {
+    raf = 0;
+    var bot = document.querySelector('.bot');
+    var fab = bot && bot.querySelector('.bot__fab');
+    if (!fab) return;
+    var r = sec.getBoundingClientRect(), f = fab.getBoundingClientRect();
+    var y = f.top + f.height / 2;
+    bot.classList.toggle('on-red', y > r.top && y < r.bottom);
+  }
+  function req() { if (!raf) raf = requestAnimationFrame(check); }
+  window.addEventListener('scroll', req, { passive: true });
+  window.addEventListener('resize', req);
+  req();
 })();
