@@ -1314,3 +1314,11 @@ a:focus-visible > .roll .roll__in, a:focus-visible > .roll::after,
 .no-js .outro__txt span { opacity: 1; translate: none; }
 @media (max-width: 760px) { .outro canvas { height: 300px; } }
 .outro + .footer { padding-top: var(--s12); }
+
+/* Telón de marca al pulsar el logo del menú */
+.curtain { position: fixed; inset: 0; z-index: 9999; pointer-events: none; overflow: hidden; }
+.curtain__b { position: absolute; inset: 0; transform: translateY(100%); }
+.curtain__b--1 { background: var(--yellow); }
+.curtain__b--2 { background: #D4A1CA; }
+.curtain__b--3 { background: var(--red); }
+.curtain__logo { position: absolute; left: 50%; top: 50%; width: clamp(90px, 12vw, 150px); height: auto; opacity: 0; transform: translate(-50%, -50%); }

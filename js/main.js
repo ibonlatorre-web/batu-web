@@ -501,3 +501,70 @@
     });
   });
 })();
+
+/* Logo del menú: «telón de marca». Tres franjas (amarillo, lila, rojo) cubren la
+   pantalla, aparece el símbolo de BATU, la página vuelve arriba por detrás y el
+   telón se retira mostrando el hero, que repite su animación de entrada. */
+(function () {
+  var links = document.querySelectorAll('.header__logo, .footer__up, .hero2__logo');
+  if (!links.length || !document.body.animate) return;
+  var busy = false;
+  var EASE = 'cubic-bezier(.7, 0, .25, 1)';
+
+  function bounce(img) {
+    if (!img) return;
+    img.animate([{ transform: 'none' }, { transform: 'translateY(-6px) rotate(-6deg)' }, { transform: 'translateY(0) rotate(3deg)' }, { transform: 'none' }], { duration: 500, easing: 'ease-out' });
+  }
+
+  function curtain() {
+    busy = true;
+    var c = document.createElement('div');
+    c.className = 'curtain';
+    c.setAttribute('aria-hidden', 'true');
+    c.innerHTML = '<i class="curtain__b curtain__b--1"></i><i class="curtain__b curtain__b--2"></i><i class="curtain__b curtain__b--3"></i>' +
+      '<img class="curtain__logo" src="img/simbolo-blanco.svg" alt="" width="120" height="93">';
+    document.body.appendChild(c);
+    var bands = c.querySelectorAll('.curtain__b');
+    var logo = c.querySelector('.curtain__logo');
+
+    // Entrada: suben una tras otra
+    var ins = Array.prototype.map.call(bands, function (b, i) {
+      return b.animate([{ transform: 'translateY(100%)' }, { transform: 'translateY(0)' }], { duration: 520, delay: i * 70, easing: EASE, fill: 'both' });
+    });
+    logo.animate([
+      { opacity: 0, transform: 'translate(-50%, -50%) scale(.5) rotate(-12deg)' },
+      { opacity: 1, transform: 'translate(-50%, -50%) scale(1.08) rotate(2deg)', offset: .7 },
+      { opacity: 1, transform: 'translate(-50%, -50%) scale(1) rotate(0)' }
+    ], { duration: 520, delay: 330, easing: 'ease-out', fill: 'both' });
+
+    ins[ins.length - 1].finished.then(function () {
+      // Por detrás del telón: arriba del todo y el hero, listo para entrar otra vez
+      var html = document.documentElement, sb = html.style.scrollBehavior;
+      html.style.scrollBehavior = 'auto';
+      window.scrollTo(0, 0);
+      html.style.scrollBehavior = sb;
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      html.classList.remove('is-loaded');
+      return new Promise(function (r) { setTimeout(r, 380); });
+    }).then(function () {
+      logo.animate([{ opacity: 1, transform: 'translate(-50%, -50%) scale(1)' }, { opacity: 0, transform: 'translate(-50%, -80%) scale(.9)' }], { duration: 300, easing: 'ease-in', fill: 'both' });
+      // Salida: se retiran hacia arriba, primero la de delante
+      var outs = Array.prototype.map.call(bands, function (b, i) {
+        return b.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-100%)' }], { duration: 560, delay: 120 + (bands.length - 1 - i) * 70, easing: EASE, fill: 'both' });
+      });
+      setTimeout(function () { document.documentElement.classList.add('is-loaded'); }, 260);
+      return outs[0].finished;
+    }).then(function () { c.remove(); busy = false; });
+  }
+
+  Array.prototype.forEach.call(links, function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      if (busy) return;
+      // Si ya estás arriba, el logo solo hace un pequeño saludo
+      if (window.scrollY < 40) { bounce(a.querySelector('img')); return; }
+      curtain();
+    });
+  });
+})();
