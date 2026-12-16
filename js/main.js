@@ -378,3 +378,70 @@
     });
   });
 })();
+
+/* Redes: carrusel de Instagram sobre un cilindro que gira solo.
+   Gira también con «reducir movimiento», como el resto de la web (petición de ibon).
+   Al pasar el ratón frena; los vídeos solo se reproducen cuando están de frente. */
+(function () {
+  var ring = document.querySelector('.ring');
+  if (!ring) return;
+  var track = ring.querySelector('.ring__track');
+  var base = Array.prototype.slice.call(track.children);
+  // Se duplican las tarjetas para que el cilindro sea más ancho y el giro más suave
+  base.forEach(function (li) { track.appendChild(li.cloneNode(true)); });
+  var cards = Array.prototype.slice.call(track.children);
+  var n = cards.length, step = 360 / n;
+  var vids = cards.map(function (c) { return c.querySelector('video'); });
+  var angle = 0, speed = 0, target = 1, visible = false, last = 0, R = 0;
+  var DEG_PER_S = 7;
+
+  function measure() {
+    var w = cards[0].offsetWidth;
+    R = Math.round((w + 26) / 2 / Math.tan(Math.PI / n));
+    track.style.transform = 'translateZ(' + (-R) + 'px)';
+  }
+
+  function draw() {
+    for (var i = 0; i < n; i++) {
+      var a = i * step + angle;
+      a = ((a + 180) % 360 + 360) % 360 - 180;       // -180..180, 0 = de frente
+      var c = Math.cos(a * Math.PI / 180);
+      var el = cards[i];
+      var op = c <= 0.15 ? 0 : Math.min(1, (c - 0.15) / 0.35);
+      el.style.transform = 'rotateY(' + a.toFixed(2) + 'deg) translateZ(' + R + 'px)';
+      el.style.opacity = op.toFixed(3);
+      el.style.filter = 'brightness(' + (0.45 + 0.55 * Math.max(0, c) * Math.max(0, c)).toFixed(3) + ')';
+      el.classList.toggle('is-front', Math.abs(a) < step / 2);
+      var v = vids[i];
+      if (v) {
+        var on = visible && c > 0.35;
+        if (on && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        else if (!on && !v.paused) v.pause();
+      }
+    }
+  }
+
+  function tick(t) {
+    var dt = last ? Math.min(0.05, (t - last) / 1000) : 0;
+    last = t;
+    speed += (target - speed) * Math.min(1, dt * 3);
+    angle -= DEG_PER_S * speed * dt;
+    draw();
+    if (visible) requestAnimationFrame(tick); else last = 0;
+  }
+
+  ring.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') target = 0.12; });
+  ring.addEventListener('pointerleave', function () { target = 1; });
+  ring.addEventListener('focus', function () { target = 0.12; });
+  ring.addEventListener('blur', function () { target = 1; });
+
+  measure();
+  draw();
+  window.addEventListener('resize', function () { measure(); draw(); });
+  new IntersectionObserver(function (es) {
+    var was = visible;
+    visible = es[0].isIntersecting;
+    if (visible && !was) requestAnimationFrame(tick);
+    if (!visible) draw();
+  }, { rootMargin: '100px' }).observe(ring);
+})();
