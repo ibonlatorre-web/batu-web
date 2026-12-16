@@ -282,6 +282,16 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .side a > span:not(.roll) { font-size: 12px; font-weight: 400; color: var(--ink-3); font-variant-numeric: tabular-nums; letter-spacing: 0; }
 .side a:hover { color: var(--red); }
+/* Con los 7 enlaces en la columna izquierda: más compactos en pantallas bajas para no tocar el título */
+.side--left { margin-bottom: var(--s6, 24px); }
+@media (min-width: 761px) and (max-height: 820px) {
+  .side { padding-top: var(--s8); }
+  .side a { padding: 3px 0; font-size: 19px; }
+}
+@media (min-width: 761px) and (max-height: 700px) {
+  .side { padding-top: var(--s4); }
+  .side a { padding: 1px 0; font-size: 17px; }
+}
 
 .hero2__copy { grid-column: 1; grid-row: 3; align-self: end; max-width: 360px; }
 .hero2__title {
@@ -677,6 +687,9 @@ a:focus-visible > .roll .roll__in, a:focus-visible > .roll::after,
 .anim.is-loaded .side a:nth-child(2) { transition-delay: .21s; }
 .anim.is-loaded .side a:nth-child(3) { transition-delay: .27s; }
 .anim.is-loaded .side a:nth-child(4) { transition-delay: .33s; }
+.anim.is-loaded .side a:nth-child(5) { transition-delay: .39s; }
+.anim.is-loaded .side a:nth-child(6) { transition-delay: .45s; }
+.anim.is-loaded .side a:nth-child(7) { transition-delay: .51s; }
 .anim.is-loaded .hero2__copy > :nth-child(1) { transition-delay: .3s; }
 .anim.is-loaded .hero2__copy > :nth-child(2) { transition-delay: .38s; }
 .anim.is-loaded .hero2__copy > :nth-child(3) { transition-delay: .46s; }
