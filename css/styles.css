@@ -1296,7 +1296,19 @@ a:focus-visible > .roll .roll__in, a:focus-visible > .roll::after,
 /* Final: el símbolo de BATU hecho de partículas */
 .outro { position: relative; background: var(--ink); padding: var(--s16) 0 0; text-align: center; }
 .outro canvas { display: block; width: 100%; height: 440px; touch-action: pan-y; }
-.outro__txt { margin: var(--s4) 0 0; padding-bottom: var(--s8); color: rgba(255, 255, 255, .6); font-size: 15px; letter-spacing: .02em; }
-.outro__txt b { color: var(--yellow); font-weight: 600; }
+.outro__txt { margin: var(--s4) 0 0; padding: 0 var(--s4) var(--s10); color: #fff; font-size: clamp(24px, 3vw, 40px); font-weight: 300; letter-spacing: -.02em; line-height: 1.15; }
+/* Eslogan: las palabras suben una a una cuando se forma el símbolo y se colorean al pasar el ratón */
+.outro__txt span { display: inline-block; cursor: default; opacity: 0; translate: 0 18px; transition: opacity .6s ease, translate .7s cubic-bezier(.3, 1.4, .5, 1), color .25s ease; }
+.outro.is-on .outro__txt span { opacity: 1; translate: 0 0; }
+.outro.is-on .outro__txt span:nth-child(1) { transition-delay: .9s, .9s, 0s; }
+.outro.is-on .outro__txt span:nth-child(2) { transition-delay: 1.05s, 1.05s, 0s; }
+.outro.is-on .outro__txt span:nth-child(3) { transition-delay: 1.2s, 1.2s, 0s; }
+.outro.is-on .outro__txt span:nth-child(4) { transition-delay: 1.35s, 1.35s, 0s; }
+.outro.is-on .outro__txt span:hover { translate: 0 -6px; transition-delay: 0s; }
+.outro__txt span:nth-child(1):hover { color: var(--yellow); }
+.outro__txt span:nth-child(2):hover { color: var(--lilac, #D4A1CA); }
+.outro__txt span:nth-child(3):hover { color: #F08A4B; }
+.outro__txt span:nth-child(4):hover { color: var(--red); }
+.no-js .outro__txt span { opacity: 1; translate: none; }
 @media (max-width: 760px) { .outro canvas { height: 300px; } }
 .outro + .footer { padding-top: var(--s12); }

@@ -99,8 +99,8 @@
 
   function onVisible(v) {
     visible = v;
-    if (v && !together) { together = true; t0 = 0; wake(); }
-    if (!v && together) { scatter(); }
+    if (v && !together) { together = true; t0 = 0; box.classList.add('is-on'); wake(); }
+    if (!v && together) { scatter(); box.classList.remove('is-on'); }
   }
 
   function init() {
