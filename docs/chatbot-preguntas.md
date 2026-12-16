@@ -1539,16 +1539,16 @@ Las respuestas describen BATU como si estuviera funcionando; donde algo es solo 
 
 **EN:** A licence from an EU country, like Romania, is valid here without changing it. Licences from other countries, like Colombia, can be exchanged at the DGT if there’s an agreement; otherwise you take the test here. Car licences start at 18.
 
-### 88. Las novedades salen dentro de la app, en Inicio
+### 88. Sí, estamos en Instagram
 
 - teneis instagram _(Nadia)_
 - batu esta en tiktok _(Nadia)_
 - ¿Cómo me entero de las novedades? _(Luz Marina)_
 - ¿Tenéis newsletter para centros? _(Miren)_
-- Otras formas: instagram _(eu)_ · berriak _(eu)_ · instagram _(en)_ · tiktok _(en)_ · newsletter _(en)_
+- Otras formas: instagram _(eu)_ · sare sozialak _(eu)_ · instagram _(en)_ · social media _(en)_ · tiktok _(en)_
 
-**ES:** Las novedades salen dentro de la app, en Inicio. Las redes sociales de BATU están en preparación, como el resto del prototipo; los centros pueden pedir el boletín trimestral desde Contacto.
+**ES:** Sí, estamos en Instagram: @contactobatu (instagram.com/contactobatu). Allí contamos cómo avanza BATU y el equipo por dentro. De momento no tenemos otras redes. Dentro de la app, las novedades salen en Inicio.
 
-**EU:** Berrikuntzak aplikazioaren barruan agertzen dira, Hasieran. BATUren sare sozialak prestatzen ari gara. Ikastetxeek hiruhileko buletina eska dezakete Kontaktu orritik.
+**EU:** Bai, Instagramen gaude: @contactobatu (instagram.com/contactobatu). Han kontatzen dugu nola doan BATU eta taldea barrutik. Oraingoz ez dugu beste sare sozialik.
 
-**EN:** News appears inside the app, on the Home screen. BATU’s social media is being prepared, like the rest of the prototype; schools can request the quarterly newsletter from Contact.
+**EN:** Yes, we’re on Instagram: @contactobatu (instagram.com/contactobatu). That’s where we share how BATU is going and the team behind it. We don’t have other social networks for now.

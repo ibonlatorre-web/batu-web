@@ -1109,3 +1109,18 @@ a:focus-visible > .roll .roll__in, a:focus-visible > .roll::after,
 .contact__mail a { color: var(--ink, #211A1E); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .form__msg a { color: inherit; font-weight: 600; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Redes: franja de Instagram tras el equipo */
+.social { background: var(--yellow, #FDC950); padding: 56px 0; }
+.social__inner { display: grid; grid-template-columns: auto 1fr auto; gap: 40px; align-items: center; }
+.social .h2 { margin: 6px 0 8px; }
+.social .lead { margin: 0; max-width: 560px; color: rgba(33, 26, 30, .85); }
+.social__badge { width: 96px; height: 96px; border-radius: 28px; background: var(--ink); color: var(--yellow, #FDC950); display: grid; place-items: center; transition: rotate .35s cubic-bezier(.3,1.6,.5,1); }
+.social__badge svg { width: 52px; height: 52px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.social:hover .social__badge { rotate: -8deg; }
+.social__btn { white-space: nowrap; }
+@media (max-width: 760px) {
+  .social__inner { grid-template-columns: 1fr; gap: 20px; }
+  .social__badge { width: 72px; height: 72px; border-radius: 22px; }
+  .social__badge svg { width: 40px; height: 40px; }
+}
