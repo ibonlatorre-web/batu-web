@@ -199,7 +199,7 @@
       };
       btn.disabled = true;
       msg.textContent = 'Enviando…';
-      fetch('https://formsubmit.co/ajax/' + MAIL, {
+      fetch('https://formsubmit.co/ajax/1c35b22b6ddf954881d6df9eedeb5459', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(data)
