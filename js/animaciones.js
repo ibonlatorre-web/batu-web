@@ -99,8 +99,9 @@
       ticking = false;
       var r = mtext.getBoundingClientRect();
       var vh = window.innerHeight;
-      // empieza cuando el texto entra por abajo y termina hacia el centro de la pantalla
-      var p = (vh * 0.85 - r.top) / (r.height + vh * 0.35);
+      // empieza en cuanto el texto asoma por abajo y acaba pronto:
+      // todas encendidas cuando el párrafo llega al 55 % de la pantalla
+      var p = (vh * 0.95 - r.top) / (vh * 0.4);
       p = Math.max(0, Math.min(1, p));
       var lit = Math.round(p * words.length);
       for (var i = 0; i < words.length; i++) words[i].classList.toggle('on', i < lit);
