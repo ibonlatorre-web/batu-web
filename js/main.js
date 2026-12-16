@@ -154,9 +154,10 @@
   }
 
   /* ---------- Formulario de contacto ----------
-     La web no tiene servidor: FormSubmit (formsubmit.co) recibe el formulario
-     y lo reenvía al correo de BATU. La primera vez manda a ese correo un
-     mensaje para activarlo. */
+     La web no tiene servidor: Web3Forms (web3forms.com) recibe el formulario
+     y lo reenvía a contactobatu@gmail.com. La clave de acceso es pública por
+     diseño: solo sirve para enviar a ese correo. */
+  var W3F_KEY = 'e7e34766-141a-4d23-9a6c-09e885e9836f';
   var MAIL = 'contactobatu@gmail.com';
   var form = document.getElementById('form');
   if (form) {
@@ -187,23 +188,24 @@
       if (form.querySelector('#f-web').value) return; // robot
 
       var first = name.value.trim().split(' ')[0];
+      var perfil = form.querySelector('#f-type').value;
       var data = {
+        access_key: W3F_KEY,
+        subject: 'Web BATU · ' + perfil + ' · ' + name.value.trim(),
+        from_name: 'Web de BATU',
+        replyto: email.value.trim(),
         nombre: name.value.trim(),
         email: email.value.trim(),
-        perfil: form.querySelector('#f-type').value,
-        mensaje: form.querySelector('#f-msg').value.trim() || '(sin mensaje)',
-        _subject: 'Web BATU · ' + form.querySelector('#f-type').value + ' · ' + name.value.trim(),
-        _replyto: email.value.trim(),
-        _template: 'table',
-        _captcha: 'false'
+        perfil: perfil,
+        mensaje: form.querySelector('#f-msg').value.trim() || '(sin mensaje)'
       };
       btn.disabled = true;
       msg.textContent = 'Enviando…';
-      fetch('https://formsubmit.co/ajax/1c35b22b6ddf954881d6df9eedeb5459', {
+      fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(data)
-      }).then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) !== 'true') throw j; }); })
+      }).then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.success) throw j; }); })
         .then(function () {
           msg.className = 'form__msg is-ok';
           msg.textContent = 'Gracias, ' + first + '. Te responderemos en tu correo.';
