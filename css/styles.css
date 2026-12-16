@@ -1118,14 +1118,14 @@ a:focus-visible > .roll .roll__in, a:focus-visible > .roll::after,
 .social .h2 span { color: var(--yellow); }
 .social .lead { margin: 0 auto 24px; max-width: 560px; color: rgba(255, 255, 255, .78); }
 .social__tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.social__tags li { padding: 7px 14px; border-radius: 999px; corner-shape: round; border: 1px solid rgba(255, 255, 255, .22); font-size: 14px; font-weight: 600; color: rgba(255, 255, 255, .9); }
+.social__tags li { padding: 7px 14px; border-radius: 999px; corner-shape: round; border: 1px solid rgba(255, 255, 255, .22); font-size: 14px; font-weight: 600; color: #fff; }
 .social__cta { position: relative; display: flex; justify-content: center; margin-top: 8px; }
 .social__cta .ig-btn { justify-self: center; background: var(--yellow); color: var(--red); box-shadow: 0 18px 40px -16px rgba(33, 26, 30, .45); }
 .social__cta .ig-btn:hover { background: #FFD666; }
 .social__cta .ig-btn:focus-visible { outline-color: #fff; }
-.social .label--light { color: rgba(255, 255, 255, .85); }
+.social .label--light { color: #fff; }
 .social .label::before { background: var(--yellow); }
-.social .lead { color: rgba(255, 255, 255, .9); }
+.social .lead { color: #fff; }
 .social__tags li { border-color: rgba(255, 255, 255, .45); }
 .igc { box-shadow: 0 30px 60px -28px rgba(60, 8, 16, .7); }
 

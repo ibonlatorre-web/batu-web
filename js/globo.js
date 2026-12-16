@@ -121,15 +121,23 @@
     if (reduceMotion || spinning) return;
     spinning = true;
     lastT = 0;
+    // Mientras gira solo: unas 30 imágenes por segundo y trazo algo menos fino,
+    // que a esta velocidad no se nota y ahorra mucho trabajo al navegador
+    projection.precision(1.2);
     timer = d3.timer(function (t) {
-      var dt = lastT ? t - lastT : 16;
+      if (lastT && t - lastT < 32) return;
+      var dt = lastT ? Math.min(t - lastT, 100) : 16;
       lastT = t;
       var r = projection.rotate();
       projection.rotate([r[0] + dt * 0.006, r[1], r[2]]);
       render();
     });
   }
-  function stopSpin() { spinning = false; if (timer) { timer.stop(); timer = null; } }
+  function stopSpin() {
+    spinning = false;
+    if (timer) { timer.stop(); timer = null; }
+    if (projection.precision() !== 0.4) { projection.precision(0.4); render(); }
+  }
   var userTouched = false;
   function interacted() {
     stopSpin();
@@ -137,15 +145,20 @@
   }
 
   // Sólo gira mientras el globo está en pantalla
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting && !userTouched) startSpin(); else stopSpin();
-      });
-    }, { threshold: 0.1 }).observe(svgEl);
-  } else {
-    startSpin();
+  // y empieza cuando la página ya ha terminado de cargar, para no retrasar lo primero que se ve
+  function watchSpin() {
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting && !userTouched) startSpin(); else stopSpin();
+        });
+      }, { threshold: 0.1 }).observe(svgEl);
+    } else {
+      startSpin();
+    }
   }
+  if (document.readyState === 'complete') setTimeout(watchSpin, 600);
+  else window.addEventListener('load', function () { setTimeout(watchSpin, 600); });
 
   /* ---------- Arrastrar para girar ---------- */
   var drag = null;

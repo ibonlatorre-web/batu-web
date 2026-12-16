@@ -6,8 +6,10 @@
   <title>BATU · Acogida y autonomía en Euskadi</title>
   <meta name="claude:search" content="Web de una sola página de BATU, una app multilingüe y gratuita para familias migrantes recién llegadas a Euskadi. Tiene un globo interactivo con datos por país, secciones para familias y entidades, realidad aumentada en lugares culturales, preguntas frecuentes y formulario de contacto. Estilo institucional sobrio con colores amarillo, lila, malva y rojo.">
   <meta name="description" content="BATU es la app gratuita y multilingüe que ayuda a las familias recién llegadas a Euskadi a entender los avisos del colegio, los trámites y la cultura local, en su propio idioma.">
-  <link rel="icon" href="img/icono-app.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/styles.css?v=20261216r">
+  <link rel="icon" href="img/icono-app-64.png" type="image/png">
+  <link rel="apple-touch-icon" href="img/icono-app-180.png">
+  <link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css?v=20261216s">
   <script>document.documentElement.className=document.documentElement.className.replace("no-js","js");</script>
 </head>
 <body>
@@ -113,7 +115,7 @@
           <!-- Demostración: un aviso del colegio que cambia de idioma -->
           <figure class="notice" id="notice" aria-label="Ejemplo: un aviso del colegio traducido por BATU">
             <div class="notice__head">
-              <img src="img/icono-app.svg" alt="" width="28" height="28">
+              <img src="img/icono-app-64.png" alt="" width="28" height="28">
               <div>
                 <p class="notice__from">Aviso del colegio</p>
                 <p class="notice__time">Hoy, 9:41</p>
@@ -172,7 +174,7 @@
           <h2 class="h2" id="how-title">Dos respuestas y la app ya es tuya</h2>
           <p class="lead">Sin registros largos ni formularios. BATU pregunta lo justo para saber cómo ayudarte.</p>
           <div class="phone phone--how">
-            <img src="img/app-bienvenida.jpg" alt="Pantalla de bienvenida de BATU para elegir idioma: español, rumano, árabe, urdu y francés" width="673" height="1461" loading="lazy">
+            <img src="img/app-bienvenida.webp" alt="Pantalla de bienvenida de BATU para elegir idioma: español, rumano, árabe, urdu y francés" width="673" height="1461" loading="lazy">
           </div>
         </div>
         <ol class="steps">
@@ -212,7 +214,7 @@
           <h2 class="h2" id="fam-title">Los primeros días, acompañados</h2>
 
           <div class="acc" id="acc">
-            <div class="acc__item is-open" data-img="img/app-chat.jpg" data-alt="Chat de BATU con el centro escolar, con un documento de la reunión adjunto">
+            <div class="acc__item is-open" data-img="img/app-chat.webp" data-alt="Chat de BATU con el centro escolar, con un documento de la reunión adjunto">
               <button class="acc__btn" aria-expanded="true" aria-controls="acc-1" id="acc-b1">
                 <span class="acc__n">01</span><span class="acc__t">Avisos del colegio</span>
                 <svg class="i acc__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
@@ -221,7 +223,7 @@
                 <div class="acc__inner"><p>Excursiones, reuniones, fiestas y autorizaciones explicadas en tu idioma: qué hay que hacer, cuándo y qué llevar. Y si tienes dudas, hablas con el centro por chat.</p></div>
               </div>
             </div>
-            <div class="acc__item" data-img="img/app-inicio.jpg" data-alt="Pantalla de inicio de BATU con los apartados Cultura, Educación, Trámites y Chat">
+            <div class="acc__item" data-img="img/app-inicio.webp" data-alt="Pantalla de inicio de BATU con los apartados Cultura, Educación, Trámites y Chat">
               <button class="acc__btn" aria-expanded="false" aria-controls="acc-2" id="acc-b2">
                 <span class="acc__n">02</span><span class="acc__t">Primeros trámites</span>
                 <svg class="i acc__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
@@ -230,7 +232,7 @@
                 <div class="acc__inner"><p>Fichas que te llevan de la duda al siguiente paso: empadronamiento, tarjeta sanitaria o ayudas. Te dicen qué documentos preparar y a qué oficina acudir.</p></div>
               </div>
             </div>
-            <div class="acc__item" data-img="img/app-mapa.jpg" data-alt="Mapa de Vitoria en BATU con lugares de interés marcados">
+            <div class="acc__item" data-img="img/app-mapa.webp" data-alt="Mapa de Vitoria en BATU con lugares de interés marcados">
               <button class="acc__btn" aria-expanded="false" aria-controls="acc-3" id="acc-b3">
                 <span class="acc__n">03</span><span class="acc__t">Mapa de tu municipio</span>
                 <svg class="i acc__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
@@ -239,7 +241,7 @@
                 <div class="acc__inner"><p>Servicios, recursos y lugares de interés cerca de casa, marcados en el mapa de tu municipio.</p></div>
               </div>
             </div>
-            <div class="acc__item" data-img="img/app-lugar.jpg" data-alt="Ficha de la Catedral de Santa María de Vitoria-Gasteiz en BATU">
+            <div class="acc__item" data-img="img/app-lugar.webp" data-alt="Ficha de la Catedral de Santa María de Vitoria-Gasteiz en BATU">
               <button class="acc__btn" aria-expanded="false" aria-controls="acc-4" id="acc-b4">
                 <span class="acc__n">04</span><span class="acc__t">Cultura local</span>
                 <svg class="i acc__ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
@@ -254,7 +256,7 @@
         <div class="families__visual">
           <div class="phone phone--families">
             <div class="screen" id="acc-screen">
-              <img id="acc-img" src="img/app-chat.jpg" alt="Chat de BATU con el centro escolar, con un documento de la reunión adjunto" width="673" height="1461" loading="lazy">
+              <img id="acc-img" src="img/app-chat.webp" alt="Chat de BATU con el centro escolar, con un documento de la reunión adjunto" width="673" height="1461" loading="lazy">
             </div>
           </div>
         </div>
@@ -275,7 +277,7 @@
         <ol class="ar">
           <li class="ar__step">
             <div class="phone phone--ar">
-              <img src="img/app-mapa-donostia.jpg" alt="Mapa de Donostia en BATU, en la zona de Ondarreta, con lugares culturales marcados" width="673" height="1461" loading="lazy">
+              <img src="img/app-mapa-donostia.webp" alt="Mapa de Donostia en BATU, en la zona de Ondarreta, con lugares culturales marcados" width="673" height="1461" loading="lazy">
             </div>
             <span class="ar__n">Paso 1</span>
             <h3 class="ar__title">Busca el lugar en el mapa</h3>
@@ -283,7 +285,7 @@
           </li>
           <li class="ar__step">
             <div class="phone phone--ar">
-              <img src="img/app-lugar-peine.jpg" alt="Ficha breve del Peine del Viento en BATU, con el botón Abrir cámara" width="673" height="1461" loading="lazy">
+              <img src="img/app-lugar-peine.webp" alt="Ficha breve del Peine del Viento en BATU, con el botón Abrir cámara" width="673" height="1461" loading="lazy">
             </div>
             <span class="ar__n">Paso 2</span>
             <h3 class="ar__title">Lee una explicación breve</h3>
@@ -292,10 +294,10 @@
           <li class="ar__step ar__step--cam">
             <div class="phone phone--ar">
               <div class="cam" id="cam" aria-hidden="true">
-                <img class="cam__photo" src="img/peine-del-viento.jpg" alt="" width="640" height="960" loading="lazy">
+                <img class="cam__photo" src="img/peine-del-viento.webp" alt="" width="640" height="960" loading="lazy">
                 <span class="cam__chip">Peine del Viento · Donostia</span>
                 <p class="cam__bubble" id="cam-bubble" lang="es">¡Hola! Esto es el Peine del Viento. Lo hizo el escultor Eduardo Chillida en 1977.</p>
-                <img class="cam__char" src="img/tambor-mayor.svg" alt="" width="220" height="300">
+                <img loading="lazy" class="cam__char" src="img/tambor-mayor.svg" alt="" width="220" height="300">
               </div>
             </div>
             <span class="ar__n">Paso 3</span>
@@ -407,12 +409,12 @@
               <span class="member__bg" aria-hidden="true"></span>
               <svg class="member__doodles" viewBox="0 0 450 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
                 <defs><mask id="m-unai" maskUnits="userSpaceOnUse" x="0" y="0" width="450" height="900"><g fill="#fff"><circle cx="241.7" cy="86.5" r="108.5" style="--i:0"/><circle cx="403.7" cy="96.4" r="90.0" style="--i:1"/><circle cx="37.3" cy="108.3" r="106.9" style="--i:2"/><circle cx="439.1" cy="290.6" r="24.9" style="--i:3"/><circle cx="331.7" cy="327.9" r="115.4" style="--i:4"/><circle cx="430.4" cy="342.6" r="34.2" style="--i:5"/><circle cx="17.7" cy="343.9" r="40.5" style="--i:6"/><circle cx="95.8" cy="394.4" r="131.4" style="--i:7"/><circle cx="440.0" cy="567.0" r="40.0" style="--i:8"/><circle cx="12.2" cy="613.0" r="36.1" style="--i:9"/><circle cx="25.7" cy="784.3" r="104.3" style="--i:10"/><circle cx="441.0" cy="837.0" r="32.9" style="--i:11"/><circle cx="362.6" cy="862.1" r="57.5" style="--i:12"/><circle cx="115.1" cy="893.6" r="43.6" style="--i:13"/></g></mask></defs>
-                <image href="img/equipo/unai-garabatos.png" width="450" height="900" mask="url(#m-unai)"/>
+                <image href="img/equipo/unai-garabatos.webp" width="450" height="900" mask="url(#m-unai)"/>
               </svg>
               <svg class="member__chair" viewBox="0 0 120 130" aria-hidden="true"><path d="M22 8 Q60 -2 98 8 L94 62 H26Z" fill="#8FA432"/><rect x="14" y="60" width="92" height="18" rx="7" fill="#A6BC3E"/><path d="M22 78 L16 128 M98 78 L104 128 M36 78 L40 118 M84 78 L80 118" stroke="#8FA432" stroke-width="7" stroke-linecap="round"/></svg>
               <img class="member__person" src="img/equipo/unai.webp" alt="Unai Fernández" width="450" height="900" loading="lazy">
             </div>
-            <div class="member__back" aria-hidden="true"><img src="img/simbolo-blanco.svg" alt="" width="120" height="93"></div>
+            <div class="member__back" aria-hidden="true"><img loading="lazy" src="img/simbolo-blanco.svg" alt="" width="120" height="93"></div>
             </div>
             <p class="member__name">Unai Fernández</p>
             <p class="member__role">Animador 3D</p>
@@ -423,12 +425,12 @@
               <span class="member__bg" aria-hidden="true"></span>
               <svg class="member__doodles" viewBox="0 0 450 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
                 <defs><mask id="m-arribas" maskUnits="userSpaceOnUse" x="0" y="0" width="450" height="900"><g fill="#fff"><circle cx="233.7" cy="100.9" r="232.1" style="--i:0"/><circle cx="368.0" cy="287.7" r="79.9" style="--i:1"/><circle cx="156.9" cy="289.0" r="146.3" style="--i:2"/><circle cx="378.3" cy="412.1" r="62.9" style="--i:3"/><circle cx="116.7" cy="433.6" r="93.2" style="--i:4"/><circle cx="80.0" cy="555.8" r="67.4" style="--i:5"/><circle cx="32.1" cy="815.8" r="33.6" style="--i:6"/><circle cx="343.9" cy="893.6" r="33.5" style="--i:7"/></g></mask></defs>
-                <image href="img/equipo/arribas-garabatos.png" width="450" height="900" mask="url(#m-arribas)"/>
+                <image href="img/equipo/arribas-garabatos.webp" width="450" height="900" mask="url(#m-arribas)"/>
               </svg>
               <svg class="member__chair" viewBox="0 0 120 130" aria-hidden="true"><path d="M22 8 Q60 -2 98 8 L94 62 H26Z" fill="#8FA432"/><rect x="14" y="60" width="92" height="18" rx="7" fill="#A6BC3E"/><path d="M22 78 L16 128 M98 78 L104 128 M36 78 L40 118 M84 78 L80 118" stroke="#8FA432" stroke-width="7" stroke-linecap="round"/></svg>
               <img class="member__person" src="img/equipo/arribas.webp" alt="Ibon Arribas" width="450" height="900" loading="lazy">
             </div>
-            <div class="member__back" aria-hidden="true"><img src="img/simbolo-blanco.svg" alt="" width="120" height="93"></div>
+            <div class="member__back" aria-hidden="true"><img loading="lazy" src="img/simbolo-blanco.svg" alt="" width="120" height="93"></div>
             </div>
             <p class="member__name">Ibon Arribas</p>
             <p class="member__role">Diseñador de contenido</p>
@@ -439,12 +441,12 @@
               <span class="member__bg" aria-hidden="true"></span>
               <svg class="member__doodles" viewBox="0 0 450 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
                 <defs><mask id="m-ane" maskUnits="userSpaceOnUse" x="0" y="0" width="450" height="900"><g fill="#fff"><circle cx="217.6" cy="69.4" r="68.2" style="--i:0"/><circle cx="361.3" cy="83.6" r="95.9" style="--i:1"/><circle cx="97.4" cy="91.9" r="75.0" style="--i:2"/><circle cx="339.4" cy="242.7" r="147.4" style="--i:3"/><circle cx="135.0" cy="392.1" r="193.4" style="--i:4"/><circle cx="397.6" cy="468.6" r="75.8" style="--i:5"/><circle cx="88.4" cy="654.8" r="101.5" style="--i:6"/><circle cx="403.4" cy="821.6" r="26.8" style="--i:7"/><circle cx="353.9" cy="874.3" r="21.0" style="--i:8"/><circle cx="188.7" cy="884.6" r="165.6" style="--i:9"/><circle cx="381.9" cy="893.6" r="28.5" style="--i:10"/></g></mask></defs>
-                <image href="img/equipo/ane-garabatos.png" width="450" height="900" mask="url(#m-ane)"/>
+                <image href="img/equipo/ane-garabatos.webp" width="450" height="900" mask="url(#m-ane)"/>
               </svg>
               <svg class="member__chair" viewBox="0 0 120 130" aria-hidden="true"><path d="M22 8 Q60 -2 98 8 L94 62 H26Z" fill="#8FA432"/><rect x="14" y="60" width="92" height="18" rx="7" fill="#A6BC3E"/><path d="M22 78 L16 128 M98 78 L104 128 M36 78 L40 118 M84 78 L80 118" stroke="#8FA432" stroke-width="7" stroke-linecap="round"/></svg>
               <img class="member__person" src="img/equipo/ane.webp" alt="Ane Pardo" width="450" height="900" loading="lazy">
             </div>
-            <div class="member__back" aria-hidden="true"><img src="img/simbolo-blanco.svg" alt="" width="120" height="93"></div>
+            <div class="member__back" aria-hidden="true"><img loading="lazy" src="img/simbolo-blanco.svg" alt="" width="120" height="93"></div>
             </div>
             <p class="member__name">Ane Pardo</p>
             <p class="member__role">Coordinadora de diseño</p>
@@ -455,12 +457,12 @@
               <span class="member__bg" aria-hidden="true"></span>
               <svg class="member__doodles" viewBox="0 0 450 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
                 <defs><mask id="m-saioa" maskUnits="userSpaceOnUse" x="0" y="0" width="450" height="900"><g fill="#fff"><circle cx="215.4" cy="79.4" r="200.0" style="--i:0"/><circle cx="108.0" cy="304.1" r="102.5" style="--i:1"/><circle cx="296.4" cy="335.2" r="168.6" style="--i:2"/><circle cx="79.4" cy="459.0" r="69.6" style="--i:3"/><circle cx="378.6" cy="547.4" r="55.5" style="--i:4"/><circle cx="67.8" cy="616.8" r="92.3" style="--i:5"/><circle cx="92.6" cy="695.2" r="36.6" style="--i:6"/><circle cx="105.8" cy="855.3" r="55.2" style="--i:7"/><circle cx="255.9" cy="865.6" r="116.6" style="--i:8"/></g></mask></defs>
-                <image href="img/equipo/saioa-garabatos.png" width="450" height="900" mask="url(#m-saioa)"/>
+                <image href="img/equipo/saioa-garabatos.webp" width="450" height="900" mask="url(#m-saioa)"/>
               </svg>
               <svg class="member__chair" viewBox="0 0 120 130" aria-hidden="true"><path d="M22 8 Q60 -2 98 8 L94 62 H26Z" fill="#8FA432"/><rect x="14" y="60" width="92" height="18" rx="7" fill="#A6BC3E"/><path d="M22 78 L16 128 M98 78 L104 128 M36 78 L40 118 M84 78 L80 118" stroke="#8FA432" stroke-width="7" stroke-linecap="round"/></svg>
               <img class="member__person" src="img/equipo/saioa.webp" alt="Saioa Mateo" width="450" height="900" loading="lazy">
             </div>
-            <div class="member__back" aria-hidden="true"><img src="img/simbolo-blanco.svg" alt="" width="120" height="93"></div>
+            <div class="member__back" aria-hidden="true"><img loading="lazy" src="img/simbolo-blanco.svg" alt="" width="120" height="93"></div>
             </div>
             <p class="member__name">Saioa Mateo</p>
             <p class="member__role">Directora de arte</p>
@@ -471,12 +473,12 @@
               <span class="member__bg" aria-hidden="true"></span>
               <svg class="member__doodles" viewBox="0 0 450 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
                 <defs><mask id="m-latorre" maskUnits="userSpaceOnUse" x="0" y="0" width="450" height="900"><g fill="#fff"><circle cx="82.3" cy="79.4" r="95.2" style="--i:0"/><circle cx="330.4" cy="86.8" r="116.3" style="--i:1"/><circle cx="195.8" cy="101.3" r="69.3" style="--i:2"/><circle cx="350.4" cy="252.3" r="84.5" style="--i:3"/><circle cx="82.9" cy="265.2" r="63.6" style="--i:4"/><circle cx="214.4" cy="297.0" r="83.7" style="--i:5"/><circle cx="343.9" cy="404.0" r="88.7" style="--i:6"/><circle cx="89.4" cy="418.5" r="99.4" style="--i:7"/><circle cx="175.8" cy="487.3" r="24.6" style="--i:8"/><circle cx="28.3" cy="698.5" r="19.5" style="--i:9"/><circle cx="28.0" cy="795.2" r="21.5" style="--i:10"/><circle cx="80.7" cy="822.5" r="19.8" style="--i:11"/><circle cx="157.5" cy="893.6" r="83.2" style="--i:12"/><circle cx="345.2" cy="893.6" r="26.6" style="--i:13"/></g></mask></defs>
-                <image href="img/equipo/latorre-garabatos.png" width="450" height="900" mask="url(#m-latorre)"/>
+                <image href="img/equipo/latorre-garabatos.webp" width="450" height="900" mask="url(#m-latorre)"/>
               </svg>
               <svg class="member__chair" viewBox="0 0 120 130" aria-hidden="true"><path d="M22 8 Q60 -2 98 8 L94 62 H26Z" fill="#8FA432"/><rect x="14" y="60" width="92" height="18" rx="7" fill="#A6BC3E"/><path d="M22 78 L16 128 M98 78 L104 128 M36 78 L40 118 M84 78 L80 118" stroke="#8FA432" stroke-width="7" stroke-linecap="round"/></svg>
               <img class="member__person" src="img/equipo/latorre.webp" alt="Ibon Latorre" width="450" height="900" loading="lazy">
             </div>
-            <div class="member__back" aria-hidden="true"><img src="img/simbolo-blanco.svg" alt="" width="120" height="93"></div>
+            <div class="member__back" aria-hidden="true"><img loading="lazy" src="img/simbolo-blanco.svg" alt="" width="120" height="93"></div>
             </div>
             <p class="member__name">Ibon Latorre</p>
             <p class="member__role">Diseñador visual</p>
@@ -487,12 +489,12 @@
               <span class="member__bg" aria-hidden="true"></span>
               <svg class="member__doodles" viewBox="0 0 450 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
                 <defs><mask id="m-zigor" maskUnits="userSpaceOnUse" x="0" y="0" width="450" height="900"><g fill="#fff"><circle cx="386.7" cy="92.2" r="104.9" style="--i:0"/><circle cx="57.5" cy="102.9" r="121.7" style="--i:1"/><circle cx="248.5" cy="119.3" r="67.4" style="--i:2"/><circle cx="400.2" cy="316.9" r="84.2" style="--i:3"/><circle cx="316.6" cy="355.2" r="27.0" style="--i:4"/><circle cx="82.3" cy="364.8" r="128.9" style="--i:5"/><circle cx="92.6" cy="420.4" r="60.9" style="--i:6"/><circle cx="27.0" cy="455.5" r="47.6" style="--i:7"/><circle cx="414.6" cy="461.6" r="78.4" style="--i:8"/><circle cx="94.5" cy="513.3" r="29.1" style="--i:9"/><circle cx="432.3" cy="542.9" r="26.7" style="--i:10"/><circle cx="46.3" cy="558.3" r="63.5" style="--i:11"/><circle cx="431.4" cy="731.9" r="45.3" style="--i:12"/><circle cx="18.6" cy="798.1" r="71.1" style="--i:13"/><circle cx="104.1" cy="893.6" r="41.7" style="--i:14"/><circle cx="291.2" cy="893.6" r="105.6" style="--i:15"/></g></mask></defs>
-                <image href="img/equipo/zigor-garabatos.png" width="450" height="900" mask="url(#m-zigor)"/>
+                <image href="img/equipo/zigor-garabatos.webp" width="450" height="900" mask="url(#m-zigor)"/>
               </svg>
               <svg class="member__chair" viewBox="0 0 120 130" aria-hidden="true"><path d="M22 8 Q60 -2 98 8 L94 62 H26Z" fill="#8FA432"/><rect x="14" y="60" width="92" height="18" rx="7" fill="#A6BC3E"/><path d="M22 78 L16 128 M98 78 L104 128 M36 78 L40 118 M84 78 L80 118" stroke="#8FA432" stroke-width="7" stroke-linecap="round"/></svg>
               <img class="member__person" src="img/equipo/zigor.webp" alt="Zigor Picabea" width="450" height="900" loading="lazy">
             </div>
-            <div class="member__back" aria-hidden="true"><img src="img/simbolo-blanco.svg" alt="" width="120" height="93"></div>
+            <div class="member__back" aria-hidden="true"><img loading="lazy" src="img/simbolo-blanco.svg" alt="" width="120" height="93"></div>
             </div>
             <p class="member__name">Zigor Picabea</p>
             <p class="member__role">Modelador 3D</p>
@@ -513,14 +515,14 @@
       </div>
       <a class="ring" href="https://www.instagram.com/contactobatu/" target="_blank" rel="noopener" aria-label="Ver stories, reels y publicaciones de @contactobatu en Instagram">
         <ul class="ring__track" aria-hidden="true">
-          <li class="igc igc--reel"><video src="img/redes/reel1.mp4" poster="img/redes/reel1.jpg" muted loop playsinline preload="metadata"></video><span class="igc__kind"><svg viewBox="0 0 24 24" class="o"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M9 3l3 5.5M14.5 3l3 5.5M10 12v5l4.5-2.5z"/></svg></span><span class="igc__cap"><span class="igc__av"><img src="img/simbolo-blanco.svg" alt="" width="12" height="10"></span><b>contactobatu</b></span></li>
+          <li class="igc igc--reel"><video src="img/redes/reel1.mp4" poster="img/redes/reel1.webp" muted loop playsinline preload="none"></video><span class="igc__kind"><svg viewBox="0 0 24 24" class="o"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M9 3l3 5.5M14.5 3l3 5.5M10 12v5l4.5-2.5z"/></svg></span><span class="igc__cap"><span class="igc__av"><img src="img/simbolo-blanco.svg" alt="" width="12" height="10"></span><b>contactobatu</b></span></li>
           <li class="igc igc--story"><img src="img/redes/story1.webp" alt="" loading="lazy"><span class="igc__bars"><i></i><i></i><i></i></span></li>
           <li class="igc igc--post"><span class="igc__head"><span class="igc__av"><img src="img/simbolo-blanco.svg" alt="" width="12" height="10"></span><b>contactobatu</b><small>Euskadi</small></span><img src="img/redes/post1.webp" alt="" loading="lazy"><span class="igc__acts"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3 1.7-1.8 3.1-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg><svg viewBox="0 0 24 24" class="o"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-4.2A8.5 8.5 0 1 1 20.5 11.5z"/></svg><svg viewBox="0 0 24 24" class="o"><path d="M21 3 3 10.5l7 2.5 2.5 7L21 3zM10 13l5-5"/></svg></span><span class="igc__likes">214 Me gusta</span><span class="igc__txt"><b>contactobatu</b> Ezagutu BATU! La app para familias recién llegadas.</span></li>
           <li class="igc igc--post"><span class="igc__head"><span class="igc__av"><img src="img/simbolo-blanco.svg" alt="" width="12" height="10"></span><b>contactobatu</b><small>Euskadi</small></span><img src="img/redes/post2.webp" alt="" loading="lazy"><span class="igc__acts"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3 1.7-1.8 3.1-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg><svg viewBox="0 0 24 24" class="o"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-4.2A8.5 8.5 0 1 1 20.5 11.5z"/></svg><svg viewBox="0 0 24 24" class="o"><path d="M21 3 3 10.5l7 2.5 2.5 7L21 3zM10 13l5-5"/></svg></span><span class="igc__likes">187 Me gusta</span><span class="igc__txt"><b>contactobatu</b> Ongi etorri! Bienvenidos a Euskadi 💛</span></li>
-          <li class="igc igc--reel"><video src="img/redes/reel2.mp4" poster="img/redes/reel2.jpg" muted loop playsinline preload="metadata"></video><span class="igc__kind"><svg viewBox="0 0 24 24" class="o"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M9 3l3 5.5M14.5 3l3 5.5M10 12v5l4.5-2.5z"/></svg></span><span class="igc__cap"><span class="igc__av"><img src="img/simbolo-blanco.svg" alt="" width="12" height="10"></span><b>contactobatu</b></span></li>
+          <li class="igc igc--reel"><video src="img/redes/reel2.mp4" poster="img/redes/reel2.webp" muted loop playsinline preload="none"></video><span class="igc__kind"><svg viewBox="0 0 24 24" class="o"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M9 3l3 5.5M14.5 3l3 5.5M10 12v5l4.5-2.5z"/></svg></span><span class="igc__cap"><span class="igc__av"><img src="img/simbolo-blanco.svg" alt="" width="12" height="10"></span><b>contactobatu</b></span></li>
           <li class="igc igc--story"><img src="img/redes/story2.webp" alt="" loading="lazy"><span class="igc__bars"><i></i><i></i><i></i></span></li>
           <li class="igc igc--post"><span class="igc__head"><span class="igc__av"><img src="img/simbolo-blanco.svg" alt="" width="12" height="10"></span><b>contactobatu</b><small>Euskadi</small></span><img src="img/redes/post3.webp" alt="" loading="lazy"><span class="igc__acts"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3 1.7-1.8 3.1-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg><svg viewBox="0 0 24 24" class="o"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-4.2A8.5 8.5 0 1 1 20.5 11.5z"/></svg><svg viewBox="0 0 24 24" class="o"><path d="M21 3 3 10.5l7 2.5 2.5 7L21 3zM10 13l5-5"/></svg></span><span class="igc__likes">162 Me gusta</span><span class="igc__txt"><b>contactobatu</b> Leku berria, etxe berria. Empezar de cero es más fácil juntos.</span></li>
-          <li class="igc igc--reel"><video src="img/redes/reel3.mp4" poster="img/redes/reel3.jpg" muted loop playsinline preload="metadata"></video><span class="igc__kind"><svg viewBox="0 0 24 24" class="o"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M9 3l3 5.5M14.5 3l3 5.5M10 12v5l4.5-2.5z"/></svg></span><span class="igc__cap"><span class="igc__av"><img src="img/simbolo-blanco.svg" alt="" width="12" height="10"></span><b>contactobatu</b></span></li>
+          <li class="igc igc--reel"><video src="img/redes/reel3.mp4" poster="img/redes/reel3.webp" muted loop playsinline preload="none"></video><span class="igc__kind"><svg viewBox="0 0 24 24" class="o"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M3 8.5h18M9 3l3 5.5M14.5 3l3 5.5M10 12v5l4.5-2.5z"/></svg></span><span class="igc__cap"><span class="igc__av"><img src="img/simbolo-blanco.svg" alt="" width="12" height="10"></span><b>contactobatu</b></span></li>
           <li class="igc igc--story"><img src="img/redes/story3.webp" alt="" loading="lazy"><span class="igc__bars"><i></i><i></i><i></i></span></li>
           <li class="igc igc--post"><span class="igc__head"><span class="igc__av"><img src="img/simbolo-blanco.svg" alt="" width="12" height="10"></span><b>contactobatu</b><small>Euskadi</small></span><img src="img/redes/post4.webp" alt="" loading="lazy"><span class="igc__acts"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3 1.7-1.8 3.1-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg><svg viewBox="0 0 24 24" class="o"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-4.2A8.5 8.5 0 1 1 20.5 11.5z"/></svg><svg viewBox="0 0 24 24" class="o"><path d="M21 3 3 10.5l7 2.5 2.5 7L21 3zM10 13l5-5"/></svg></span><span class="igc__likes">143 Me gusta</span><span class="igc__txt"><b>contactobatu</b> Ezagutu zure udalerria: tu ayuntamiento, a un toque.</span></li>
           <li class="igc igc--post"><span class="igc__head"><span class="igc__av"><img src="img/simbolo-blanco.svg" alt="" width="12" height="10"></span><b>contactobatu</b><small>Euskadi</small></span><img src="img/redes/post5.webp" alt="" loading="lazy"><span class="igc__acts"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.6 1.2 5.3 3 1.7-1.8 3.1-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg><svg viewBox="0 0 24 24" class="o"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-4.2A8.5 8.5 0 1 1 20.5 11.5z"/></svg><svg viewBox="0 0 24 24" class="o"><path d="M21 3 3 10.5l7 2.5 2.5 7L21 3zM10 13l5-5"/></svg></span><span class="igc__likes">198 Me gusta</span><span class="igc__txt"><b>contactobatu</b> Ulertu eskolan gertatzen dena 📚</span></li>
@@ -618,7 +620,7 @@
     <div class="wrap">
       <div class="footer__top">
         <div class="footer__brand">
-          <img src="img/logo-batu-blanco.svg" alt="BATU" width="120" height="31">
+          <img loading="lazy" src="img/logo-batu-blanco.svg" alt="BATU" width="120" height="31">
           <p>Acogida y autonomía en Euskadi.</p>
         </div>
         <nav class="footer__cols" aria-label="Pie de página">
@@ -658,15 +660,15 @@
     </div>
   </footer>
 
-  <script src="js/lib/d3.min.js"></script>
-  <script src="js/lib/topojson-client.min.js"></script>
-  <script src="js/mundo.js"></script>
-  <script src="js/paises.js?v=20261216r"></script>
-  <script src="js/globo.js?v=20261216r"></script>
-  <script src="js/main.js?v=20261216r"></script>
-  <script src="js/animaciones.js?v=20261216r"></script>
-  <script src="js/chatbot-idiomas.js?v=20261216r"></script>
-  <script src="js/chatbot-faq.js?v=20261216r"></script>
-  <script src="js/chatbot.js?v=20261216r"></script>
+  <script defer src="js/lib/d3-batu.min.js"></script>
+  <script defer src="js/lib/topojson-client.min.js"></script>
+  <script defer src="js/mundo.js"></script>
+  <script defer src="js/paises.js?v=20261216s"></script>
+  <script defer src="js/globo.js?v=20261216s"></script>
+  <script defer src="js/main.js?v=20261216s"></script>
+  <script defer src="js/animaciones.js?v=20261216s"></script>
+  <script defer src="js/chatbot-idiomas.js?v=20261216s"></script>
+  <script defer src="js/chatbot-faq.js?v=20261216s"></script>
+  <script defer src="js/chatbot.js?v=20261216s"></script>
 </body>
 </html>
