@@ -1112,15 +1112,27 @@ a:focus-visible > .roll .roll__in, a:focus-visible > .roll::after,
 
 /* Redes: franja de Instagram tras el equipo */
 .social { background: var(--yellow, #FDC950); padding: 56px 0; }
-.social__inner { display: grid; grid-template-columns: auto 1fr auto; gap: 40px; align-items: center; }
+.social__inner { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
 .social .h2 { margin: 6px 0 8px; }
 .social .lead { margin: 0; max-width: 560px; color: rgba(33, 26, 30, .85); }
 .social__badge { width: 96px; height: 96px; border-radius: 28px; background: var(--ink); color: var(--yellow, #FDC950); display: grid; place-items: center; transition: rotate .35s cubic-bezier(.3,1.6,.5,1); }
 .social__badge svg { width: 52px; height: 52px; fill: none; stroke: currentColor; stroke-width: 1.8; }
 .social:hover .social__badge { rotate: -8deg; }
-.social__btn { white-space: nowrap; }
+/* Botón de Instagram: solo el logo; al pasar el ratón, el nombre sale del logo hacia la izquierda */
+.ig-btn { position: relative; justify-self: end; display: inline-flex; align-items: center; height: 64px; padding: 0 16px; border-radius: 20px; background: var(--red); color: var(--white); text-decoration: none; font-weight: 600; font-size: 17px; transition: background-color .2s var(--ease); }
+.ig-btn::after { content: ""; position: absolute; inset: -8px; border-radius: 28px; }
+.ig-btn:hover { background: #C42A3D; }
+.ig-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.ig-btn__ic { width: 32px; height: 32px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.9; transition: rotate .45s cubic-bezier(.3,1.6,.5,1); }
+.ig-btn__txt { display: inline-block; max-width: 0; overflow: hidden; white-space: nowrap; opacity: 0; translate: 24px 0; clip-path: inset(0 0 0 0); transition: max-width .45s cubic-bezier(.2,.8,.2,1), opacity .25s ease, translate .45s cubic-bezier(.2,.8,.2,1), margin .45s cubic-bezier(.2,.8,.2,1); }
+.ig-btn:hover .ig-btn__txt, .ig-btn:focus-visible .ig-btn__txt { max-width: 180px; opacity: 1; translate: 0 0; margin-right: 12px; transition-delay: 0s, .08s, 0s, 0s; }
+.ig-btn:hover .ig-btn__ic, .ig-btn:focus-visible .ig-btn__ic { rotate: -12deg; }
+.ig-btn:active { transform: scale(.97); }
+/* En pantallas táctiles no hay ratón: el nombre se ve siempre */
+@media (hover: none) { .ig-btn__txt { max-width: 180px; opacity: 1; translate: 0 0; margin-right: 12px; } }
 @media (max-width: 760px) {
   .social__inner { grid-template-columns: 1fr; gap: 20px; }
+  .ig-btn { justify-self: start; }
   .social__badge { width: 72px; height: 72px; border-radius: 22px; }
   .social__badge svg { width: 40px; height: 40px; }
 }
