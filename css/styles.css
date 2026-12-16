@@ -1161,7 +1161,7 @@ a:focus-visible > .roll .roll__in, a:focus-visible > .roll::after,
   .posts { height: 400px; }
   .post { width: 190px; margin: -140px 0 0 -95px; }
   .posts:hover .post--1 { --x: -120px; } .posts:hover .post--4 { --x: 120px; }
-  .social__visual .ig-btn { position: relative; right: auto; bottom: auto; margin-top: 28px; }
+  .social__visual .ig-btn { position: relative; right: auto; bottom: auto; margin-top: 28px; justify-self: center; }
   .social__pop--2 { bottom: 76px; }
 }
 
