@@ -2,10 +2,10 @@ BATU, prototipo de la app para iPhone
 
 - Es una web instalable: súbela a una dirección https (por ejemplo GitHub Pages) y ábrela en Safari.
   Luego: Compartir > Añadir a pantalla de inicio.
-- En el ordenador se ve dentro de un móvil, con un índice de las 14 pantallas.
+- En el ordenador se ve dentro de un móvil, con un índice de las 17 pantallas.
 - js/textos.js: textos de la interfaz en 6 idiomas (es, eu, ar, ro, ur, fr).
 - js/datos.js: lugares, frases del personaje, guías, avisos y mensajes del chat.
-- js/app.js: las 14 pantallas y la navegación. js/mapa.js: el mapa interactivo. css/app.css: la estructura. css/look.css: el aspecto de la web de BATU.
+- js/app.js: las pantallas y la navegación. js/mapa.js: el mapa interactivo. css/app.css: la estructura. css/look.css: el aspecto de la web de BATU.
 - js/tinta.js: el fondo de color de Inicio e Idioma. js/particulas.js: el símbolo de puntos al final de Ajustes.
 - Al cambiar algo, sube el número de VERSION en sw.js para que los móviles cojan la versión nueva.
 - Mapa: motor MapLibre GL en lib/ (licencia BSD). datos/mapa-*.js: calles, edificios, parques y sitios de cada ciudad.
@@ -15,5 +15,7 @@ BATU, prototipo de la app para iPhone
 - Fotos de los lugares en img/lugares/: id.webp (grande) e id-p.webp (pequeña, para listas y pines). El autor va en js/datos.js y sale en cada ficha.
   Udalinfo y el colegio llevan una foto de ejemplo. San Telmo lleva una de la Parte Vieja: cámbiala por una del museo con el mismo nombre
   de archivo y quita su nota y su autor en js/datos.js. Unsplash y Pexels permiten usarlas gratis.
-- Circular de la excursión a Albaola en docs/: un PDF y su vista (.webp) por idioma. Es un ejemplo: fecha, horario y precio son inventados.
+- js/calendario.js: el calendario de las familias y la vista de colaborador (el colegio). Todo se guarda en este móvil: es una simulación.
+  Lo que el colegio puede enviar está en EVENTOS, en js/datos.js.
+- Circulares de Albaola y San Telmo en docs/: un PDF y su vista (.webp) por idioma. Son ejemplos: fecha, horario y precio son inventados.
   Para cambiar el texto, edita los archivos de la carpeta app/pdf-fuente del proyecto y vuelve a generarlos.

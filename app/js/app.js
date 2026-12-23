@@ -5,6 +5,7 @@ const CLAVE = 'batu-app-v1';
 const nuevo = () => ({
   listo: false, idioma: (IDIOMAS.find(i => (navigator.language || '').startsWith(i.id)) || IDIOMAS[0]).id,
   nombre: '', etapa: 'primaria', ciudad: 'ssd', guardados: [], visitados: [], leidos: [], chatsLeidos: [], pasos: [], chats: {},
+  rol: 'familia', idiomaOtro: 'es', agenda: agendaInicial(), nuevosCal: ['reunion', 'albaola'],
   texto: 0, leerSolo: false, avCole: true, avCultura: true, ubicacion: true,
 });
 let E = nuevo();
@@ -70,8 +71,8 @@ function cerrarHoja() { $('#hoja').replaceChildren(); $('#app').inert = false; v
 const fl = ico('flecha', 'espejo');
 const btnAtras = `<button class="redondo" data-acc="atras" aria-label="{atras}">${ico('atras', 'espejo')}</button>`;
 const cabecera = (tit, extra = '') => `<header class="cab">${btnAtras.replace('{atras}', t('atras'))}<h1>${tit}</h1>${extra}</header>`;
-const nav = act => `<nav class="barra">${[['inicio', 'casa', 'inicio'], ['mapa', 'mapa', 'mapa'], ['chats', 'chat', 'chat'], ['perfil', 'persona', 'perfil']].map(([r, i, k]) =>
-  `<button data-ir="${r}" data-raiz ${act === r ? 'aria-current="page"' : ''}>${ico(i)}<span>${t(k)}</span>${r === 'chats' && sinLeer() ? `<b class="punto">${sinLeer()}</b>` : ''}</button>`).join('')}</nav>`;
+const nav = act => `<nav class="barra">${[['inicio', 'casa', 'inicio'], ['mapa', 'mapa', 'mapa'], ['calendario', 'calendario', 'calendario'], ['chats', 'chat', 'chat'], ['perfil', 'persona', 'perfil']].map(([r, i, k]) =>
+  `<button data-ir="${r}" data-raiz ${act === r ? 'aria-current="page"' : ''}>${ico(i)}<span>${t(k)}</span>${(r === 'chats' && sinLeer()) || (r === 'calendario' && E.nuevosCal.length) ? `<b class="punto">${r === 'chats' ? sinLeer() : E.nuevosCal.length}</b>` : ''}</button>`).join('')}</nav>`;
 const sinLeer = () => CHATS.filter(c => !E.chatsLeidos.includes(c.id) && c.id !== 'batu').length;
 const avisosVis = () => AVISOS.filter(a => (a.tipo === 'cole' ? E.avCole : E.avCultura) && !(E.etapa === 'ninguno' && a.cat === 'educacion'));
 const avisosNuevos = () => avisosVis().filter(a => !E.leidos.includes(a.id));
@@ -84,6 +85,7 @@ const inicial = () => esc((E.nombre.trim()[0] || 'B').toUpperCase());
 let filtro = { q: '', cat: 'todo', cerca: false, nuevos: false }, pagina = 0, pestana = 'guardados', elegido = null, mapa = null, limpiar = null, borrador = {};
 
 const PANTALLAS = {
+  ...PANTALLAS_CAL,
   idioma: () => ({ cls: 'p-idioma', html: `
     ${E.listo ? `<header class="cab">${btnAtras.replace('{atras}', t('atras'))}</header>` : ''}
     <div class="rueda"><img class="logo" src="img/logo-batu-negro.svg" alt="BATU"><h1>${t('idiomaTitulo')}</h1><p class="suave">${t('idiomaNota')}</p>
@@ -101,13 +103,14 @@ const PANTALLAS = {
     <footer class="pie"><div class="puntos" aria-hidden="true">${[0, 1, 2].map(i => `<i class="${i === pagina ? 'on' : ''}"></i>`).join('')}</div><button class="btn" data-acc="sigPres">${pagina < 2 ? t('siguiente') : t('continuar')}${fl}</button></footer>` }),
 
   'perfil-nuevo': () => {
-    const b = borrador = { nombre: E.nombre, etapa: E.etapa, ciudad: E.ciudad, ...borrador };
+    const b = borrador = { papel: 'familia', nombre: E.nombre, etapa: E.etapa, ciudad: E.ciudad, ...borrador }, colab = b.papel === 'colab';
     const op = (campo, vs) => vs.map(([v, n]) => `<button type="button" role="radio" aria-checked="${b[campo] === v}" data-campo="${campo}" data-valor="${v}">${n}</button>`).join('');
     return { cls: 'p-form', html: `${cabecera(E.listo ? t('editarPerfil') : '')}
       <form class="rueda" id="form" novalidate>${E.listo ? '' : `<h1 class="gran">${t('perfilNuevoT')}</h1>`}<p class="suave">${t('perfilNuevoP')}</p>
+      ${E.listo ? '' : `<h2 id="l0">${t('quienEres')}</h2><div class="opc dos" role="radiogroup" aria-labelledby="l0">${op('papel', [['familia', t('familia')], ['colab', t('colaborador')]])}</div>`}
       <label for="nombre">${t('tuNombre')}</label><input id="nombre" name="nombre" autocomplete="given-name" maxlength="24" value="${esc(b.nombre)}" aria-describedby="err"><p class="err" id="err" role="alert"></p>
-      <h2 id="l1">${t('dondeVives')}</h2><div class="opc dos" role="radiogroup" aria-labelledby="l1">${op('ciudad', Object.entries(CIUDADES).map(([k, c]) => [k, c.nombre]))}</div>
-      <h2 id="l2">${t('hijos')}</h2><div class="opc" role="radiogroup" aria-labelledby="l2">${op('etapa', ['infantil', 'primaria', 'secundaria', 'ninguno'].map(k => [k, t(k)]))}</div></form>
+      ${colab ? `<p class="suave">${t('colabQue')}</p>` : `<h2 id="l1">${t('dondeVives')}</h2><div class="opc dos" role="radiogroup" aria-labelledby="l1">${op('ciudad', Object.entries(CIUDADES).map(([k, c]) => [k, c.nombre]))}</div>
+      <h2 id="l2">${t('hijos')}</h2><div class="opc" role="radiogroup" aria-labelledby="l2">${op('etapa', ['infantil', 'primaria', 'secundaria', 'ninguno'].map(k => [k, t(k)]))}</div>`}</form>
       <footer class="pie"><button class="btn" form="form">${E.listo ? t('guardarCambios') : t('crearPerfil') + fl}</button></footer>` };
   },
 
@@ -200,7 +203,7 @@ const PANTALLAS = {
   },
 
   perfil: () => ({ cls: 'p-perfil', html: `<div class="rueda"><header class="tarjeta"><span class="cara">${inicial()}</span><h1><bdi>${esc(E.nombre || 'BATU')}</bdi></h1><p><bdi>${CIUDADES[E.ciudad].nombre}</bdi>${E.etapa !== 'ninguno' ? coma() + t(E.etapa) : ''}</p><button class="btn dos mini2" data-ir="perfil-nuevo">${t('editarPerfil')}</button></header>
-      <ul class="lista menu">${[['guardados', 'marca', t('misLugares'), t('progreso', { n: E.visitados.length, m: LUGARES.filter(l => l.ra).length })], ['avisos', 'campana', t('avisos'), avisosNuevos().length || ''], ['idioma', 'globo', t('idioma'), `<bdi>${IDIOMAS[li()].nombre}</bdi>`], ['ajustes', 'ajustes', t('ajustes'), '']].map(([r, i, n, s]) => `<li><button class="fila" data-ir="${r}">${ico(i)}<span class="cuerpo"><b>${n}</b>${s ? `<small>${s}</small>` : ''}</span>${ico('sig', 'espejo')}</button></li>`).join('')}</ul></div>${nav('perfil')}` }),
+      <ul class="lista menu">${[['guardados', 'marca', t('misLugares'), t('progreso', { n: E.visitados.length, m: LUGARES.filter(l => l.ra).length })], ['avisos', 'campana', t('avisos'), avisosNuevos().length || ''], ['idioma', 'globo', t('idioma'), `<bdi>${IDIOMAS[li()].nombre}</bdi>`], ['colab', 'educacion', t('vistaColab'), t('demo')], ['ajustes', 'ajustes', t('ajustes'), '']].map(([r, i, n, s]) => `<li><button class="fila" data-ir="${r}">${ico(i)}<span class="cuerpo"><b>${n}</b>${s ? `<small>${s}</small>` : ''}</span>${ico('sig', 'espejo')}</button></li>`).join('')}</ul></div>${nav('perfil')}` }),
 
   ajustes: () => {
     const sw = (k, i, n) => `<li><button class="fila" role="switch" aria-checked="${E[k]}" data-sw="${k}">${ico(i)}<span class="cuerpo"><b>${n}</b></span><span class="sw"></span></button></li>`;
@@ -349,7 +352,7 @@ const hilo = id => (E.chats[id] ||= CHATS.find(c => c.id === id).inicio.map(k =>
 for (const c of CHATS) for (const [i, k] of c.inicio.entries()) if (E.chats[c.id] && !E.chats[c.id].some(m => m.k === k)) {
   E.chats[c.id].splice(i, 0, { k, h: '10:24' }); E.chatsLeidos = E.chatsLeidos.filter(x => x !== c.id);
 }
-const docIdioma = m => (m.ori ? 1 : li());
+const docIdioma = m => (m.ori && E.rol !== 'colab' ? 1 : li());
 const docRuta = (k, i) => `docs/${DOCS[k].archivo}-${IDIOMAS[i].id}`;
 function hojaDoc(id, i) {
   const m = hilo(id)[i], n = docIdioma(m), r = docRuta(m.k, n);
@@ -358,17 +361,19 @@ function hojaDoc(id, i) {
     ${self === top ? `<a class="btn" href="${r}.pdf" target="_blank" rel="noopener">${t('abrirPdf')}</a>` : `<p class="suave">${t('tocaZoom')}</p>`}`);
   $('.hoja').classList.add('doc');
 }
+const adjunto = (id, m, i) => (DOCS[m.k] ? `<button class="adjunto" data-doc="${id}:${i}"><img src="${docRuta(m.k, docIdioma(m))}.webp" alt=""><span class="cuerpo"><b>${DOCS[m.k].nombre[docIdioma(m)]}</b><small>${t('pdf1')}</small></span></button>` : '');
 function burbuja(id, m, i) {
-  if (m.yo) return `<div class="burb a"><p dir="auto">${m.txt ? esc(m.txt) : tr(M[m.k])}</p></div><small class="pieb a">${m.h}</small>`;
-  const doble = id !== 'batu' && E.idioma !== 'eu';
-  return `<div class="burb de"><p ${m.ori && doble ? 'lang="eu" dir="ltr"' : ''}>${m.ori && doble ? M[m.k][1] : tr(M[m.k])}</p>${DOCS[m.k] ? `<button class="adjunto" data-doc="${id}:${i}"><img src="${docRuta(m.k, docIdioma(m))}.webp" alt=""><span class="cuerpo"><b>${DOCS[m.k].nombre[docIdioma(m)]}</b><small>${t('pdf1')}</small></span></button>` : ''}</div><small class="pieb">${m.h}${doble ? ` <span>${t('traducido')}</span> <button data-ori="${i}">${t(m.ori ? 'verTraduccion' : 'verOriginal')}</button>` : ''}</small>`;
+  if (m.yo) return `<div class="burb a"><p dir="auto">${m.txt ? esc(m.txt) : tr(M[m.k])}</p>${sobreCita(m)}</div><small class="pieb a">${m.h}</small>`;
+  const doble = id !== 'batu' && E.idioma !== 'eu' && !m.txt;
+  return `<div class="burb de"><p ${m.ori && doble ? 'lang="eu" dir="ltr"' : 'dir="auto"'}>${m.txt ? esc(m.txt) : m.ori && doble ? M[m.k][1] : tr(M[m.k])}</p>${adjunto(id, m, i)}${citaMsg(m)}</div><small class="pieb">${m.h}${m.txt ? ` <span>${t('sinTraducir')}</span>` : ''}${doble ? ` <span>${t('traducido')}</span> <button data-ori="${i}">${t(m.ori ? 'verTraduccion' : 'verOriginal')}</button>` : ''}</small>`;
 }
 function mandar(id, m) {
   const c = CHATS.find(x => x.id === id), par = c.opciones.find(o => o[0] === m.k);
+  if (m.k === 'qPuede' && !m.ev && cita('albaola')) { m.ev = 'albaola'; cita('albaola').resp = 'si'; }
   hilo(id).push({ yo: 1, h: hora(), ...m }); delete borrador['c' + id]; escribe = id; salvar(); pintar(true);
   setTimeout(() => {
     if (!E.chats[id]) return; // se borraron los datos mientras tanto
-    hilo(id).push({ k: par ? par[1] : id === 'batu' ? 'bHola' : 'gracias', h: hora() });
+    hilo(id).push({ k: m.r || (par ? par[1] : id === 'batu' ? 'bHola' : 'gracias'), h: hora() });
     if (escribe === id) escribe = null;
     const r = ruta(); if (r[0] !== 'chat' || r[1] !== id) E.chatsLeidos = E.chatsLeidos.filter(x => x !== id);
     salvar();
@@ -390,20 +395,22 @@ function ruta() {
   if (['lugar', 'camara', 'chat'].includes(a)) { const id = b.join('-'); if (a === 'chat' ? CHATS.some(c => c.id === id) : lugar(id) && (a === 'lugar' || lugar(id).ra)) return [a, id]; }
   const r = PANTALLAS[h] && !['lugar', 'camara', 'chat'].includes(h) ? h : '';
   if (!E.listo && !PRIMERAS.includes(r)) return ['idioma'];
-  return [r || 'inicio'];
+  return [r || (E.rol === 'colab' ? 'colab' : 'inicio')];
 }
 function ir(r, { raiz = false, cambia = false } = {}) {
   cerrarHoja(); dir = raiz ? 'raiz' : 'ad';
   if (location.hash.slice(1) === r) return pintar();
   if (cambia) { location.replace('#' + r); } else { prof++; location.hash = r; }
 }
-const PADRE = { 'perfil-nuevo': () => (E.listo ? 'perfil' : 'presentacion'), presentacion: () => 'idioma', idioma: () => 'ajustes', camara: id => 'lugar-' + id, chat: () => 'chats', lugar: () => 'mapa', ajustes: () => 'perfil', guardados: () => 'perfil' };
+const PADRE = { 'perfil-nuevo': () => (E.listo ? 'perfil' : 'presentacion'), presentacion: () => 'idioma', idioma: () => (E.rol === 'colab' ? 'colab' : 'ajustes'), colab: () => 'perfil', 'colab-chat': () => 'colab', camara: id => 'lugar-' + id, chat: () => 'chats', lugar: () => 'mapa', ajustes: () => 'perfil', guardados: () => 'perfil' };
 function atras() {
   dir = 'at';
   if (prof > 0) { prof--; history.back(); } else { const [r, id] = ruta(); location.replace('#' + (PADRE[r]?.(id) || 'inicio')); }
 }
 function pintar(quieto) {
-  const [r, id] = ruta(), app = $('#app'), L = IDIOMAS[li()], sc = quieto && $('.rueda', app)?.scrollTop;
+  const [r, id] = ruta(), rol = r.startsWith('colab') ? 'colab' : r === 'idioma' ? E.rol : 'familia';
+  if (rol !== E.rol) cambiarRol(rol); // cada pantalla es de la familia o del colaborador
+  const app = $('#app'), L = IDIOMAS[li()], sc = quieto && $('.rueda', app)?.scrollTop;
   limpiar?.(); limpiar = null; if (!quieto) callar();
   document.documentElement.lang = L.id; document.documentElement.dir = L.rtl ? 'rtl' : 'ltr';
   document.documentElement.dataset.texto = E.texto;
@@ -415,13 +422,14 @@ function pintar(quieto) {
   $('#movil').dataset.p = sitioAu || '';
   au.classList.toggle('off', !sitioAu || sitioAu === 'pres1' || sitioAu === 'pres2'); window.despertarTinta?.();
   if (!quieto) { app.style.animation = 'none'; void app.offsetWidth; app.style.animation = ''; }
-  $('#indice').innerHTML = INDICE.map(([h, n]) => `<li><button data-salto="${h}" ${h.split('-')[0] === r || h === r ? 'aria-current="page"' : ''}>${n}</button></li>`).join('');
+  $('#indice').innerHTML = INDICE.map(([h, n]) => `<li><button data-salto="${h}" ${(id && h.split('-')[0] === r) || h === r ? 'aria-current="page"' : ''}>${n}</button></li>`).join('');
   dir = 'ad';
 }
-const INDICE = [['idioma', 'Idioma'], ['presentacion', 'Presentación'], ['perfil-nuevo', 'Crear perfil'], ['inicio', 'Inicio'], ['mapa', 'Mapa'], ['buscar', 'Buscador y filtros'], ['lugar-peine', 'Ficha del lugar'], ['camara-peine', 'Cámara con personaje'], ['guardados', 'Mis lugares'], ['chats', 'Mensajes'], ['chat-cole', 'Chat con el centro'], ['avisos', 'Avisos'], ['perfil', 'Perfil'], ['ajustes', 'Ajustes']];
+const INDICE = [['idioma', 'Idioma'], ['presentacion', 'Presentación'], ['perfil-nuevo', 'Crear perfil'], ['inicio', 'Inicio'], ['mapa', 'Mapa'], ['buscar', 'Buscador y filtros'], ['lugar-peine', 'Ficha del lugar'], ['camara-peine', 'Cámara con personaje'], ['guardados', 'Mis lugares'], ['chats', 'Mensajes'], ['chat-cole', 'Chat con el centro'], ['avisos', 'Avisos'], ['perfil', 'Perfil'], ['ajustes', 'Ajustes'], ['calendario', 'Calendario'], ['colab', 'Colaborador'], ['colab-chat', 'Chat del colaborador']];
 
 /* ---------- Acciones ---------- */
 const ACC = {
+  ...ACC_CAL,
   atras, cerrarHoja,
   ampliarDoc: b => b.classList.toggle('grande'),
   finIdioma: () => (E.listo ? atras() : (pagina = 0, ir('presentacion'))),
@@ -474,9 +482,13 @@ document.addEventListener('submit', e => {
   e.preventDefault();
   if (e.target.id === 'form') {
     const n = borrador.nombre.trim(); if (!n) { $('#err').textContent = t('faltaNombre'); return $('#nombre').focus(); }
+    if (borrador.papel === 'colab') { // la familia de la demo es Amina, que usa árabe
+      Object.assign(E, { nombreCole: n, nombre: 'Amina', listo: true, rol: 'colab', idiomaOtro: E.idioma === 'ar' ? 'es' : 'ar' }); borrador = {}; salvar(); prof = 0; return ir('colab', { cambia: true });
+    }
     const era = E.listo; Object.assign(E, { nombre: n, etapa: borrador.etapa, ciudad: borrador.ciudad, listo: true }); borrador = {}; elegido = null; salvar();
     if (era) { avisar(t('perfilGuardado')); atras(); } else { prof = 0; ir('inicio', { cambia: true }); }
   }
+  FORMS_CAL[e.target.id]?.(e.target);
   if (e.target.id === 'enviar') { const v = $('#msg').value.trim(); if (v) { mandar(ruta()[1], { txt: v }); $('#msg').focus(); } }
 });
 document.addEventListener('keydown', e => {
@@ -484,7 +496,7 @@ document.addEventListener('keydown', e => {
   const g = e.target.closest?.('[role=radiogroup]');
   if (g && /^Arrow/.test(e.key)) { e.preventDefault(); const x = [...g.querySelectorAll('[role=radio]')], i = x.indexOf(e.target), n = x[(i + (/Down|Right/.test(e.key) ? 1 : -1) + x.length) % x.length]; n.focus(); n.click(); }
 });
-addEventListener('hashchange', () => { if (ruta()[0] !== 'perfil-nuevo') delete borrador.nombre, delete borrador.etapa, delete borrador.ciudad; if ($('#hoja').firstChild) cerrarHoja(); if (Date.now() - hAviso > 500) $('#aviso').classList.remove('ver'); pintar(); });
+addEventListener('hashchange', () => { if (ruta()[0] !== 'perfil-nuevo') delete borrador.nombre, delete borrador.etapa, delete borrador.ciudad, delete borrador.papel; if ($('#hoja').firstChild) cerrarHoja(); if (Date.now() - hAviso > 500) $('#aviso').classList.remove('ver'); pintar(); });
 const encajar = () => $('#movil').style.setProperty('--z', Math.min(1, (innerHeight - 56) / 852));
 addEventListener('resize', encajar); encajar();
 pintar();
