@@ -150,38 +150,43 @@ function rehacer(fn, foco) {
   if (foco) $(foco, h)?.focus({ preventScroll: true });
 }
 const campoFecha = (f, h, fijo) => `<div class="dos-campos"><label>${t('dia')}<input type="date" name="f" value="${f}" required ${fijo ? 'readonly tabindex="-1"' : ''}></label><label>${t('hora')}<input type="time" name="h" value="${h}" ${fijo ? 'readonly tabindex="-1"' : ''}></label></div>`;
-/* hoja corta para el día elegido. Con «Más opciones», o al cambiar un plan, salen también el día y la persona */
-let plan = null;
 /* tarjeta del día: cada plan en el color sólido de su tipo */
 function hojaDia() {
   abrirHoja(`${tituloHoja(fechaTxt(dia))}<ul class="planes">${delDia(dia).map(e => { const nota = e.ev ? tr(EVENTOS[e.ev].p) : esc(e.nota || ''); return `<li><button class="${col(e)} ${e.hecho ? 'ya' : ''}" data-acc="verCita" data-id="${e.id}"><small>${[horaTxt(e.h), nomTipo(tipoDe(e)), e.para && `<bdi>${esc(e.para)}</bdi>`].filter(Boolean).join(coma())}</small><b>${titulo(e)}</b>${nota ? `<span dir="auto">${nota}</span>` : ''}${e.hecho || preparado(e) ? `<span>${e.hecho ? t('hecho') : preparado(e)}</span>` : ''}${ico(e.hecho ? 'check' : 'sig', e.hecho ? '' : 'espejo')}</button></li>`; }).join('')}</ul>
-    <button class="btn dos" data-acc="nuevoPlan">${ico('mas')}${t('otroPlan')}</button>`);
+    <button class="btn" data-acc="nuevoPlan">${ico('mas')}${t('otroPlan')}</button>`);
   $('#hoja').firstChild.classList.add('claro'); $('.hoja').classList.add('carta');
 }
+/* añadir un plan, paso a paso: primero el tipo; después escribir, la hora y guardar. El día ya está elegido */
+let plan = null;
+const ICO_TIPO = { clase: 'educacion', tramites: 'tramites', salud: 'corazon', familia: 'casa' };
+const nomIdea = i => (i.guia ? tr(guia(i.guia).titulo) : i.sug ? t('sug_' + i.sug) : i.lugar ? tr(lugar(i.lugar).nombre) : '');
 function hojaPlan(id, o = {}) {
   const e = id ? cita(id) : null;
-  plan = { id: id || '', tipo: e ? tipoDe(e).id : 'familia', tit: e?.tit || '', lugar: e?.lugar || '', guia: e?.guia || '', sug: e?.sug || '', para: e?.para || '', f: e?.f || dia || hoy(), h: e ? e.h : '17:00', mas: !o.corta, corta: !!o.corta, ...o };
-  dibujaPlan();
+  plan = { id: id || '', tipo: e ? tipoDe(e).id : '', tit: e?.tit || '', lugar: e?.lugar || '', guia: e?.guia || '', sug: e?.sug || '', para: e?.para || '', f: e?.f || dia || hoy(), h: e ? e.h : '17:00', conDia: !!e, ...o };
+  if (plan.tipo) hojaEscribir(); else hojaTipoPlan();
 }
-function dibujaPlan() {
-  const p = plan;
-  abrirHoja(`${tituloHoja(p.corta ? fechaTxt(p.f) : t(p.id ? 'cambiarPlan' : 'anadirPlan'))}<form id="plan" class="hform" novalidate></form>`);
-  if (p.corta) $('#hoja').firstChild.classList.add('claro'), $('.hoja').classList.add('corta');
-  cuerpoPlan();
+const cabezaPlan = (x, atras) => `<div class="linea">${atras ? `<button type="button" class="redondo" data-acc="planAtras" aria-label="${t('atras')}">${ico('atras', 'espejo')}</button>` : ''}<div class="cab-plan"><small>${plan.conDia ? '' : fechaTxt(plan.f)}</small><h2 id="hojaT">${x}</h2></div><button type="button" class="redondo" data-acc="cerrarHoja" aria-label="${t('cerrar')}">${ico('x')}</button></div>`;
+const hojaLimpia = html => { const habia = $('.hoja.limpia'); abrirHoja(html); $('#hoja').firstChild.classList.add('claro'); $('.hoja').classList.add('limpia'); if (habia) $('.hoja').classList.add('quieta'); };
+function hojaTipoPlan() {
+  hojaLimpia(`${cabezaPlan(t('queEs'))}<div class="cuadros">${E.tipos.map(x => `<button class="c-${x.c}" data-acc="planTipo" data-id="${x.id}">${ico(ICO_TIPO[x.id] || 'marca')}<b>${nomTipo(x)}</b></button>`).join('')}</div>`);
 }
-const nomIdea = i => (i.guia ? tr(guia(i.guia).titulo) : i.sug ? t('sug_' + i.sug) : nom(lugar(i.lugar)));
-function cuerpoPlan(foco) {
-  const p = plan, ideas = (IDEAS[p.tipo] || (() => []))();
-  $('#plan').innerHTML = `<div class="tipos" role="radiogroup" aria-label="${t('queTipo')}">${E.tipos.map(x => `<button type="button" role="radio" class="c-${x.c}" aria-checked="${x.id === p.tipo}" data-acc="planTipo" data-id="${x.id}"><u></u>${nomTipo(x)}</button>`).join('')}</div>
-    ${ideas.length ? `<div class="chips fotos ${ideas[0].lugar ? '' : 'sinfoto'}">${ideas.map(i => { const [k, v] = Object.entries(i)[0]; return `<button type="button" aria-pressed="${p[k] === v}" data-acc="${k === 'lugar' ? 'planLugar' : 'planIdea'}" data-k="${k}" data-id="${v}">${i.lugar ? miniatura(lugar(i.lugar)) : ''}<span>${nomIdea(i)}</span></button>`; }).join('')}</div>` : ''}
-    <label>${t(ideas.length ? 'oEscribe' : 'quePlan')}<input name="tit" maxlength="60" dir="auto" autocomplete="off" value="${esc(p.tit)}" aria-describedby="errPlan"></label><p class="err" id="errPlan" role="alert"></p>
-    ${p.mas ? `${campoFecha(p.f, p.h)}<p class="mini-t" id="pqn">${t('paraQuien')}</p><div class="chips" role="radiogroup" aria-labelledby="pqn">${['', ...E.personas].map(n => `<button type="button" role="radio" aria-checked="${p.para === n}" data-acc="planPara" data-n="${esc(n)}">${n ? `<bdi>${esc(n)}</bdi>` : t('todaFamilia')}</button>`).join('')}</div>
-      <div class="enlinea"><input name="persona" maxlength="20" dir="auto" autocomplete="off" aria-label="${t('otraPersona')}" placeholder="${t('otraPersona')}"><button type="button" class="redondo" data-acc="masPersona" aria-label="${t('anadir')}">${ico('mas')}</button></div>`
-    : `<div class="hora-mas"><label>${t('hora')}<input type="time" name="h" value="${p.h}"></label><button type="button" class="texto" data-acc="planMas">${t('masOpciones')}</button></div>`}
-    <button class="btn">${t('guardarPlan')}</button><p class="suave">${t('soloTu')}</p>`;
-  if (foco) $(foco, $('#plan'))?.focus({ preventScroll: true });
+function hojaEscribir() {
+  const p = plan, x = tipo(p.tipo), ideas = (IDEAS[p.tipo] || (() => []))();
+  hojaLimpia(`${cabezaPlan(p.id ? t('cambiarPlan') : nomTipo(x), !p.id && !p.conDia)}<form id="plan" class="hform c-${x.c}" novalidate>
+    ${p.id ? `<div class="tipos" role="radiogroup" aria-label="${t('queTipo')}">${E.tipos.map(y => `<button type="button" role="radio" class="c-${y.c}" aria-checked="${y === x}" data-acc="planTipo" data-id="${y.id}"><u></u>${nomTipo(y)}</button>`).join('')}</div>` : ''}
+    <input class="escribe" name="tit" maxlength="60" dir="auto" autocomplete="off" enterkeyhint="done" value="${esc(p.tit || nomIdea(p))}" aria-label="${t('quePlan')}" placeholder="${t('quePlan')}" aria-describedby="errPlan"><p class="err" id="errPlan" role="alert"></p>
+    ${ideas.length && !p.id ? `<div class="chips ideas">${ideas.map(i => { const [k, v] = Object.entries(i)[0]; return `<button type="button" aria-pressed="${p[k] === v}" data-acc="planIdea" data-k="${k}" data-id="${v}">${esc(nomIdea(i))}</button>`; }).join('')}</div>` : ''}
+    ${p.conDia ? campoFecha(p.f, p.h) : `<label class="hora-l"><span>${t('hora')}</span><input type="time" name="h" value="${p.h}"></label>`}
+    ${p.id ? `<p class="mini-t" id="pqn">${t('paraQuien')}</p><div class="chips" role="radiogroup" aria-labelledby="pqn">${['', ...E.personas].map(n => `<button type="button" role="radio" aria-checked="${p.para === n}" data-acc="planPara" data-n="${esc(n)}">${n ? `<bdi>${esc(n)}</bdi>` : t('todaFamilia')}</button>`).join('')}</div>
+      <div class="enlinea"><input name="persona" maxlength="20" dir="auto" autocomplete="off" aria-label="${t('otraPersona')}" placeholder="${t('otraPersona')}"><button type="button" class="redondo" data-acc="masPersona" aria-label="${t('anadir')}">${ico('mas')}</button></div>` : ''}
+    <button class="btn">${t('guardar')}</button></form>`);
 }
-const leePlan = () => { const f = $('#plan'); plan.tit = f.tit.value; plan.h = f.h.value; if (f.f) plan.f = f.f.value; };
+/* si se cambia el texto de una idea se guarda lo escrito; si se borra, también se olvida la idea */
+const leePlan = () => {
+  const f = $('#plan'), v = f.tit.value.trim(); plan.h = f.h.value; if (f.f) plan.f = f.f.value;
+  if (!v) Object.assign(plan, { lugar: '', guia: '', sug: '' }); plan.tit = v === nomIdea(plan) ? '' : v;
+};
+const reescribir = foco => { const y = $('.hoja').scrollTop; hojaEscribir(); $('.hoja').scrollTop = y; $(foco, $('#plan'))?.focus({ preventScroll: true }); };
 /* tipos y colores: un color para cada tipo. Si ya lo usa otro, se los cambian */
 function hojaTipos() {
   abrirHoja(`${tituloHoja(t('tiposT'))}<ul class="lista tipos-l">${E.tipos.map(x => `<li><div class="linea"><b>${nomTipo(x)}</b>${x.nom ? `<button class="redondo" data-acc="borrarTipo" data-id="${x.id}" aria-label="${t('quitarTipo')}">${ico('papelera')}</button>` : ''}</div>
@@ -214,14 +219,18 @@ const moverMes = n => { const d = deIso(mes); d.setMonth(d.getMonth() + n); mes 
 const ACC_CAL = {
   mesAntes: () => { moverMes(-1); $('[data-acc=mesAntes]').focus(); }, mesDespues: () => { moverMes(1); $('[data-acc=mesDespues]').focus(); },
   elegirDia: b => { verDia(b.dataset.f); pintar(true); $(`.dias [data-f="${dia}"]`)?.focus({ preventScroll: true }); if (delDia(dia).length) hojaDia(); },
-  planTipo: b => { leePlan(); if (plan.tipo !== b.dataset.id) Object.assign(plan, { tipo: b.dataset.id, lugar: '', guia: '', sug: '' }); cuerpoPlan(`[data-acc=planTipo][data-id="${plan.tipo}"]`); },
-  planIdea: b => elegirIdea(b), planMas: () => { leePlan(); plan.mas = true; cuerpoPlan('[name=f]'); },
-  planPara: b => { leePlan(); plan.para = b.dataset.n; cuerpoPlan('[data-acc=planPara][aria-checked=true]'); },
+  planTipo: b => {
+    const id = b.dataset.id; if ($('#plan')) { leePlan(); if (plan.tipo !== id) Object.assign(plan, { lugar: '', guia: '', sug: '' }); plan.tipo = id; return reescribir(`[data-acc=planTipo][data-id="${id}"]`); }
+    Object.assign(plan, { tipo: id, lugar: '', guia: '', sug: '' }); hojaEscribir(); $('#plan').tit.focus({ preventScroll: true });
+  },
+  planAtras: () => { leePlan(); hojaTipoPlan(); $(`.cuadros [data-id="${plan.tipo}"]`)?.focus(); },
+  planIdea: b => { leePlan(); const { k, id } = b.dataset, on = plan[k] !== id; Object.assign(plan, { lugar: '', guia: '', sug: '', tit: '' }); if (on) plan[k] = id; reescribir(`[data-k=${k}][data-id="${id}"]`); },
+  planPara: b => { leePlan(); plan.para = b.dataset.n; reescribir('[data-acc=planPara][aria-checked=true]'); },
   masPersona: () => {
     const n = $('#plan').persona.value.trim(); if (!n) return $('#plan').persona.focus();
-    leePlan(); if (!E.personas.includes(n)) E.personas.push(n); plan.para = n; salvar(); cuerpoPlan('[data-acc=planPara][aria-checked=true]');
+    leePlan(); if (!E.personas.includes(n)) E.personas.push(n); plan.para = n; salvar(); reescribir('[data-acc=planPara][aria-checked=true]');
   },
-  planGuia: b => { const g = guia(b.dataset.id); dia = null; hojaPlan('', { tipo: g.cat === 'educacion' ? 'clase' : 'tramites', guia: g.id, h: '10:00' }); },
+  planGuia: b => { const g = guia(b.dataset.id); dia = null; hojaPlan('', { tipo: g.cat === 'educacion' ? 'clase' : 'tramites', guia: g.id, h: '10:00', conDia: true }); },
   verTipos: hojaTipos,
   colorTipo: b => {
     const x = tipo(b.dataset.id), otro = E.tipos.find(y => y.c === b.dataset.c); if (otro) otro.c = x.c; x.c = b.dataset.c; salvar();
@@ -232,9 +241,8 @@ const ACC_CAL = {
   papelOk: b => { const { id, i } = b.dataset, p = cita(id).papeles[i]; p.ok = !p.ok; salvar(); rehacer(() => hojaCita(id), `[data-acc=papelOk][data-i="${i}"]`); },
   papelMas: b => { const { id, k } = b.dataset; ponPapel(id, { k }); },
   hecho: b => { const e = cita(b.dataset.id); e.hecho = !e.hecho; salvar(); cerrarHoja(); pintar(true); avisar(t(e.hecho ? 'hecho' : 'planGuardado')); },
-  nuevoPlan: () => hojaPlan('', { corta: !!dia }), editarPlan: b => hojaPlan(b.dataset.id), verCita: b => hojaCita(b.dataset.id),
+  nuevoPlan: () => hojaPlan(), editarPlan: b => hojaPlan(b.dataset.id), verCita: b => hojaCita(b.dataset.id),
   irCita: b => { verDia(cita(b.dataset.id).f); ir('calendario'); },
-  planLugar: b => elegirIdea(b),
   borrarCita: b => { E.agenda = E.agenda.filter(e => e.id !== b.dataset.id); E.nuevosCal = E.nuevosCal.filter(x => x !== b.dataset.id); salvar(); cerrarHoja(); pintar(true); avisar(t('quitadoCal')); },
   responder: b => {
     const { id, r } = b.dataset, e = cita(id); if (e.resp === r) return;
@@ -244,10 +252,6 @@ const ACC_CAL = {
   conCal: b => { const on = b.getAttribute('aria-checked') !== 'true'; b.setAttribute('aria-checked', on); $('#fechaEnvio').hidden = !on; },
   oriColab: b => { const m = hilo('cole')[b.dataset.i]; m.oriC = !m.oriC; const y = $('#hilo').scrollTop; pintar(true); $('#hilo').scrollTop = y; },
 };
-function elegirIdea(b) {
-  leePlan(); const { k, id } = b.dataset, on = plan[k] !== id; Object.assign(plan, { lugar: '', guia: '', sug: '' }); if (on) plan[k] = id;
-  cuerpoPlan(`[data-k=${k}][data-id="${id}"]`);
-}
 function ponPapel(id, p) { const e = cita(id); (e.papeles ||= []).push({ ...p, ok: false }); salvar(); rehacer(() => hojaCita(id), '#papel [name=txt]'); }
 const FORMS_CAL = {
   plan: f => {
@@ -257,7 +261,6 @@ const FORMS_CAL = {
     const e = p.id ? cita(p.id) : { id: 'p' + Date.now(), de: 'yo' };
     Object.assign(e, { tipo: p.tipo, tit, lugar: p.lugar, guia: p.guia, sug: p.sug, para: p.para, f: p.f, h: p.h }); if (!p.id) E.agenda.push(e);
     salvar(); verDia(e.f); cerrarHoja(); if (ruta()[0] === 'calendario') pintar(true); else ir('calendario');
-    if (p.tipo === 'tramites' && !p.id && ruta()[0] === 'calendario') setTimeout(() => { if (!$('#hoja').firstChild && ruta()[0] === 'calendario') hojaCita(e.id); }, 60); // para empezar a prepararlo
     avisar(t('planGuardado'));
   },
   papel: f => { const v = f.txt.value.trim(); if (v) ponPapel(f.cual.value, { t: v }); },
