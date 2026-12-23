@@ -1,0 +1,3 @@
+{ "name": "BATU", "short_name": "BATU", "lang": "es", "start_url": "./index.html", "scope": "./", "display": "standalone", "orientation": "portrait",
+  "background_color": "#FFFFFF", "theme_color": "#FFFFFF",
+  "icons": [{ "src": "img/icono-app-180.png", "sizes": "180x180", "type": "image/png" }, { "src": "img/icono-app-512.png", "sizes": "512x512", "type": "image/png" }] }

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -14 220 314" role="img" aria-label="Personaje de BATU vestido de aldeano, con paraguas">
+  <ellipse cx="110" cy="292" rx="46" ry="6" fill="#211A1E" opacity=".25"/>
+  <path d="M168 128V18" stroke="#6B4A34" stroke-width="5" stroke-linecap="round"/>
+  <path d="M168 128q0 10 9 10t9-9" fill="none" stroke="#6B4A34" stroke-width="5" stroke-linecap="round"/>
+  <path d="M104 50Q112 0 168 -4Q218 0 219 50Q205 40 191 50Q180 40 168 50Q154 40 142 50Q124 40 104 50Z" fill="#935E7A"/>
+  <path d="M142 50Q146 14 168 -4Q190 14 191 50Q180 40 168 50Q154 40 142 50Z" fill="#D4A1CA"/>
+  <path d="M84 132 L58 176" stroke="#2F4C8F" stroke-width="18" stroke-linecap="round"/>
+  <path d="M138 132 L166 104" stroke="#2F4C8F" stroke-width="18" stroke-linecap="round"/>
+  <circle cx="54" cy="184" r="10" fill="#F2C6A0"/><circle cx="168" cy="98" r="10" fill="#F2C6A0"/>
+  <path d="M86 200h48l-3 66h-18l-3-44-3 44H89z" fill="#4F444A"/>
+  <path d="M88 258h20v8q0 6-6 6H78q0-10 10-14z" fill="#FFF"/><path d="M112 258h20q10 4 10 14h-24q-6 0-6-6z" fill="#FFF"/>
+  <path d="M90 272h18v14q0 4-4 4H76q0-14 14-18z" fill="#211A1E"/><path d="M112 272h18q14 4 14 18h-28q-4 0-4-4z" fill="#211A1E"/>
+  <path d="M80 126Q110 112 140 126L146 214Q110 224 74 214Z" fill="#2F4C8F"/>
+  <path d="M110 128v90M96 140v70M124 140v70" stroke="#24396B" stroke-width="2"/>
+  <path d="M90 122Q110 134 130 122L124 136L110 156L96 136Z" fill="#DA3246"/>
+  <circle cx="104" cy="136" r="2" fill="#fff"/><circle cx="114" cy="140" r="2" fill="#fff"/><circle cx="110" cy="148" r="2" fill="#fff"/>
+  <circle cx="110" cy="100" r="22" fill="#F2C6A0"/>
+  <circle cx="102" cy="100" r="2.6" fill="#211A1E"/><circle cx="118" cy="100" r="2.6" fill="#211A1E"/>
+  <circle cx="97" cy="108" r="4" fill="#E9967A" opacity=".55"/><circle cx="123" cy="108" r="4" fill="#E9967A" opacity=".55"/>
+  <path d="M103 110q7 7 14 0" fill="none" stroke="#211A1E" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M84 88Q80 70 108 70Q142 68 138 88Q112 80 84 88Z" fill="#211A1E"/><path d="M110 71l2-7" stroke="#211A1E" stroke-width="3" stroke-linecap="round"/>
+</svg>

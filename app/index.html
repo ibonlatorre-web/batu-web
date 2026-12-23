@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>BATU, prototipo de la app</title>
+<meta name="claude:search" content="Prototipo navegable de la app BATU para iPhone, con 14 pantallas: idioma, presentación, perfil, inicio, mapa, buscador, ficha de lugar, cámara con personaje, mis lugares, mensajes, chat, avisos, perfil y ajustes. Se usa en seis idiomas y tiene mapas reales de Donostia y Vitoria-Gasteiz. En el ordenador se ve dentro de un móvil con un índice de pantallas.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="BATU ayuda a las familias recién llegadas a Euskadi con el colegio, los trámites y la cultura, en su idioma.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="BATU">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="img/icono-app-180.png">
+<link rel="icon" href="img/icono-app-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/look.css">
+</head>
+<body>
+<aside class="indice" aria-label="Índice de pantallas">
+  <img src="img/logo-batu-negro.svg" alt="BATU" width="150">
+  <p>Prototipo de la app. Pulsa una pantalla para saltar a ella o usa el móvil con el ratón.</p>
+  <ol id="indice"></ol>
+</aside>
+<div class="hueco"><div class="movil" id="movil">
+  <div class="aura off" aria-hidden="true"><i class="aura__b aura__b--1"></i><i class="aura__b aura__b--2"></i><i class="aura__b aura__b--3"></i><i class="aura__b aura__b--4"></i></div>
+  <main id="app"></main>
+  <div id="hoja"></div>
+  <div id="aviso" role="status" aria-live="polite"></div>
+</div></div>
+<script src="js/textos.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/dibujos.js"></script>
+<script src="js/mapa.js"></script>
+<script src="js/ruta.js"></script>
+<script src="js/particulas.js"></script>
+<script src="js/app.js"></script>
+<script src="js/tinta.js"></script>
+</body>
+</html>

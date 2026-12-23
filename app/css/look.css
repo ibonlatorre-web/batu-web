@@ -1,0 +1,123 @@
+/* ==========================================================
+   Look de la web de BATU aplicado a la app.
+   app.css pone la estructura; aquí van los colores, la tipografía
+   y los fondos, con los mismos valores que css/styles.css de la web.
+   ========================================================== */
+:root {
+  --hueso: #FFFFFF; --papel: #FAF7F6; --tinta2: #4F444A; --tinta3: #6F646A;
+  --linea: rgba(33, 26, 30, .12); --linea2: rgba(33, 26, 30, .2); --lila-s: #FAF7F6;
+  --grad: linear-gradient(135deg, #FDC950 0%, #F08A4B 28%, #DA3246 52%, #D4A1CA 78%, #935E7A 100%);
+  --grad-s:
+    radial-gradient(120% 90% at 0% 0%, rgba(253, 201, 80, .95) 0%, rgba(253, 201, 80, 0) 55%),
+    radial-gradient(90% 90% at 100% 100%, rgba(147, 94, 122, .95) 0%, rgba(147, 94, 122, 0) 60%),
+    radial-gradient(80% 80% at 70% 30%, rgba(212, 161, 202, .9) 0%, rgba(212, 161, 202, 0) 65%),
+    linear-gradient(135deg, #F7A15A 0%, #DA3246 55%, #B6577E 100%);
+  --sombra: 0 1px 2px rgba(33, 26, 30, .08), 0 16px 40px -12px rgba(33, 26, 30, .3);
+}
+h1, h2, b { font-weight: 600; }
+.cab h1 { font-size: 1.62rem; font-weight: 400; letter-spacing: -.03em; }
+.gran, .p-lugar h1, .saludo h1, .p-idioma h1, .dicho h1, .tarjeta h1 { font-weight: 400; letter-spacing: -.035em; }
+.gran { font-size: 2.3rem; line-height: 1.05; }
+html:is([lang=ar], [lang=ur]) :is(h1, .outro__txt) { letter-spacing: 0; }
+/* Título de sección con la rayita roja de la web */
+.rueda h2 { display: flex; align-items: center; gap: 8px; margin: 30px 0 10px; font-size: .9rem; font-weight: 500; color: var(--tinta3); }
+.rueda h2::before { content: ""; width: 16px; height: 2px; border-radius: 2px; background: var(--rojo); flex: none; }
+
+/* ---------- Tinta de fondo ---------- */
+.aura { position: absolute; width: 720px; height: 720px; left: 50%; top: 0; margin-left: -360px; pointer-events: none; transition: transform 1s cubic-bezier(.2, .7, .2, 1), opacity .5s; }
+.aura.off { opacity: 0; } .aura.off .aura__b { animation-play-state: paused; }
+[data-p=idioma] .aura { transform: translate(150px, -430px); } [data-p=pres0] .aura { transform: translate(0, -110px); } [data-p=form] .aura { transform: translate(210px, -480px) scale(.8); } [data-p=inicio] .aura { transform: translate(170px, -440px) scale(.9); }
+[dir=rtl] [data-p=idioma] .aura { transform: translate(-150px, -430px); } [dir=rtl] [data-p=form] .aura { transform: translate(-210px, -480px) scale(.8); } [dir=rtl] [data-p=inicio] .aura { transform: translate(-170px, -440px) scale(.9); }
+#movil:not([data-p=""]) #app, #movil:not([data-p=""]) :is(.p-idioma, .p-form) .pie { background: none; }
+.aura__b { position: absolute; display: block; filter: blur(14px); opacity: .9; }
+.aura__b--1 { left: 6%; top: 10%; width: 58%; height: 54%; background: radial-gradient(circle at 30% 30%, #FDC950 0%, rgba(253, 201, 80, .7) 35%, rgba(218, 50, 70, .55) 75%, rgba(218, 50, 70, 0) 100%); border-radius: 58% 42% 63% 37% / 45% 55% 45% 55%; animation: respira 11s ease-in-out infinite; }
+.aura__b--2 { right: 4%; top: 14%; width: 56%; height: 60%; background: radial-gradient(circle at 65% 40%, #D4A1CA 0%, rgba(212, 161, 202, .8) 40%, rgba(147, 94, 122, .5) 80%, rgba(147, 94, 122, 0) 100%); border-radius: 41% 59% 38% 62% / 57% 39% 61% 43%; animation: respira 13s ease-in-out -4s infinite; }
+.aura__b--3 { left: 22%; bottom: 6%; width: 50%; height: 44%; background: radial-gradient(circle at 50% 60%, rgba(218, 50, 70, .75) 0%, rgba(240, 138, 75, .5) 50%, rgba(253, 201, 80, 0) 100%); border-radius: 63% 37% 54% 46% / 38% 58% 42% 62%; animation: respira 15s ease-in-out -7s infinite; }
+.aura__b--4 { right: 14%; bottom: 14%; width: 30%; height: 30%; background: radial-gradient(circle, rgba(147, 94, 122, .8) 0%, rgba(147, 94, 122, 0) 70%); border-radius: 50%; animation: respira 9s ease-in-out -2s infinite; }
+@keyframes respira { 50% { transform: scale(1.1) rotate(6deg) translate(2%, -2%); } }
+.aura__gl { position: absolute; inset: 0; width: 100%; height: 100%; animation: fu 1.2s ease both; } .aura--gl .aura__b { opacity: 0; animation: none; }
+
+/* ---------- Controles ---------- */
+.btn { border-radius: 10px; min-height: 52px; font-weight: 600; font-size: 1rem; transition: transform .1s, background-color .2s; } .btn:active { transform: scale(.97); background: #C42A3D; }
+.btn .i { width: 19px; height: 19px; stroke-width: 2; } .btn.dos { box-shadow: inset 0 0 0 1px var(--linea2); } .mini2 { min-height: 44px; }
+.redondo { background: var(--blanco); box-shadow: 0 0 0 1px var(--linea); } .redondo.rojo, .mudo { box-shadow: none; }
+.opc button { border-radius: 10px; box-shadow: inset 0 0 0 1px var(--linea2); font-weight: 500; } .opc :is([aria-checked=true], [aria-selected=true]) { box-shadow: none; }
+.opc.dos { border-radius: 12px; background: var(--papel); box-shadow: inset 0 0 0 1px var(--linea); } .opc.dos button { border-radius: 9px; box-shadow: none; } .opc.tres button { background: var(--blanco); }
+input, .caja-busca { border-radius: 10px; border-color: var(--linea2); } input { background: var(--papel); border-width: 1px; } .caja-busca { background: rgb(255 255 255 / .92); box-shadow: inset 0 0 0 1px var(--linea2); } .caja-busca input { background: none; }
+.chips button { border-radius: 9px; padding: 0 14px; font-weight: 500; font-size: .95rem; box-shadow: inset 0 0 0 1px var(--linea2); } .chips [aria-pressed=true] { box-shadow: none; }
+
+/* ---------- Listas: líneas finas, sin cajas ---------- */
+.lista { background: none; border-radius: 0; border-block: 1px solid var(--linea); overflow: visible; } .fila { padding-inline: 0; min-height: 68px; } button.fila:active { background: var(--papel); }
+.cuerpo b { font-weight: 500; font-size: 1.05rem; } .mini { border-radius: 10px; } .nuevo { background: none; } .lista.menu .fila > .i:first-child { color: var(--tinta); } .hecho { background: var(--rojo); color: #fff; }
+.vacio { background: var(--papel); border-radius: 16px; padding: 32px 22px; margin-top: 4px; }
+.avatar { color: #fff !important; background: var(--grad) !important; } .avatar svg:not(.i) { fill: #fff !important; }
+.barra { background: rgb(255 255 255 / .88); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); } .barra button { font-weight: 500; }
+
+/* ---------- 1 Idioma ---------- */
+.p-idioma h1 { font-size: 2.35rem; line-height: 1.04; max-width: 9.5em; } .p-idioma .rueda { padding-top: calc(var(--arriba) + 14px); } .p-idioma .cab + .rueda { padding-top: calc(var(--arriba) + 62px); } .logo { width: 118px; margin-bottom: 40px; } .p-idioma .suave { margin: 12px 0 22px; color: var(--tinta); } .saludo p { color: var(--tinta); }
+.idiomas { border-radius: 0; background: none; overflow: visible; border-block: 1px solid var(--linea2); } .idiomas button { min-height: 56px; padding: 6px 0; font-weight: 300; font-size: 1.32rem; letter-spacing: -.01em; } .idiomas button + button { border-top: 1px solid var(--linea); }
+.idiomas [aria-checked=true] { background: none; color: var(--tinta); font-weight: 600; } .idiomas [aria-checked=true] small { color: var(--tinta2); } .idiomas i { width: 24px; height: 24px; border: 1.5px solid #8F8289; background: #fff; } .idiomas [aria-checked=true] i { border: 7px solid var(--rojo); background: #fff; }
+
+/* ---------- 2 Presentación ---------- */
+.dicho h1 { font-size: 2.45rem; line-height: 1.04; } .dicho p { color: var(--tinta2); line-height: 1.5; margin-top: 12px; }
+.pres0 { background: none !important; } .pres0 .burb { box-shadow: var(--sombra); } .pres0 .burb.a { background: var(--rojo); }
+.pres1 { background: var(--tinta) !important; color: #fff; } .pres1 .dicho p { color: rgb(255 255 255 / .74); } .pres1 .puntos i { background: #fff; }
+.pasitos { gap: 0; border-bottom: 1px solid rgb(255 255 255 / .18); } .pasitos li, .pasitos li:nth-child(2) { position: relative; margin: 0; background: none; border-radius: 0; border-top: 1px solid rgb(255 255 255 / .18); padding: 19px 0; align-items: baseline; font-size: 1.04rem; } .pasitos li:first-child::before { content: ""; position: absolute; inset: -1px 0 auto; height: 2px; background: linear-gradient(90deg, #FDC950, #DA3246 50%, #D4A1CA); } .pasitos li:not(:first-child) span { color: rgb(255 255 255 / .74); } .pasitos b { width: 30px; height: auto; background: none; display: block; font-size: .88rem; font-weight: 400; color: rgb(255 255 255 / .6); } .pasitos li:first-child b { color: var(--amarillo); }
+.pres2 .cab { position: absolute; inset: 0 0 auto; z-index: 2; color: #fff; } .pres2 { background: #fff !important; } .pres2 .escena { background: var(--grad-s); padding-top: 76px; } .pres2 .dicho { padding-top: 24px; }
+
+/* ---------- 4 Inicio ---------- */
+.saludo { padding-top: 10px; } .saludo h1 { font-size: 2.5rem; line-height: 1; } .saludo p { font-size: 1.08rem; margin-top: 8px; } .p-inicio .rueda { gap: 14px; }
+.destacado { display: grid; gap: 12px; padding: 17px 18px 18px; background: rgb(255 255 255 / .97); color: var(--tinta); border-radius: 20px; box-shadow: var(--sombra); }
+.de-quien { display: flex !important; align-items: center; gap: 11px; padding-bottom: 13px; border-bottom: 1px solid var(--linea); } .de-quien img { width: 34px; height: 34px; border-radius: 9px; } .de-quien > span { display: grid; color: var(--tinta) !important; } .destacado .de-quien b { font-size: .92rem; line-height: 1.3; } .destacado .de-quien small { color: var(--tinta3); font-size: .82rem; }
+.destacado strong { font-size: 1.24rem; font-weight: 600; line-height: 1.25; } .destacado .paso { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #FFF3D6; border-radius: 10px; padding: 11px 14px; font-weight: 500; color: var(--tinta); font-size: .95rem; } .paso .i { width: 18px; height: 18px; }
+.losas button { border-radius: 16px; min-height: 122px; color: var(--tinta); background-color: var(--papel); } .losas b:not(.punto) { font-weight: 500; letter-spacing: -.01em; font-size: 1.2rem; } .losas span { color: var(--tinta2); }
+.losas .cultura { background: radial-gradient(95% 95% at 100% 0, #FDC950 0, rgb(253 201 80 / .75) 38%, rgb(253 201 80 / 0) 78%), var(--papel); } .losas .educacion { background: radial-gradient(95% 95% at 100% 0, #D4A1CA 0, rgb(212 161 202 / .78) 38%, rgb(212 161 202 / 0) 78%), var(--papel); }
+.losas .tramites { background: radial-gradient(95% 95% at 100% 0, #935E7A 0, rgb(147 94 122 / .62) 38%, rgb(147 94 122 / 0) 78%), var(--papel); } .losas .chat { background: radial-gradient(95% 95% at 100% 0, #DA3246 0, rgb(240 138 75 / .62) 38%, rgb(240 138 75 / 0) 78%), var(--papel); color: var(--tinta); } .losas .punto { background: var(--rojo); color: #fff; top: 12px; inset-inline: 36px auto; }
+[dir=rtl] .losas button { background-position: 0 0; } .guia { border-radius: 16px; background: var(--papel); } .guia b { font-weight: 500; font-size: 1.08rem; }
+
+/* ---------- 5 Mapa y 7 Lugar ---------- */
+.sobre .opc.dos, .sobre .chips button:not([aria-pressed=true]), .abajo .redondo { background: #fff; } .sobre .opc.dos, .sobre .redondo, .abajo .redondo, .ficha:has(li) { box-shadow: 0 1px 2px rgba(33, 26, 30, .08), 0 10px 26px -10px rgba(33, 26, 30, .35); }
+.ficha { border-radius: 16px; } .ficha .fila { padding-inline: 12px; }
+.p-lugar article { border-radius: 20px 20px 0 0; } .p-lugar h1 { font-size: 2.25rem; line-height: 1.04; } .tag, .tag.tramites { background: none; color: var(--tinta2); padding: 0; font-weight: 500; display: flex; align-items: center; gap: 8px; } .tag::before { content: ""; width: 16px; height: 2px; border-radius: 2px; background: var(--rojo); }
+.oir { background: none; border-block: 1px solid var(--linea); border-radius: 0; padding: 13px 0; margin: 20px 0; } .oir b { font-weight: 500; } .cuento { color: var(--tinta2); }
+.pista { background: var(--grad-s); border-radius: 16px; padding: 12px 18px; } .pista p { color: #fff; background: var(--tinta); padding: 11px 14px; border-radius: 10px; font-size: .96rem; }
+
+/* ---------- 8 Cámara ---------- */
+.p-camara .pie { background: #fff; color: var(--tinta); border-radius: 20px 20px 0 0; } .p-camara .cab h1 { background: rgb(33 26 30 / .72); font-weight: 500; letter-spacing: 0; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); } .bocadillo { border-radius: 20px; }
+
+/* ---------- 9 Mis lugares ---------- */
+.progreso { background: none; border-radius: 0; padding: 4px 0 8px; } .progreso strong { display: block; font-size: 5.2rem; line-height: 1; font-weight: 500; letter-spacing: -.04em; } [dir=rtl] .progreso strong { text-align: right; } .progreso strong small { font-size: inherit; font-weight: 300; color: #A69CA1; } .progreso p { font-size: 1.05rem; font-weight: 500; margin-top: 6px; } .progreso .tira { display: block; height: 6px; border-radius: 3px; background: var(--linea); overflow: hidden; } .tira i { display: block; height: 100%; border-radius: 3px; background: linear-gradient(90deg, #FDC950, #DA3246 50%, #935E7A); }
+
+/* ---------- 10 y 11 Mensajes ---------- */
+.p-chat .rueda { background: var(--papel); } .p-chat .cab h1 { font-size: 1.12rem; font-weight: 600; letter-spacing: 0; } .p-chat .cab .redondo { background: #fff; } .burb { border-radius: 16px; } .burb.de { box-shadow: 0 1px 2px rgba(33, 26, 30, .06); border-end-start-radius: 5px; } .burb.a { background: var(--rojo); border-end-end-radius: 5px; }
+.redactar .chips button { border-radius: 22px; background: #fff; color: #C42A3D; box-shadow: inset 0 0 0 1.5px var(--rojo); } .redactar input { border-radius: 12px; border: 1.5px solid var(--linea2); background: #fff; } .pieb button { color: var(--tinta); }
+
+/* ---------- 13 Perfil y 14 Ajustes ---------- */
+.tarjeta { background: var(--grad-s); border-radius: 20px; padding: 22px; min-height: 290px; align-content: end; } .tarjeta .cara { margin-bottom: auto; background: #fff; color: var(--rojo); font-weight: 500; } .tarjeta h1, .tarjeta p { color: #fff; } .tarjeta h1 { font-size: 2.5rem; line-height: 1.05; margin-top: 60px; } .tarjeta::before { content: ""; position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, rgb(33 26 30 / .55)); } .tarjeta .btn { box-shadow: none; }
+.outro { background: var(--tinta); color: #fff; text-align: center; margin: 28px calc(var(--m) * -1) -24px; padding: 30px 0 38px; } .outro canvas { display: block; width: 100%; height: 250px; touch-action: pan-y; } .outro__txt { font-size: 1.72rem; font-weight: 300; letter-spacing: -.02em; line-height: 1.2; padding: 6px 40px 0; text-wrap: balance; }
+.outro__txt span { display: inline-block; opacity: 0; translate: 0 18px; transition: opacity .6s ease, translate .7s cubic-bezier(.3, 1.4, .5, 1); } .is-on .outro__txt span { opacity: 1; translate: 0; } .is-on span:nth-child(1) { transition-delay: .3s; } .is-on span:nth-child(2) { transition-delay: .4s; } .is-on span:nth-child(3) { transition-delay: .5s; } .is-on span:nth-child(4) { transition-delay: .6s; }
+
+/* ---------- Hoja y avisos ---------- */
+.hoja { border-radius: 20px 20px 0 0; } .hoja h2 { font-weight: 400; letter-spacing: -.025em; font-size: 1.8rem; line-height: 1.1; } .pasos { gap: 0; border-bottom: 1px solid var(--linea); } .pasos li { border-top: 1px solid var(--linea); } .pasos button { border-radius: 0; padding: 15px 0; } .pasos b { background: var(--papel); font-weight: 500; } .pasos [aria-checked=true] b { background: var(--rojo); }
+#aviso { border-radius: 10px; }
+
+@media (min-width: 760px) and (min-height: 480px) {
+  html, body { background: #fff; } .indice p { color: var(--tinta2); } .indice button { font-weight: 300; font-size: 19px; letter-spacing: -.01em; border-radius: 8px; padding: 3px 8px; } .indice button:hover { background: none; color: var(--rojo); } .indice [aria-current] { background: none !important; color: var(--rojo); font-weight: 500; } .indice li::marker { font-size: 12px; color: var(--tinta3); }
+  .hueco::before { content: ""; position: absolute; width: min(860px, 100%); height: 92vh; border-radius: 50%; filter: blur(46px); opacity: .85; background: radial-gradient(45% 45% at 26% 30%, #FDC950 30%, transparent), radial-gradient(45% 50% at 76% 36%, #D4A1CA 40%, transparent), radial-gradient(42% 38% at 48% 82%, #F08A4B 10%, transparent), radial-gradient(30% 30% at 20% 62%, rgb(218 50 70 / .7) 10%, transparent); }
+}
+
+/* ---------- Mapa interactivo ---------- */
+.lienzo { background: #F6F2EF; } .lienzo .maplibregl-canvas { outline-offset: -3px; }
+.carga-mapa { position: absolute; inset: 45% 24px auto; text-align: center; color: var(--tinta2); }
+.tres { font-weight: 650; font-size: .98rem; } .tres[aria-pressed=true] { background: var(--tinta) !important; color: #fff; } #brujula svg { width: 30px; height: 30px; stroke: none; }
+.sitio-i { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--c); display: grid; place-items: center; } .sitio-i svg { width: 26px; fill: none; stroke: #fff; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.ficha .sitio { display: flex; align-items: center; gap: 12px; padding: 12px; } .ficha .sitio .redondo { box-shadow: 0 0 0 1px var(--linea); }
+.credito { text-shadow: 0 0 3px #fff, 0 0 3px #fff; }
+.aro { width: 34px; height: 34px; border-radius: 50%; border: 3px solid var(--tinta); box-shadow: 0 0 0 2px #fff, inset 0 0 0 2px #fff; pointer-events: none; }
+
+/* ---------- Ruta a pie ---------- */
+.conruta { display: flex; align-items: center; padding-inline-end: 12px; } .conruta .fila { flex: 1; min-width: 0; padding-inline-end: 6px; } .conruta .fila > .i:last-child { display: none; } .ficha .redondo { flex: none; box-shadow: 0 0 0 1px var(--linea); } .ficha [data-acc=trazar] { background: var(--rojo); color: #fff; box-shadow: none; }
+.ruta { padding: 14px 14px 6px 16px; } [dir=rtl] .ruta { padding: 14px 16px 6px 14px; } .ruta-t { display: flex; align-items: flex-start; gap: 12px; } .ruta .cuerpo { flex: 1; min-width: 0; } .ruta b { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; font-size: 1.5rem; font-weight: 400; letter-spacing: -.02em; line-height: 1.15; } .ruta b i { font-style: normal; font-size: 1.02rem; letter-spacing: 0; color: var(--tinta2); } .ruta small { display: block; margin-top: 3px; } .ruta .hasta { color: var(--tinta); }
+.ruta a { display: inline-block; padding: 10px 0; font-size: .92rem; font-weight: 500; text-underline-offset: 3px; }
+.p-mapa:has(.ficha .ruta) .credito { bottom: calc(240px + max(env(safe-area-inset-bottom), 8px)); }
+.autoria { font-size: .82rem; color: var(--tinta2); margin-top: 22px; } .autoria a { color: inherit; }
