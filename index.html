@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>/* En el móvil se abre m.html, pensada para pantalla táctil. ?pc fuerza esta versión. */
+  (function(){try{if(/[?&]pc\b/.test(location.search))sessionStorage.setItem('batu-pc','1');if(!sessionStorage.getItem('batu-pc')&&matchMedia('(max-width: 700px), (pointer: coarse) and (max-height: 500px)').matches)location.replace('m.html'+location.hash);}catch(e){}})();</script>
   <title>BATU · Acogida y autonomía en Euskadi</title>
   <meta name="claude:search" content="Web de una sola página de BATU, una app multilingüe y gratuita para familias migrantes recién llegadas a Euskadi. Tiene un globo interactivo con datos por país, secciones para familias y entidades, realidad aumentada en lugares culturales, preguntas frecuentes y formulario de contacto. Estilo institucional sobrio con colores amarillo, lila, malva y rojo.">
   <meta name="description" content="BATU es la app gratuita y multilingüe que ayuda a las familias recién llegadas a Euskadi a entender los avisos del colegio, los trámites y la cultura local, en su propio idioma.">

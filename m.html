@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BATU · Acogida y autonomía en Euskadi</title>
+<meta name="description" content="BATU es la app gratuita y multilingüe que ayuda a las familias recién llegadas a Euskadi a entender los avisos del colegio, los trámites y la cultura local, en su propio idioma.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="img/icono-app-64.png" type="image/png">
+<link rel="apple-touch-icon" href="img/icono-app-180.png">
+<link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/m.css?v=20261224a">
+<script>document.documentElement.className="js";</script>
+</head>
+<body>
+<header class="top">
+  <a href="#inicio"><img src="img/logo-batu-negro.svg" alt="BATU, inicio" width="84" height="22"></a>
+  <a class="top__ig" href="https://www.instagram.com/contactobatu/" target="_blank" rel="noopener">Instagram</a>
+</header>
+<main>
+
+<section class="screen" data-screen="inicio" aria-label="Inicio">
+  <div class="hero" id="inicio">
+    <h1>Del mundo entero, a Euskadi</h1>
+    <p>BATU explica en tu idioma los avisos del colegio, los trámites y la vida en tu nuevo municipio.</p>
+    <div class="notice">
+      <div class="langs" role="group" aria-label="Ver el aviso en otro idioma">
+        <button type="button" data-lang="es" aria-pressed="true">Castellano</button>
+        <button type="button" data-lang="eu" aria-pressed="false" lang="eu">Euskara</button>
+        <button type="button" data-lang="ar" aria-pressed="false" lang="ar">العربية</button>
+        <button type="button" data-lang="fr" aria-pressed="false" lang="fr">Français</button>
+        <button type="button" data-lang="ro" aria-pressed="false" lang="ro">Română</button>
+      </div>
+      <div class="notice__msg" id="n-body" lang="es" aria-live="polite">
+        <p class="notice__from" id="n-meta">Aviso del colegio, traducido del euskera</p>
+        <h2 id="n-title">Excursión del jueves</h2>
+        <p class="notice__text" id="n-text">Salida a las 9:00 desde la puerta principal. Lleva almuerzo y agua.</p>
+        <p class="notice__step"><b id="n-label">Siguiente paso</b><span id="n-step">Entrega la autorización firmada antes del miércoles</span></p>
+      </div>
+    </div>
+    <div class="stack"><a class="btn btn--yellow" href="#app">Ver cómo funciona la app</a></div>
+  </div>
+  <div class="block" id="sobre">
+    <h2>Batu significa sumar en euskera</h2>
+    <p class="sub">Reunimos lo que a una familia recién llegada le llega por vías distintas, avisos del colegio, trámites, ayudas y costumbres, y lo convertimos en pasos que se entienden, en su propia lengua.</p>
+    <p class="sub">BATU no sustituye a los colegios ni a los servicios municipales. Conecta a las familias con ellos.</p>
+  </div>
+  <div class="block block--bone">
+    <ul class="facts">
+      <li><b>0 €</b><span>para las familias. La financian centros, ayuntamientos y programas de acogida.</span></li>
+      <li><b>330.451</b><span>personas nacidas en el extranjero viven en Euskadi, el 14,8 % (Eustat, 1 de enero de 2026).</span></li>
+      <li><b>56.000</b><span>alumnos de origen migrante en el curso 2024/25.</span></li>
+    </ul>
+  </div>
+  <div class="block">
+    <h2>De dónde llegan</h2>
+    <p class="sub">Personas nacidas en cada país que viven en Euskadi.</p>
+    <ol class="rank"><li><span>Marruecos</span><span>29.779</span><i style="--w:100%" aria-hidden="true"></i></li><li><span>Colombia</span><span>28.739</span><i style="--w:96.5%" aria-hidden="true"></i></li><li><span>Nicaragua</span><span>15.163</span><i style="--w:51%" aria-hidden="true"></i></li><li><span>Rumanía</span><span>14.995</span><i style="--w:50%" aria-hidden="true"></i></li><li><span>Bolivia</span><span>12.191</span><i style="--w:41%" aria-hidden="true"></i></li></ol>
+    <div class="pick">
+      <label for="pais">Busca otro país</label>
+      <select id="pais"><option value="">Elige un país</option></select>
+      <output id="pais-out" for="pais"></output>
+    </div>
+    <p class="small" style="margin-top:12px">INE, Padrón municipal a 1 de enero de 2022.</p>
+  </div>
+</section>
+
+<section class="screen" data-screen="app" aria-label="La app">
+  <div class="head" id="familias">
+    <h2>Los primeros días, acompañados</h2>
+    <p class="sub">Toca un apartado para ver su pantalla.</p>
+  </div>
+  <div class="seg" role="tablist" aria-label="Apartados de la app">
+    <button type="button" role="tab" aria-selected="true" aria-controls="f-0">Avisos</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="f-1">Trámites</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="f-2">Mapa</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="f-3">Cultura</button>
+  </div>
+  <div>
+    <div class="feature" id="f-0" role="tabpanel"><h3>Avisos del colegio</h3><p>Excursiones, reuniones, fiestas y autorizaciones explicadas en tu idioma: qué hay que hacer, cuándo y qué llevar. Si tienes dudas, hablas con el centro por chat.</p><img class="shot" src="img/app-chat.webp" alt="Chat de BATU con el centro escolar" width="673" height="1461" loading="lazy"></div>
+    <div class="feature" id="f-1" role="tabpanel" hidden><h3>Primeros trámites</h3><p>Empadronamiento, tarjeta sanitaria o ayudas: qué documentos preparar y a qué oficina acudir.</p><img class="shot" src="img/app-inicio.webp" alt="Pantalla de inicio de BATU con Cultura, Educación, Trámites y Chat" width="673" height="1461" loading="lazy"></div>
+    <div class="feature" id="f-2" role="tabpanel" hidden><h3>Mapa de tu municipio</h3><p>Servicios, recursos y lugares de interés cerca de casa.</p><img class="shot" src="img/app-mapa.webp" alt="Mapa de Vitoria en BATU con lugares marcados" width="673" height="1461" loading="lazy"></div>
+    <div class="feature" id="f-3" role="tabpanel" hidden><h3>Cultura local</h3><p>La historia de los lugares y las tradiciones de tu nuevo hogar, y por qué importan a quienes viven allí.</p><img class="shot" src="img/app-lugar.webp" alt="Ficha de la Catedral de Santa María en BATU" width="673" height="1461" loading="lazy"></div>
+  </div>
+  <div class="block block--bone" id="como-funciona">
+    <h2>Empezar son tres pasos</h2>
+    <ol class="steps">
+      <li><h3>Elige tu idioma</h3><p>Tu lengua materna o la que prefieras. Puedes cambiarla cuando quieras.</p></li>
+      <li><h3>Cuéntanos tu situación</h3><p>Una sola pregunta, para mostrarte lo que te sirve.</p></li>
+      <li><h3>Recibe tu inicio</h3><p>Cultura, educación, trámites y chat, ordenados según lo que necesitas hoy.</p></li>
+    </ol>
+  </div>
+  <div class="block" id="cultura">
+    <h2>Sal a conocer tu ciudad</h2>
+    <p class="sub">Busca un lugar, ve hasta allí y un personaje te cuenta qué es, en tu idioma. Desliza para verlo.</p>
+    <ul class="swipe ar">
+      <li><div class="frame"><img src="img/app-mapa-donostia.webp" alt="Mapa de Donostia en BATU" width="673" height="1461" loading="lazy"></div><h3>Busca en el mapa</h3><p>Museos, monumentos, esculturas y fiestas de tu municipio.</p></li>
+      <li><div class="frame"><img src="img/app-lugar-peine.webp" alt="Ficha del Peine del Viento con el botón Abrir cámara" width="673" height="1461" loading="lazy" style="object-position:bottom"></div><h3>Lee lo esencial</h3><p>Qué es y por qué importa, en pocas líneas.</p></li>
+      <li><div class="frame"><img src="img/peine-del-viento.webp" alt="El Peine del Viento visto con la cámara" width="640" height="960" loading="lazy" style="object-position:center"><p class="say">¡Hola! Esto es el Peine del Viento. Lo hizo Eduardo Chillida en 1977.</p><img class="char" src="img/tambor-mayor.svg" alt="" width="220" height="300" loading="lazy"></div><h3>Enfoca y escucha</h3><p>El personaje te lo explica con un bocadillo, como en un cómic.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="screen" data-screen="centros" aria-label="Colegios y entidades">
+  <div class="block" id="entidades">
+    <h2>Escribe un aviso una vez. Cada familia lo recibe en su idioma</h2>
+    <p class="sub">Para colegios, ayuntamientos y entidades de acogida: comunícate con todas tus familias sin preparar traducciones una a una.</p>
+    <ul class="checks"><li><span><strong>Sube el documento original</strong> y BATU distribuye versiones adaptadas a los idiomas de cada familia.</span></li> <li><span><strong>Revisión humana</strong> cuando el contenido es sensible o necesita precisión.</span></li> <li><span><strong>Contactos y preferencias de idioma</strong> de las familias, organizados en un solo lugar.</span></li> <li><span><strong>Chat y documentos compartidos</strong> para resolver dudas sin intermediarios.</span></li></ul>
+    <div class="stack"><a class="btn" href="#contacto">Quiero un piloto en mi centro</a></div>
+  </div>
+  <div class="block block--bone">
+    <h2>Así ves lo que envías</h2>
+    <div class="sent">
+      <h3>Excursión a Urdaibai</h3>
+      <p class="small">Original en euskera. Leído por 41 de 50 familias.</p>
+      <ul>
+        <li>Árabe<span>14 familias, entregado</span></li>
+        <li>Rumano<span>6 familias, entregado</span></li>
+        <li>Francés<span>5 familias, entregado</span></li>
+        <li>Urdu<span>4 familias, en revisión</span></li>
+        <li>Castellano<span>21 familias, entregado</span></li>
+      </ul>
+    </div>
+    <p class="small" style="margin-top:10px">Datos de ejemplo.</p>
+  </div>
+  <div class="block">
+    <h2>Lo que lees, está contrastado</h2>
+    <ul class="trust">
+      <li><h3>Avisos confirmados</h3><p>Se basan en datos confirmados por el propio centro.</p></li>
+      <li><h3>Fuentes oficiales</h3><p>Trámites y ayudas se preparan a partir de fuentes oficiales.</p></li>
+      <li><h3>Revisión experta</h3><p>Cada contenido pasa por revisión lingüística y especializada.</p></li>
+      <li><h3>Datos protegidos</h3><p>La información y los documentos de las familias se tratan con la máxima protección.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="screen" data-screen="equipo" aria-label="Equipo">
+  <div class="block" id="equipo">
+    <h2>Quiénes somos</h2>
+    <ul class="people"><li><div class="ph" style="--c:#D4A4CC"><img src="img/equipo/unai.webp" alt="" width="450" height="900" loading="lazy"></div><h3>Unai Fernández</h3><p>Animador 3D</p></li><li><div class="ph" style="--c:#945C7C"><img src="img/equipo/arribas.webp" alt="" width="450" height="900" loading="lazy"></div><h3>Ibon Arribas</h3><p>Diseñador de contenido</p></li><li><div class="ph" style="--c:#DC3444"><img src="img/equipo/ane.webp" alt="" width="450" height="900" loading="lazy"></div><h3>Ane Pardo</h3><p>Coordinadora de diseño</p></li><li><div class="ph" style="--c:#D4A4CC"><img src="img/equipo/saioa.webp" alt="" width="450" height="900" loading="lazy"></div><h3>Saioa Mateo</h3><p>Directora de arte</p></li><li><div class="ph" style="--c:#FCCC54"><img src="img/equipo/latorre.webp" alt="" width="450" height="900" loading="lazy"></div><h3>Ibon Latorre</h3><p>Diseñador visual</p></li><li><div class="ph" style="--c:#FCCC54"><img src="img/equipo/zigor.webp" alt="" width="450" height="900" loading="lazy"></div><h3>Zigor Picabea</h3><p>Modelador 3D</p></li></ul>
+  </div>
+  <div class="block social" id="redes">
+    <h2>Lo que pasa en BATU, en Instagram</h2>
+    <ul class="swipe ig"><li><video src="img/redes/reel1.mp4" poster="img/redes/reel1.webp" controls muted loop playsinline preload="none" aria-label="Reel de BATU en Instagram"></video></li><li><img src="img/redes/post1.webp" alt="Publicación: Ezagutu BATU" loading="lazy"></li><li><img src="img/redes/story1.webp" alt="Story de BATU" loading="lazy"></li><li><video src="img/redes/reel2.mp4" poster="img/redes/reel2.webp" controls muted loop playsinline preload="none" aria-label="Reel de BATU en Instagram"></video></li><li><img src="img/redes/post2.webp" alt="Publicación: Ongi etorri" loading="lazy"></li><li><img src="img/redes/story2.webp" alt="Story de BATU" loading="lazy"></li><li><video src="img/redes/reel3.mp4" poster="img/redes/reel3.webp" controls muted loop playsinline preload="none" aria-label="Reel de BATU en Instagram"></video></li><li><img src="img/redes/post3.webp" alt="Publicación de BATU" loading="lazy"></li><li><img src="img/redes/post4.webp" alt="Publicación de BATU" loading="lazy"></li><li><img src="img/redes/post5.webp" alt="Publicación de BATU" loading="lazy"></li><li><img src="img/redes/story3.webp" alt="Story de BATU" loading="lazy"></li></ul>
+    <div class="stack"><a class="btn btn--yellow" href="https://www.instagram.com/contactobatu/" target="_blank" rel="noopener">Seguir a @contactobatu</a></div>
+  </div>
+</section>
+
+<section class="screen" data-screen="contacto" aria-label="Contacto">
+  <div class="block" id="contacto">
+    <h2>Hablemos</h2>
+    <p class="sub">Si eres un colegio, un ayuntamiento, una entidad o una familia, escríbenos.</p>
+    <div class="stack">
+      <button type="button" class="btn btn--line" id="ask">Preguntar al asistente</button>
+      <a class="btn btn--line" href="mailto:contactobatu@gmail.com">contactobatu@gmail.com</a>
+    </div>
+    <form class="form" id="form" novalidate>
+      <div class="field"><label for="f-name">Nombre</label><input id="f-name" name="nombre" type="text" autocomplete="name" required></div>
+      <div class="field"><label for="f-email">Correo electrónico</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required></div>
+      <div class="field"><label for="f-type">Escribo como</label><select id="f-type" name="perfil"><option>Colegio o instituto</option><option>Ayuntamiento</option><option>Entidad social</option><option>Familia</option><option>Otro</option></select></div>
+      <div class="field"><label for="f-msg">Mensaje (opcional)</label><textarea id="f-msg" name="mensaje" rows="3"></textarea></div>
+      <div class="hp" aria-hidden="true"><label for="f-web">No rellenar</label><input id="f-web" name="_honey" type="text" tabindex="-1" autocomplete="off"></div>
+      <label class="check"><input type="checkbox" id="f-ok" required><span>Acepto que BATU use mis datos solo para responder a esta consulta.</span></label>
+      <button class="btn" type="submit">Enviar mensaje</button>
+      <p class="form__msg" id="form-msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+  <div class="block" id="preguntas">
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq">
+          <details>
+            <summary>Acabo de llegar a Euskadi. ¿Por dónde empiezo?</summary>
+            <p>Descarga BATU, elige tu idioma y cuéntanos tu situación. La pantalla de inicio te mostrará los primeros pasos: escolarizar a tus hijos, empadronarte, conocer los servicios de tu municipio y sus costumbres.</p>
+          </details>
+          <details>
+            <summary>¿Cuánto cuesta BATU para una familia?</summary>
+            <p>Nada. El objetivo es que BATU sea siempre gratuita para las familias.</p>
+          </details>
+          <details>
+            <summary>Entonces, ¿quién paga BATU?</summary>
+            <p>Las funciones de colaboración las financiarían los colegios, ayuntamientos y programas de acogida que contraten el servicio, para que ninguna familia tenga que asumir ese coste.</p>
+          </details>
+          <details>
+            <summary>¿Cómo consigo BATU para mi familia?</summary>
+            <p>Puedes consultar la información de cultura, educación y trámites desde el primer día. Para recibir los avisos de tu colegio traducidos o hablar con profesionales, pregunta en tu centro o entidad si ya colaboran con BATU.</p>
+          </details>
+          <details>
+            <summary>¿En qué idiomas está?</summary>
+            <p>En castellano, euskera, árabe, rumano, urdu y francés, entre otros. Los contenidos se pueden leer o escuchar, y los relatos llevan subtítulos.</p>
+          </details>
+          <details>
+            <summary>¿BATU sustituye al colegio o a los servicios sociales?</summary>
+            <p>No. BATU te ayuda a entender la información y te dice a quién acudir. Las decisiones y los trámites se siguen haciendo con el centro, el ayuntamiento o la entidad correspondiente.</p>
+          </details>
+        </div>
+    </div>
+  </div>
+  <footer class="foot">
+    <p lang="eu">Hizkuntzak elkartu, bideak zabaldu</p>
+    <p>© 2026 BATU · Proyecto académico de Ceinpro</p>
+    <p><a href="index.html?pc">Ver la versión de ordenador</a></p>
+  </footer>
+</section>
+</main>
+<nav class="tabs" aria-label="Secciones"><a href="#inicio" data-tab="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Inicio</a><a href="#app" data-tab="app"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="3" width="11" height="18" rx="3"/><path d="M10.5 18h3"/></svg>La app</a><a href="#centros" data-tab="centros"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20V9l7-5 7 5v11M10 20v-5h4v5"/></svg>Centros</a><a href="#equipo" data-tab="equipo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.5-3.5 2.500-5 5.5-5s5 1.5 5.500 5M16 5.500a3 3 0 010 5.500M17.500 14.500c2 .6 3 2 3.200 4.500"/></svg>Equipo</a><a href="#contacto" data-tab="contacto"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>Contacto</a></nav>
+<script src="js/paises.js" defer></script>
+<script src="js/m.js?v=20261224a" defer></script>
+</body>
+</html>
