@@ -84,7 +84,7 @@
     }
 
     function next() { show(order[(order.indexOf(current) + 1) % order.length]); }
-    function start() { if (!reduceMotion && !userPicked && !timer) timer = setInterval(next, 3200); }
+    function start() { if (!reduceMotion && !userPicked && !timer && !window.matchMedia('(hover: none)').matches) timer = setInterval(next, 3200); }
     function stop() { clearInterval(timer); timer = null; }
 
     tabs.forEach(function (t) {
@@ -307,7 +307,7 @@
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
       if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); start(); }
-    }, { threshold: 0.35 });
+    }, { threshold: 0, rootMargin: '0px 0px -25% 0px' });
     io.observe(row);
   } else start();
 
@@ -328,27 +328,17 @@
     m.addEventListener('focus', function () { activate(m); });
     m.addEventListener('click', function () {
       userTouched = true;
+      if (team.classList.contains('is-touch')) { flip(m); return; }
       var off = m.classList.contains('is-active') && matchMedia('(hover: none)').matches;
       activate(off ? null : m);
       if (!off) flip(m);
     });
   });
 
-  // En el iPhone no hay «pasar el ratón»: cuando están todos sentados, cada
-  // persona da su vuelta y enseña su papel por turnos, hasta que toques una
-  var userTouched = false, turn = -1, tour = null, teamVisible = false;
-  function tourStep() {
-    if (userTouched || !teamVisible || !team.classList.contains('is-full')) return;
-    turn = (turn + 1) % members.length;
-    activate(members[turn]); flip(members[turn]);
-  }
-  if (window.matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) {
-      teamVisible = es[0].isIntersecting;
-      if (teamVisible && !tour) tour = setInterval(tourStep, 2400);
-      if (!teamVisible) { clearInterval(tour); tour = null; if (!userTouched) activate(null); }
-    }, { threshold: 0.5 }).observe(row);
-  }
+  // En el iPhone no hay «pasar el ratón»: se ven todas las personas en color y con
+  // su papel, quietas. Tocar a una solo le da la vuelta de moneda
+  var userTouched = false;
+  if (window.matchMedia('(hover: none)').matches) team.classList.add('is-touch');
   row.addEventListener('mouseleave', function () { activate(null); });
   row.addEventListener('focusout', function (e) { if (!row.contains(e.relatedTarget)) activate(null); });
   document.addEventListener('click', function (e) { if (!row.contains(e.target)) activate(null); });
@@ -424,28 +414,8 @@
     });
   });
 
-  /* Sin ratón (iPhone): los móviles giran solos según dónde estén en la pantalla,
-     al hacer scroll o al deslizar el carrusel de Cultura */
-  if (!touchPhones.length) return;
-  var ticking = false;
-  function tilt() {
-    ticking = false;
-    var vw = window.innerWidth, vh = window.innerHeight;
-    touchPhones.forEach(function (ph) {
-      var r = ph.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw) return;
-      var x = Math.max(-1, Math.min(1, (r.left + r.width / 2 - vw / 2) / vw * 2));
-      var y = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh * 2));
-      ph.style.setProperty('--ry', (-6 - x * 26).toFixed(2) + 'deg');
-      ph.style.setProperty('--rx', (3 - y * 7).toFixed(2) + 'deg');
-      ph.style.setProperty('--sheen', (70 + x * 40 + y * 20).toFixed(1) + '%');
-    });
-  }
-  function req() { if (!ticking) { ticking = true; requestAnimationFrame(tilt); } }
-  window.addEventListener('scroll', req, { passive: true });
-  window.addEventListener('resize', req);
-  document.querySelectorAll('.ar').forEach(function (a) { a.addEventListener('scroll', req, { passive: true }); });
-  req();
+  // Sin ratón (iPhone) los móviles se quedan quietos, con un leve giro fijo:
+  // así no se mueve todo al hacer scroll
 })();
 
 /* Redes: carrusel de Instagram sobre un cilindro que gira solo.

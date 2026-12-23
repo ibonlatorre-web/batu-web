@@ -1350,16 +1350,6 @@ a:focus-visible > .roll .roll__in, a:focus-visible > .roll::after,
 .ar__dots i { width: 7px; height: 7px; border-radius: 50%; corner-shape: round; background: rgba(33, 26, 30, .18); transition: background .3s, width .3s; }
 .ar__dots i.is-on { width: 20px; border-radius: 4px; background: var(--red); }
 
-@media (max-width: 560px) {
-  .section { padding: var(--s16) 0; }
-  .hero2 { padding-top: var(--s6); }
-  .hero2__title { font-size: 40px; }
-  .h2 { font-size: clamp(30px, 8.4vw, 36px); }
-  .team__row { gap: 12px; }
-  .member__role { font-size: 12px; }
-  .social { padding: 72px 0 56px; }
-  .ring { margin-top: 16px; }
-  .outro { padding-top: var(--s10); }
 }
 
 /* Pantallas táctiles: sin capas de grosor ni sombras con desenfoque grande,
@@ -1369,7 +1359,71 @@ a:focus-visible > .roll .roll__in, a:focus-visible > .roll::after,
   .phone { transition: transform .5s cubic-bezier(.2, .8, .2, 1); }
   .header { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(250, 247, 246, .97); }
 }
-@media (max-width: 560px) {
-  /* Botón del asistente algo más pequeño para tapar menos texto */
+
+/* ==========================================================
+   Sistema para iPhone (≤ 600 px). Una sola rejilla y una sola escala:
+   - Rejilla: 4 columnas, márgenes laterales de 20 px y 16 px entre columnas.
+     Todo el texto arranca en el mismo borde izquierdo.
+   - Tipografía (escala ~1,2): 14 · 15 · 17 · 21 · 30 · 38 px.
+     Texto corrido a 17 px con interlineado 1,6 y como mucho ~40 caracteres por línea.
+   - Ritmo vertical en múltiplos de 8: sección 64 px arriba y abajo,
+     etiqueta → título 12, título → entradilla 16, cabecera → contenido 32.
+   - Movimiento: solo lo que responde a un toque y tres momentos (globo,
+     carrusel de Instagram y símbolo final). Lo demás aparece quieto.
+   ========================================================== */
+@media (max-width: 600px) {
+  :root { --gutter: 20px; --m-col-gap: 16px; }
+  body { font-size: 17px; line-height: 1.6; }
+
+  /* Rejilla de 4 columnas: los bloques que la usan se colocan por columnas */
+  .wrap { padding-left: var(--gutter); padding-right: var(--gutter); }
+  .stats__grid, .trust__grid, .footer__cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--m-col-gap); }
+
+  /* Escala tipográfica */
+  .label { font-size: 14px; margin-bottom: 12px; }
+  .h2 { font-size: 30px; line-height: 1.12; letter-spacing: -0.02em; }
+  .hero2__title { font-size: 38px; line-height: 1.05; }
+  .lead, .hero2__lead { font-size: 17px; line-height: 1.6; margin-top: 16px; color: var(--ink-2); }
+  h3, .ar__title, .step__title { font-size: 21px; line-height: 1.25; }
+  p, li { max-width: 40ch; }
+  .ar__step p, .step p, .acc__inner p, .faq__list details p { font-size: 17px; line-height: 1.6; }
+  .eyebrow, .hero2__asideh, .legend__bin, .stats__source, .hero2__source, .globe__hint { font-size: 14px; }
+  .member__name { font-size: 15px; }
+  .member__role { font-size: 14px; }
+  .ar__n, .step__n { font-size: 14px; }
+
+  /* Ritmo vertical */
+  .section, .social, .contact { padding: 64px 0; }
+  .families { padding: 0; }
+  .families__list { padding: 64px var(--gutter) 32px; }
+  .hero2 { padding: 24px var(--gutter) 48px; }
+  .culture__head, .team__head, .trust__head, .faq__grid > div:first-child { margin-bottom: 32px; }
+  .how__grid, .partners__grid, .faq__grid, .culture__head, .contact__grid, .manifesto__grid { gap: 32px; }
+  .outro { padding-top: 48px; }
+
+  /* Cifras: cada una ocupa las 4 columnas, con su texto debajo */
+  .stats__grid > *, .trust__grid > * { grid-column: span 4; }
+  .stats__grid { row-gap: 32px; }
+  .trust__grid { row-gap: 32px; }
+  .footer__cols > * { grid-column: span 2; }
+  .footer__cols { row-gap: 32px; }
+
+  /* Equipo: 2 columnas de 2 en la rejilla (tarjetas más grandes y legibles) */
+  .team__row, .team.is-full .team__row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; row-gap: 32px; }
+  .member__card { aspect-ratio: 3 / 4; }
+
+  /* Carrusel de Cultura alineado a la rejilla: cada paso ocupa 3 de 4 columnas */
+  .ar__step { flex-basis: calc((100% - var(--gutter) * 2) * .8); }
+
+  /* Botón del asistente más pequeño, para tapar menos texto */
   .bot__fab { width: 52px; height: 52px; }
+
+  /* Movimiento: lo que antes entraba deslizándose, aquí ya está en su sitio */
+  .anim .rv, .anim .rv.is-in { opacity: 1 !important; translate: none !important; scale: none !important; filter: none !important; transition: none !important; }
+  .acc__item.is-open .acc__t { translate: none; }
 }
+/* Equipo en táctil: todos en color y con su papel a la vista, sin esperar al ratón */
+.team.is-touch .member__bg { clip-path: circle(150% at 50% 85%); }
+.team.is-touch .member__role { opacity: 1; translate: 0 0; color: var(--ink-2); }
+.team.is-touch .member__name { color: var(--ink); }
+.team.is-touch .team__row.has-active .member:not(.is-active) { filter: none; opacity: 1; }
