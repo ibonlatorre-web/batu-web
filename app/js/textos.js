@@ -175,6 +175,7 @@ const TEXTOS = {
   // Tipos de tarea y trámites del calendario
   t_clase: ['Clase', 'Eskola', 'الدراسة', 'Școală', 'پڑھائی', 'École'],
   t_familia: ['Familia', 'Familia', 'العائلة', 'Familie', 'خاندان', 'Famille'],
+  otroPlan: ['Añadir otro plan', 'Gehitu beste plan bat', 'إضافة خطة أخرى', 'Adaugă alt plan', 'ایک اور منصوبہ شامل کریں', 'Ajouter un autre projet'],
   queTipo: ['Tipo de tarea', 'Zeregin mota', 'نوع المهمة', 'Tipul activității', 'کام کی قسم', 'Type de tâche'],
   oEscribe: ['O escríbelo tú', 'Edo idatzi zuk', 'أو اكتبه بنفسك', 'Sau scrie tu', 'یا خود لکھیں', 'Ou écrivez-le'],
   masOpciones: ['Más opciones', 'Aukera gehiago', 'خيارات أخرى', 'Mai multe opțiuni', 'مزید اختیارات', 'Plus d’options'],

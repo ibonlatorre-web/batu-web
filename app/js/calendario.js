@@ -29,13 +29,15 @@ const orden = (a, b) => (a.f + a.h).localeCompare(b.f + b.h);
 const delDia = f => E.agenda.filter(e => e.f === f).sort(orden);
 
 /* ---------- Tipos de tarea: cada uno con un color de BATU ---------- */
-const COLORES = ['rojo', 'malva', 'lila', 'amarillo', 'naranja', 'tinta'];
+const HEX = { rojo: '#DA3246', malva: '#935E7A', lila: '#D4A1CA', amarillo: '#FDC950', naranja: '#F08A4B', tinta: '#211A1E' }, COLORES = Object.keys(HEX);
 const NOM_TIPO = { clase: 't_clase', tramites: 'tramites', salud: 's_salud', familia: 't_familia' };
 const guia = id => GUIAS.find(g => g.id === id);
 const tipo = id => E.tipos.find(x => x.id === id) || E.tipos.find(x => x.id === 'familia');
 const tipoDe = e => tipo(e.tipo || (e.de === 'cole' ? 'clase' : 'familia'));
 const nomTipo = x => (x.nom ? `<bdi>${esc(x.nom)}</bdi>` : t(NOM_TIPO[x.id]));
 const col = e => 'c-' + tipoDe(e).c;
+/* un día con varios planes se pinta en degradado con sus colores; si son del mismo tipo, de ese color a uno más claro */
+const degradado = c => { const x = [...new Set(c.map(e => HEX[tipoDe(e).c]))]; if (x.length < 2) x.push(`color-mix(in srgb, ${x[0]} 30%, #fff)`); return `linear-gradient(135deg, ${x.join(', ')})`; };
 /* ideas para no tener que escribir. guia: trámite con pasos; sug: texto traducido; lugar: sitios de BATU */
 const IDEAS = {
   clase: () => [{ guia: 'tutoria' }, { sug: 'entregar' }, { sug: 'material' }],
@@ -63,7 +65,7 @@ function rejilla() {
   return `<div class="semana" aria-hidden="true">${dias.slice(0, 7).map(d => `<span>${fechaTxt(aIso(d), { weekday: ['ar', 'ur'].includes(E.idioma) ? 'short' : 'narrow' })}</span>`).join('')}</div>
     <div class="dias">${dias.slice(0, n).map(d => {
       const f = aIso(d), c = delDia(f);
-      return `<button data-acc="elegirDia" data-f="${f}" class="${d.getMonth() === m.getMonth() ? '' : 'otro'} ${c.length ? 'lleno ' + col(c[0]) : ''} ${f === hoy() ? 'hoy' : ''}" aria-pressed="${f === dia}" aria-label="${fechaTxt(f)}${c.length ? coma() + c.map(e => `${titulo(e).replace(/<[^>]+>/g, '')} (${nomTipo(tipoDe(e)).replace(/<[^>]+>/g, '')})`).join(coma()) : ''}">${d.getDate()}<i>${[...new Set(c.map(col))].slice(1, 4).map(x => `<u class="${x}"></u>`).join('')}</i></button>`;
+      return `<button data-acc="elegirDia" data-f="${f}" class="${d.getMonth() === m.getMonth() ? '' : 'otro'} ${c.length > 1 ? 'lleno varios' : c.length ? 'lleno ' + col(c[0]) : ''} ${f === hoy() ? 'hoy' : ''}" ${c.length > 1 ? `style="--g:${degradado(c)}"` : ''} aria-pressed="${f === dia}" aria-label="${fechaTxt(f)}${c.length ? coma() + c.map(e => `${titulo(e).replace(/<[^>]+>/g, '')} (${nomTipo(tipoDe(e)).replace(/<[^>]+>/g, '')})`).join(coma()) : ''}"><span>${d.getDate()}</span></button>`;
     }).join('')}</div>`;
 }
 
@@ -78,7 +80,7 @@ const PANTALLAS_CAL = {
       <div class="mes"><button class="redondo" data-acc="mesAntes" aria-label="${t('mesAntes')}">${ico('atras', 'espejo')}</button><h2 aria-live="polite">${fechaTxt(mes, { month: 'long', year: 'numeric' })}</h2><button class="redondo" data-acc="mesDespues" aria-label="${t('mesDespues')}">${ico('sig', 'espejo')}</button></div>
       ${rejilla()}<div class="leyenda">${E.tipos.map(x => `<span><u class="c-${x.c}"></u>${nomTipo(x)}</span>`).join('')}<button data-acc="verTipos">${t('cambiarColores')}</button></div>
       <h2>${fechaTxt(dia)}</h2>${del.length ? `<ul class="lista">${del.map(e => filaCita(e)).join('')}</ul>` : `<p class="suave">${t('diaLibre')}</p>`}
-      <button class="btn dos" data-acc="nuevoPlan" data-f="${dia}">${ico('mas')}${t('anadirPlan')}</button>
+      <button class="btn dos anade" data-acc="nuevoPlan">${ico('mas')}${t('anadirPlan')}</button>
       ${sig.length ? `<h2>${t('proximos')}</h2><ul class="lista">${sig.map(e => filaCita(e)).join('')}</ul>` : ''}</div>${nav('calendario')}` };
   },
 
@@ -148,16 +150,22 @@ function rehacer(fn, foco) {
   if (foco) $(foco, h)?.focus({ preventScroll: true });
 }
 const campoFecha = (f, h, fijo) => `<div class="dos-campos"><label>${t('dia')}<input type="date" name="f" value="${f}" required ${fijo ? 'readonly tabindex="-1"' : ''}></label><label>${t('hora')}<input type="time" name="h" value="${h}" ${fijo ? 'readonly tabindex="-1"' : ''}></label></div>`;
-/* hoja corta: al tocar un día. Con el + o al cambiar un plan salen también el día y la persona */
+/* hoja corta para el día elegido. Con «Más opciones», o al cambiar un plan, salen también el día y la persona */
 let plan = null;
+/* tarjeta del día: cada plan en el color sólido de su tipo */
+function hojaDia() {
+  abrirHoja(`${tituloHoja(fechaTxt(dia))}<ul class="planes">${delDia(dia).map(e => { const nota = e.ev ? tr(EVENTOS[e.ev].p) : esc(e.nota || ''); return `<li><button class="${col(e)} ${e.hecho ? 'ya' : ''}" data-acc="verCita" data-id="${e.id}"><small>${[horaTxt(e.h), nomTipo(tipoDe(e)), e.para && `<bdi>${esc(e.para)}</bdi>`].filter(Boolean).join(coma())}</small><b>${titulo(e)}</b>${nota ? `<span dir="auto">${nota}</span>` : ''}${e.hecho || preparado(e) ? `<span>${e.hecho ? t('hecho') : preparado(e)}</span>` : ''}${ico(e.hecho ? 'check' : 'sig', e.hecho ? '' : 'espejo')}</button></li>`; }).join('')}</ul>
+    ${dia >= hoy() ? `<button class="btn dos" data-acc="nuevoPlan">${ico('mas')}${t('otroPlan')}</button>` : ''}`);
+  $('#hoja').firstChild.classList.add('claro'); $('.hoja').classList.add('carta');
+}
 function hojaPlan(id, o = {}) {
   const e = id ? cita(id) : null;
   plan = { id: id || '', tipo: e ? tipoDe(e).id : 'familia', tit: e?.tit || '', lugar: e?.lugar || '', guia: e?.guia || '', sug: e?.sug || '', para: e?.para || '', f: e?.f || (dia && dia >= hoy() ? dia : hoy()), h: e ? e.h : '17:00', mas: !o.corta, corta: !!o.corta, ...o };
   dibujaPlan();
 }
 function dibujaPlan() {
-  const p = plan, del = p.corta ? delDia(p.f) : [];
-  abrirHoja(`${tituloHoja(p.corta ? fechaTxt(p.f) : t(p.id ? 'cambiarPlan' : 'anadirPlan'))}${del.length ? `<ul class="lista">${del.map(e => filaCita(e)).join('')}</ul>` : ''}<form id="plan" class="hform" novalidate></form>`);
+  const p = plan;
+  abrirHoja(`${tituloHoja(p.corta ? fechaTxt(p.f) : t(p.id ? 'cambiarPlan' : 'anadirPlan'))}<form id="plan" class="hform" novalidate></form>`);
   if (p.corta) $('#hoja').firstChild.classList.add('claro'), $('.hoja').classList.add('corta');
   cuerpoPlan();
 }
@@ -205,10 +213,7 @@ function enviarColegio(m, c) {
 const moverMes = n => { const d = deIso(mes); d.setMonth(d.getMonth() + n); mes = aIso(d); pintar(true); };
 const ACC_CAL = {
   mesAntes: () => { moverMes(-1); $('[data-acc=mesAntes]').focus(); }, mesDespues: () => { moverMes(1); $('[data-acc=mesDespues]').focus(); },
-  elegirDia: b => { verDia(b.dataset.f); pintar(true); $(`.dias [data-f="${dia}"]`)?.focus({ preventScroll: true }); if (dia >= hoy()) {
-    const d = $(`.dias [data-f="${dia}"]`), y = d.getBoundingClientRect().top - $('#app').getBoundingClientRect().top; if (y > 130) $('.p-cal .rueda').scrollTop += y - 130; // el día se sigue viendo encima de la hoja
-    hojaPlan('', { corta: true });
-  } },
+  elegirDia: b => { verDia(b.dataset.f); pintar(true); $(`.dias [data-f="${dia}"]`)?.focus({ preventScroll: true }); if (delDia(dia).length) hojaDia(); },
   planTipo: b => { leePlan(); if (plan.tipo !== b.dataset.id) Object.assign(plan, { tipo: b.dataset.id, lugar: '', guia: '', sug: '' }); cuerpoPlan(`[data-acc=planTipo][data-id="${plan.tipo}"]`); },
   planIdea: b => elegirIdea(b), planMas: () => { leePlan(); plan.mas = true; cuerpoPlan('[name=f]'); },
   planPara: b => { leePlan(); plan.para = b.dataset.n; cuerpoPlan('[data-acc=planPara][aria-checked=true]'); },
@@ -227,7 +232,7 @@ const ACC_CAL = {
   papelOk: b => { const { id, i } = b.dataset, p = cita(id).papeles[i]; p.ok = !p.ok; salvar(); rehacer(() => hojaCita(id), `[data-acc=papelOk][data-i="${i}"]`); },
   papelMas: b => { const { id, k } = b.dataset; ponPapel(id, { k }); },
   hecho: b => { const e = cita(b.dataset.id); e.hecho = !e.hecho; salvar(); cerrarHoja(); pintar(true); avisar(t(e.hecho ? 'hecho' : 'planGuardado')); },
-  nuevoPlan: b => hojaPlan('', b.dataset.f >= hoy() ? { f: b.dataset.f } : {}), editarPlan: b => hojaPlan(b.dataset.id), verCita: b => hojaCita(b.dataset.id),
+  nuevoPlan: () => hojaPlan('', { corta: dia >= hoy() }), editarPlan: b => hojaPlan(b.dataset.id), verCita: b => hojaCita(b.dataset.id),
   irCita: b => { verDia(cita(b.dataset.id).f); ir('calendario'); },
   planLugar: b => elegirIdea(b),
   borrarCita: b => { E.agenda = E.agenda.filter(e => e.id !== b.dataset.id); E.nuevosCal = E.nuevosCal.filter(x => x !== b.dataset.id); salvar(); cerrarHoja(); pintar(true); avisar(t('quitadoCal')); },
