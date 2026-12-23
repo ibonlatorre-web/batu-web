@@ -8,6 +8,10 @@
   if (!svgEl || !window.d3 || !window.topojson || !window.BATU_MUNDO) return;
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // En el móvil gira a unas 20 imágenes por segundo: se ve igual de suave y gasta menos batería
+  var coarse = window.matchMedia('(hover: none)').matches;
+  var FRAME = coarse ? 48 : 32;
+  var BASEP = coarse ? 0.9 : 0.4; // detalle del trazo en reposo
   var DATA = window.BATU_PAISES || {};
   var NAMES = window.BATU_NOMBRES || {};
   var fmt = new Intl.NumberFormat('es-ES');
@@ -33,7 +37,7 @@
 
   /* ---------- Proyección y capas ---------- */
   var projection = d3.geoOrthographic()
-    .scale(R).translate([S / 2, S / 2]).clipAngle(90).precision(0.4)
+    .scale(R).translate([S / 2, S / 2]).clipAngle(90).precision(BASEP)
     .rotate([12, -28, 0]);
   var path = d3.geoPath(projection);
 
@@ -123,9 +127,9 @@
     lastT = 0;
     // Mientras gira solo: unas 30 imágenes por segundo y trazo algo menos fino,
     // que a esta velocidad no se nota y ahorra mucho trabajo al navegador
-    projection.precision(1.2);
+    projection.precision(coarse ? 1.8 : 1.2);
     timer = d3.timer(function (t) {
-      if (lastT && t - lastT < 32) return;
+      if (lastT && t - lastT < FRAME) return;
       var dt = lastT ? Math.min(t - lastT, 100) : 16;
       lastT = t;
       var r = projection.rotate();
@@ -136,7 +140,7 @@
   function stopSpin() {
     spinning = false;
     if (timer) { timer.stop(); timer = null; }
-    if (projection.precision() !== 0.4) { projection.precision(0.4); render(); }
+    if (projection.precision() !== BASEP) { projection.precision(BASEP); render(); }
   }
   var userTouched = false;
   function interacted() {

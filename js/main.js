@@ -143,8 +143,32 @@
         it.querySelector('.acc__btn').setAttribute('aria-expanded', String(open));
         if (open) panel.removeAttribute('inert'); else panel.setAttribute('inert', '');
       });
+      placePhone(item);
       showScreen(item.dataset.img, item.dataset.alt);
     }
+
+    // En el iPhone (≤ 900 px) el móvil va dentro del apartado abierto, debajo del texto,
+    // para que al tocar otro apartado se vea el cambio de pantalla sin tener que bajar
+    var famSection = acc.closest('.families');
+    var famVisual = famSection && famSection.querySelector('.families__visual');
+    var famPhone = famVisual && famVisual.querySelector('.phone');
+    var narrow = window.matchMedia('(max-width: 900px)');
+    function placePhone(item) {
+      if (!famPhone) return;
+      item = item || acc.querySelector('.acc__item.is-open');
+      if (narrow.matches && item) {
+        var inner = item.querySelector('.acc__inner');
+        var media = inner.querySelector('.acc__media');
+        if (!media) { media = document.createElement('div'); media.className = 'acc__media'; inner.appendChild(media); }
+        if (famPhone.parentNode !== media) media.appendChild(famPhone);
+        famSection.classList.add('is-inline');
+      } else if (!narrow.matches && famPhone.parentNode !== famVisual) {
+        famVisual.appendChild(famPhone);
+        famSection.classList.remove('is-inline');
+      }
+    }
+    placePhone();
+    if (narrow.addEventListener) narrow.addEventListener('change', function () { placePhone(); });
 
     items.forEach(function (it) {
       it.querySelector('.acc__btn').addEventListener('click', function () {
@@ -302,8 +326,29 @@
     m.addEventListener('mouseenter', function () { activate(m); flip(m); });
     m.querySelector('.member__coin').addEventListener('animationend', function () { m.classList.remove('is-flipping'); });
     m.addEventListener('focus', function () { activate(m); });
-    m.addEventListener('click', function () { activate(m.classList.contains('is-active') && matchMedia('(hover: none)').matches ? null : m); });
+    m.addEventListener('click', function () {
+      userTouched = true;
+      var off = m.classList.contains('is-active') && matchMedia('(hover: none)').matches;
+      activate(off ? null : m);
+      if (!off) flip(m);
+    });
   });
+
+  // En el iPhone no hay «pasar el ratón»: cuando están todos sentados, cada
+  // persona da su vuelta y enseña su papel por turnos, hasta que toques una
+  var userTouched = false, turn = -1, tour = null, teamVisible = false;
+  function tourStep() {
+    if (userTouched || !teamVisible || !team.classList.contains('is-full')) return;
+    turn = (turn + 1) % members.length;
+    activate(members[turn]); flip(members[turn]);
+  }
+  if (window.matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) {
+      teamVisible = es[0].isIntersecting;
+      if (teamVisible && !tour) tour = setInterval(tourStep, 2400);
+      if (!teamVisible) { clearInterval(tour); tour = null; if (!userTouched) activate(null); }
+    }, { threshold: 0.5 }).observe(row);
+  }
   row.addEventListener('mouseleave', function () { activate(null); });
   row.addEventListener('focusout', function (e) { if (!row.contains(e.relatedTarget)) activate(null); });
   document.addEventListener('click', function (e) { if (!row.contains(e.target)) activate(null); });
@@ -336,8 +381,9 @@
    giro suave que solo sigue al cursor. */
 (function () {
   var phones = document.querySelectorAll('.phone');
+  var touchPhones = [];
   var fine = window.matchMedia('(pointer: fine)').matches;
-  var DEPTH = 7;
+  var DEPTH = fine ? 7 : 0; // en táctil, sin capas de grosor: el iPhone va mucho más suelto
   Array.prototype.forEach.call(phones, function (ph) {
     var frag = document.createDocumentFragment();
     for (var i = DEPTH; i >= 1; i--) {
@@ -357,7 +403,7 @@
     var glass = document.createElement('i'); glass.className = 'phone__glass'; glass.setAttribute('aria-hidden', 'true');
     ph.appendChild(bezel); ph.appendChild(glass);
 
-    if (!fine) return;
+    if (!fine) { touchPhones.push(ph); return; }
     var host = ph.closest('.ar__step') || ph.parentNode;
     var idle;
     host.addEventListener('pointermove', function (e) {
@@ -377,6 +423,29 @@
       ['--ry', '--rx', '--gx', '--gy', '--sheen'].forEach(function (k) { ph.style.removeProperty(k); });
     });
   });
+
+  /* Sin ratón (iPhone): los móviles giran solos según dónde estén en la pantalla,
+     al hacer scroll o al deslizar el carrusel de Cultura */
+  if (!touchPhones.length) return;
+  var ticking = false;
+  function tilt() {
+    ticking = false;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    touchPhones.forEach(function (ph) {
+      var r = ph.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw) return;
+      var x = Math.max(-1, Math.min(1, (r.left + r.width / 2 - vw / 2) / vw * 2));
+      var y = Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh * 2));
+      ph.style.setProperty('--ry', (-6 - x * 26).toFixed(2) + 'deg');
+      ph.style.setProperty('--rx', (3 - y * 7).toFixed(2) + 'deg');
+      ph.style.setProperty('--sheen', (70 + x * 40 + y * 20).toFixed(1) + '%');
+    });
+  }
+  function req() { if (!ticking) { ticking = true; requestAnimationFrame(tilt); } }
+  window.addEventListener('scroll', req, { passive: true });
+  window.addEventListener('resize', req);
+  document.querySelectorAll('.ar').forEach(function (a) { a.addEventListener('scroll', req, { passive: true }); });
+  req();
 })();
 
 /* Redes: carrusel de Instagram sobre un cilindro que gira solo.
@@ -388,7 +457,8 @@
   var track = ring.querySelector('.ring__track');
   var base = Array.prototype.slice.call(track.children);
   // Se duplican las tarjetas para que el cilindro sea más ancho y el giro más suave
-  base.forEach(function (li) { track.appendChild(li.cloneNode(true)); });
+  var touch = window.matchMedia('(hover: none)').matches;
+  if (!touch || window.innerWidth > 700) base.forEach(function (li) { track.appendChild(li.cloneNode(true)); });
   var cards = Array.prototype.slice.call(track.children);
   var n = cards.length, step = 360 / n;
   var vids = cards.map(function (c) { return c.querySelector('video'); });
@@ -410,7 +480,7 @@
       var op = c <= 0.15 ? 0 : Math.min(1, (c - 0.15) / 0.35);
       el.style.transform = 'rotateY(' + a.toFixed(2) + 'deg) translateZ(' + R + 'px)';
       el.style.opacity = op.toFixed(3);
-      el.style.filter = 'brightness(' + (0.72 + 0.28 * Math.max(0, c) * Math.max(0, c)).toFixed(3) + ')';
+      if (!touch) el.style.filter = 'brightness(' + (0.72 + 0.28 * Math.max(0, c) * Math.max(0, c)).toFixed(3) + ')';
       el.classList.toggle('is-front', Math.abs(a) < step / 2);
       var v = vids[i];
       if (v) {
@@ -567,4 +637,21 @@
       curtain();
     });
   });
+})();
+
+/* Cultura en el iPhone: puntos que indican en qué paso del carrusel estás */
+(function () {
+  var ar = document.querySelector('.ar');
+  var dots = document.querySelectorAll('.ar__dots i');
+  if (!ar || !dots.length) return;
+  var steps = ar.querySelectorAll('.ar__step'), t = false;
+  ar.addEventListener('scroll', function () {
+    if (t) return; t = true;
+    requestAnimationFrame(function () {
+      t = false;
+      var mid = ar.getBoundingClientRect().left + ar.clientWidth / 2, best = 0, bd = 1e9;
+      steps.forEach(function (st, i) { var r = st.getBoundingClientRect(), d = Math.abs(r.left + r.width / 2 - mid); if (d < bd) { bd = d; best = i; } });
+      dots.forEach(function (d, i) { d.classList.toggle('is-on', i === best); });
+    });
+  }, { passive: true });
 })();
