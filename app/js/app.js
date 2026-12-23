@@ -345,10 +345,23 @@ let escribe = null;
 const avatar = id => (id === 'batu' ? simbolo() : ico(id === 'cole' ? 'educacion' : 'tramites'));
 const hora = () => new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
 const hilo = id => (E.chats[id] ||= CHATS.find(c => c.id === id).inicio.map(k => ({ k, h: '10:24' })));
+/* a quien ya tenía el chat abierto le llega también el documento nuevo */
+for (const c of CHATS) for (const [i, k] of c.inicio.entries()) if (E.chats[c.id] && !E.chats[c.id].some(m => m.k === k)) {
+  E.chats[c.id].splice(i, 0, { k, h: '10:24' }); E.chatsLeidos = E.chatsLeidos.filter(x => x !== c.id);
+}
+const docIdioma = m => (m.ori ? 1 : li());
+const docRuta = (k, i) => `docs/${DOCS[k].archivo}-${IDIOMAS[i].id}`;
+function hojaDoc(id, i) {
+  const m = hilo(id)[i], n = docIdioma(m), r = docRuta(m.k, n);
+  abrirHoja(`<div class="linea"><h2 id="hojaT">${DOCS[m.k].nombre[n]}</h2><button class="redondo" data-acc="cerrarHoja" aria-label="${t('cerrar')}">${ico('x')}</button></div>
+    <button class="papel" data-acc="ampliarDoc" aria-label="${t('tocaZoom')}"><img src="${r}.webp" width="1075" height="1520" alt=""></button>
+    ${self === top ? `<a class="btn" href="${r}.pdf" target="_blank" rel="noopener">${t('abrirPdf')}</a>` : `<p class="suave">${t('tocaZoom')}</p>`}`);
+  $('.hoja').classList.add('doc');
+}
 function burbuja(id, m, i) {
   if (m.yo) return `<div class="burb a"><p dir="auto">${m.txt ? esc(m.txt) : tr(M[m.k])}</p></div><small class="pieb a">${m.h}</small>`;
   const doble = id !== 'batu' && E.idioma !== 'eu';
-  return `<div class="burb de"><p ${m.ori && doble ? 'lang="eu" dir="ltr"' : ''}>${m.ori && doble ? M[m.k][1] : tr(M[m.k])}</p></div><small class="pieb">${m.h}${doble ? ` <span>${t('traducido')}</span> <button data-ori="${i}">${t(m.ori ? 'verTraduccion' : 'verOriginal')}</button>` : ''}</small>`;
+  return `<div class="burb de"><p ${m.ori && doble ? 'lang="eu" dir="ltr"' : ''}>${m.ori && doble ? M[m.k][1] : tr(M[m.k])}</p>${DOCS[m.k] ? `<button class="adjunto" data-doc="${id}:${i}"><img src="${docRuta(m.k, docIdioma(m))}.webp" alt=""><span class="cuerpo"><b>${DOCS[m.k].nombre[docIdioma(m)]}</b><small>${t('pdf1')}</small></span></button>` : ''}</div><small class="pieb">${m.h}${doble ? ` <span>${t('traducido')}</span> <button data-ori="${i}">${t(m.ori ? 'verTraduccion' : 'verOriginal')}</button>` : ''}</small>`;
 }
 function mandar(id, m) {
   const c = CHATS.find(x => x.id === id), par = c.opciones.find(o => o[0] === m.k);
@@ -410,6 +423,7 @@ const INDICE = [['idioma', 'Idioma'], ['presentacion', 'Presentación'], ['perfi
 /* ---------- Acciones ---------- */
 const ACC = {
   atras, cerrarHoja,
+  ampliarDoc: b => b.classList.toggle('grande'),
   finIdioma: () => (E.listo ? atras() : (pagina = 0, ir('presentacion'))),
   sigPres: () => { if (pagina < 2) { pagina++; pintar(); } else ACC.finPres(); },
   finPres: () => { pagina = 0; if (E.listo) atras(); else ir('perfil-nuevo'); },
@@ -446,6 +460,7 @@ document.addEventListener('click', e => {
   else if (d.guardar) { const on = !E.guardados.includes(d.guardar); E.guardados = on ? [d.guardar, ...E.guardados] : E.guardados.filter(x => x !== d.guardar); b.setAttribute('aria-pressed', on); salvar(); avisar(t(on ? 'guardado' : 'quitado')); }
   else if (d.pest) { pestana = d.pest; pintar(true); }
   else if (d.opcion) mandar(ruta()[1], { k: d.opcion });
+  else if (d.doc) { const [c, i] = d.doc.split(':'); hojaDoc(c, +i); }
   else if (d.ori) { const id = ruta()[1], m = hilo(id)[d.ori]; m.ori = !m.ori; salvar(); const y = $('#hilo').scrollTop; pintar(true); $('#hilo').scrollTop = y; }
   else if (d.texto) { E.texto = +d.texto; salvar(); pintar(true); }
   else if (d.sw) { E[d.sw] = !E[d.sw]; if (d.sw === 'ubicacion' && !E.ubicacion) gps = null; salvar(); b.setAttribute('aria-checked', E[d.sw]); }

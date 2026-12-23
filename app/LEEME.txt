@@ -15,3 +15,5 @@ BATU, prototipo de la app para iPhone
 - Fotos de los lugares en img/lugares/: id.webp (grande) e id-p.webp (pequeña, para listas y pines). El autor va en js/datos.js y sale en cada ficha.
   Udalinfo y el colegio llevan una foto de ejemplo. San Telmo lleva una de la Parte Vieja: cámbiala por una del museo con el mismo nombre
   de archivo y quita su nota y su autor en js/datos.js. Unsplash y Pexels permiten usarlas gratis.
+- Circular de la excursión a Albaola en docs/: un PDF y su vista (.webp) por idioma. Es un ejemplo: fecha, horario y precio son inventados.
+  Para cambiar el texto, edita los archivos de la carpeta app/pdf-fuente del proyecto y vuelve a generarlos.

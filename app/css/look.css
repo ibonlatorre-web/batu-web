@@ -121,3 +121,6 @@ input, .caja-busca { border-radius: 10px; border-color: var(--linea2); } input {
 .ruta a { display: inline-block; padding: 10px 0; font-size: .92rem; font-weight: 500; text-underline-offset: 3px; }
 .p-mapa:has(.ficha .ruta) .credito { bottom: calc(240px + max(env(safe-area-inset-bottom), 8px)); }
 .autoria { font-size: .82rem; color: var(--tinta2); margin-top: 22px; } .autoria a { color: inherit; }
+/* documento adjunto en el chat y su visor */
+.adjunto { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 10px; padding: 8px; border: 1px solid var(--linea); border-radius: 12px; background: var(--papel); text-align: start; } .adjunto img { width: 52px; height: 66px; flex: none; object-fit: cover; object-position: top; border-radius: 5px; border: 1px solid var(--linea); background: #fff; } .adjunto b { font-weight: 600; line-height: 1.25; } .adjunto small { display: block; color: var(--tinta2); }
+.hoja.doc { max-height: 95%; } .papel { display: block; width: 100%; max-height: 62vh; overflow: auto; padding: 0; border: 1px solid var(--linea); border-radius: 8px; background: #fff; cursor: zoom-in; -webkit-overflow-scrolling: touch; } .papel img { display: block; width: 100%; height: auto; } .papel.grande { cursor: zoom-out; } .papel.grande img { width: 215%; max-width: none; }
