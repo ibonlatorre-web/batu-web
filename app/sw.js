@@ -1,5 +1,5 @@
 /* Guarda la app en el móvil para que funcione sin conexión. Sube VERSION en cada cambio. */
-const VERSION = 'batu-app-7';
+const VERSION = 'batu-app-8';
 const BASE = ['./', 'index.html', 'css/app.css', 'css/look.css', 'js/tinta.js', 'js/particulas.js', 'img/simbolo-blanco.svg', 'img/logo-batu-blanco.svg', 'js/textos.js', 'js/datos.js', 'js/dibujos.js', 'js/mapa.js', 'js/calendario.js', 'js/app.js', 'lib/maplibre-gl.js', 'lib/maplibre-gl.css', 'datos/mapa-ssd.js', 'datos/mapa-vit.js', 'js/ruta.js', 'datos/ruta-ssd.js', 'datos/ruta-vit.js',
   'fonts/figtree-latin.woff2', 'fonts/figtree-latin-ext.woff2', 'img/peine.webp', 'img/familia.webp', 'img/tambor-mayor.svg', 'img/aldeano.svg', 'img/logo-batu-negro.svg', 'img/icono-app-180.png'];
 for (const id of ['peine', 'constitucion', 'santelmo', 'kursaal', 'udalinfo', 'colegio', 'catedral', 'virgenblanca']) BASE.push(`img/lugares/${id}.webp`, `img/lugares/${id}-p.webp`);

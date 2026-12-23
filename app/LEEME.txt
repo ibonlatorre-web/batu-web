@@ -16,6 +16,7 @@ BATU, prototipo de la app para iPhone
   Udalinfo y el colegio llevan una foto de ejemplo. San Telmo lleva una de la Parte Vieja: cámbiala por una del museo con el mismo nombre
   de archivo y quita su nota y su autor en js/datos.js. Unsplash y Pexels permiten usarlas gratis.
 - js/calendario.js: el calendario de las familias y la vista de colaborador (el colegio). Todo se guarda en este móvil: es una simulación.
+  Cada tipo de tarea tiene un color de BATU (COLORES, IDEAS y PAPELES, al principio del archivo). Las familias pueden cambiarlos y crear dos tipos más.
   Lo que el colegio puede enviar está en EVENTOS, en js/datos.js.
 - Circulares de Albaola y San Telmo en docs/: un PDF y su vista (.webp) por idioma. Son ejemplos: fecha, horario y precio son inventados.
   Para cambiar el texto, edita los archivos de la carpeta app/pdf-fuente del proyecto y vuelve a generarlos.

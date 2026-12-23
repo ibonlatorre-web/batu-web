@@ -5,7 +5,8 @@ const CLAVE = 'batu-app-v1';
 const nuevo = () => ({
   listo: false, idioma: (IDIOMAS.find(i => (navigator.language || '').startsWith(i.id)) || IDIOMAS[0]).id,
   nombre: '', etapa: 'primaria', ciudad: 'ssd', guardados: [], visitados: [], leidos: [], chatsLeidos: [], pasos: [], chats: {},
-  rol: 'familia', idiomaOtro: 'es', agenda: agendaInicial(), nuevosCal: ['reunion', 'albaola'],
+  rol: 'familia', idiomaOtro: 'es', agenda: agendaInicial(), nuevosCal: ['reunion', 'albaola'], personas: [],
+  tipos: [{ id: 'clase', c: 'rojo' }, { id: 'tramites', c: 'malva' }, { id: 'salud', c: 'lila' }, { id: 'familia', c: 'amarillo' }],
   texto: 0, leerSolo: false, avCole: true, avCultura: true, ubicacion: true,
 });
 let E = nuevo();
@@ -115,11 +116,12 @@ const PANTALLAS = {
   },
 
   inicio: () => {
-    const n = avisosNuevos(), a = n[0];
+    const n = avisosNuevos(), a = n[0], pc = E.etapa !== 'ninguno' && proximaCole();
     return { cls: 'p-inicio', html: `<div class="rueda">
       <header class="saludo"><div><h1><bdi>Kaixo${E.nombre ? `, ${esc(E.nombre)}` : ''}</bdi></h1><p>${t('queNecesitas')}</p></div>
         <button class="redondo" data-ir="avisos" aria-label="${t('avisos')} (${n.length})">${ico('campana')}${n.length ? `<b class="punto">${n.length}</b>` : ''}</button></header>
       <button class="caja-busca" data-buscar="todo">${ico('lupa')}<span>${t('buscaPh')}</span></button>
+      ${pc ? `<button class="prox enInicio" data-acc="irCita" data-id="${pc.id}">${cuadro(pc)}<span class="cuerpo"><small>${t(pideRespuesta(pc) ? 'proxExc' : 'proxCole')}</small><b>${titulo(pc)}</b></span>${ico('sig', 'espejo')}</button>` : ''}
       ${a ? `<button class="destacado" data-aviso="${a.id}"><span class="de-quien"><img src="img/icono-app-180.png" alt=""><span><b>${a.cat === 'educacion' ? t('avisoNuevo') : t('avisos')}</b>${a.cat === 'educacion' && E.idioma !== 'eu' ? `<small>${t('traducido')}</small>` : ''}</span></span><strong>${tr(a.t)}</strong><span class="paso">${tr(a.p)}${fl}</span></button>` : ''}
       <div class="losas">
         <button class="cultura" data-buscar="cultura">${ico('cultura')}<b>${t('cultura')}</b><span>${t('culturaP')}</span></button>
@@ -236,6 +238,7 @@ function hojaGuia(id) {
   const g = GUIAS.find(x => x.id === id);
   abrirHoja(`<div class="linea"><h2 id="hojaT">${tr(g.titulo)}</h2><button class="redondo" data-acc="cerrarHoja" aria-label="${t('cerrar')}">${ico('x')}</button></div>
     <ol class="pasos">${g.pasos.map((p, i) => { const k = id + i, h = E.pasos.includes(k); return `<li><button role="checkbox" aria-checked="${h}" data-paso="${k}" data-g="${id}"><b>${h ? ico('check') : i + 1}</b><span>${tr(p)}</span></button></li>`; }).join('')}</ol>
+    <button class="btn dos" data-acc="planGuia" data-id="${id}">${ico('calendario')}${t('ponerDia')}</button>
     <button class="btn" data-ir="${g.ir}">${ico('chat')}${t('escribirles')}</button>`);
 }
 
