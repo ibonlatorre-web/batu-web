@@ -503,6 +503,13 @@ addEventListener('hashchange', () => { if (ruta()[0] !== 'perfil-nuevo') delete 
 const encajar = () => $('#movil').style.setProperty('--z', Math.min(1, (innerHeight - 56) / 852));
 addEventListener('resize', encajar); encajar();
 pintar();
-if ('serviceWorker' in navigator && location.protocol === 'https:' && self === top) navigator.serviceWorker.register('sw.js').catch(() => {});
+/* si hay una versión nueva, la app se recarga sola cuando no se está escribiendo ni hay una hoja abierta */
+if ('serviceWorker' in navigator && location.protocol === 'https:' && self === top) {
+  const sw = navigator.serviceWorker, habia = !!sw.controller; let nueva = false;
+  const renovar = () => { if (nueva && !$('#hoja').firstChild && ruta()[0] !== 'camara' && !document.activeElement?.matches('input')) { nueva = false; location.reload(); } };
+  sw.addEventListener('controllerchange', () => { if (habia) { nueva = true; renovar(); } });
+  sw.register('sw.js', { updateViaCache: 'none' }).then(r => document.addEventListener('visibilitychange', () => { if (!document.hidden) r.update().catch(() => {}); })).catch(() => {});
+  addEventListener('hashchange', renovar); document.addEventListener('click', () => setTimeout(renovar, 400));
+}
 /* deja el mapa preparado cuando el móvil está libre, para que se abra al momento */
 addEventListener('load', () => setTimeout(() => Promise.all([prepararMapa(E.ciudad), prepararRed(E.ciudad)]).catch(() => {}), 2500));

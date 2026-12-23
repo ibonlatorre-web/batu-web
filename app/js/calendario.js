@@ -155,12 +155,12 @@ let plan = null;
 /* tarjeta del día: cada plan en el color sólido de su tipo */
 function hojaDia() {
   abrirHoja(`${tituloHoja(fechaTxt(dia))}<ul class="planes">${delDia(dia).map(e => { const nota = e.ev ? tr(EVENTOS[e.ev].p) : esc(e.nota || ''); return `<li><button class="${col(e)} ${e.hecho ? 'ya' : ''}" data-acc="verCita" data-id="${e.id}"><small>${[horaTxt(e.h), nomTipo(tipoDe(e)), e.para && `<bdi>${esc(e.para)}</bdi>`].filter(Boolean).join(coma())}</small><b>${titulo(e)}</b>${nota ? `<span dir="auto">${nota}</span>` : ''}${e.hecho || preparado(e) ? `<span>${e.hecho ? t('hecho') : preparado(e)}</span>` : ''}${ico(e.hecho ? 'check' : 'sig', e.hecho ? '' : 'espejo')}</button></li>`; }).join('')}</ul>
-    ${dia >= hoy() ? `<button class="btn dos" data-acc="nuevoPlan">${ico('mas')}${t('otroPlan')}</button>` : ''}`);
+    <button class="btn dos" data-acc="nuevoPlan">${ico('mas')}${t('otroPlan')}</button>`);
   $('#hoja').firstChild.classList.add('claro'); $('.hoja').classList.add('carta');
 }
 function hojaPlan(id, o = {}) {
   const e = id ? cita(id) : null;
-  plan = { id: id || '', tipo: e ? tipoDe(e).id : 'familia', tit: e?.tit || '', lugar: e?.lugar || '', guia: e?.guia || '', sug: e?.sug || '', para: e?.para || '', f: e?.f || (dia && dia >= hoy() ? dia : hoy()), h: e ? e.h : '17:00', mas: !o.corta, corta: !!o.corta, ...o };
+  plan = { id: id || '', tipo: e ? tipoDe(e).id : 'familia', tit: e?.tit || '', lugar: e?.lugar || '', guia: e?.guia || '', sug: e?.sug || '', para: e?.para || '', f: e?.f || dia || hoy(), h: e ? e.h : '17:00', mas: !o.corta, corta: !!o.corta, ...o };
   dibujaPlan();
 }
 function dibujaPlan() {
@@ -232,7 +232,7 @@ const ACC_CAL = {
   papelOk: b => { const { id, i } = b.dataset, p = cita(id).papeles[i]; p.ok = !p.ok; salvar(); rehacer(() => hojaCita(id), `[data-acc=papelOk][data-i="${i}"]`); },
   papelMas: b => { const { id, k } = b.dataset; ponPapel(id, { k }); },
   hecho: b => { const e = cita(b.dataset.id); e.hecho = !e.hecho; salvar(); cerrarHoja(); pintar(true); avisar(t(e.hecho ? 'hecho' : 'planGuardado')); },
-  nuevoPlan: () => hojaPlan('', { corta: dia >= hoy() }), editarPlan: b => hojaPlan(b.dataset.id), verCita: b => hojaCita(b.dataset.id),
+  nuevoPlan: () => hojaPlan('', { corta: !!dia }), editarPlan: b => hojaPlan(b.dataset.id), verCita: b => hojaCita(b.dataset.id),
   irCita: b => { verDia(cita(b.dataset.id).f); ir('calendario'); },
   planLugar: b => elegirIdea(b),
   borrarCita: b => { E.agenda = E.agenda.filter(e => e.id !== b.dataset.id); E.nuevosCal = E.nuevosCal.filter(x => x !== b.dataset.id); salvar(); cerrarHoja(); pintar(true); avisar(t('quitadoCal')); },
