@@ -643,12 +643,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .pie__info { display: grid; grid-template-columns: auto 1fr; gap: var(--s6) var(--s8); }
 .pie__info dt { font-weight: 700; }
 .pie__info dd { margin: 0; }
-/* Logo a todo el ancho; el círculo de la A es un degradado que gira */
+/* Logo a todo el ancho */
 .pie__logo { position: relative; margin: var(--s16) var(--gutter) 0; color: var(--red); }
 .pie__logo svg { display: block; width: 100%; height: auto; }
-.pie__punto { position: absolute; left: 39.763%; top: 57.466%; width: 7.109%; aspect-ratio: 1; border-radius: 50%; overflow: hidden; corner-shape: round; }
-.pie__punto::before { content: ""; position: absolute; inset: -60%; background: conic-gradient(at 38% 44%, #FDC950, #F08A4B, #DA3246, #935E7A, #D4A1CA, #FDC950); filter: blur(12px); animation: pie-giro 6s linear infinite; }
-@keyframes pie-giro { to { transform: rotate(1turn); } }
+.pie__punto { position: absolute; left: 39.763%; top: 57.466%; width: 7.109%; aspect-ratio: 1; border-radius: 50%; corner-shape: round; background: currentColor; }
 .pie__fuentes { margin-top: var(--s4); font-size: 12px; }
 
 
