@@ -191,3 +191,6 @@ p { text-wrap: pretty; }
 @keyframes abre { from { opacity: 0; transform: translateY(32px); } }
 @keyframes cierra { to { opacity: 0; transform: translateY(32px); } }
 @keyframes entra { from { opacity: 0; transform: translateY(8px); } }
+/* apartado abierto desde el barrio: la barra de volver la pone el barrio */
+.dentro .bar, .dentro a[href*="?pc"] { display: none !important; }
+.dentro .pane__b { padding-top: 10px; }
