@@ -9,8 +9,9 @@
 <link rel="icon" href="img/icono-app-64.png" type="image/png">
 <link rel="apple-touch-icon" href="img/icono-app-180.png">
 <link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/m.css?v=20261227f">
-<script>document.documentElement.className="js";</script>
+<link rel="stylesheet" href="css/m.css?v=20261227h">
+<script>/* js: hay JavaScript. anim: animaciones. ligero: móvil modesto, poca memoria, ahorro de datos o «reducir movimiento». */
+(function(){var n=navigator,c=n.connection||{},l=(n.deviceMemory&&n.deviceMemory<=3)||(n.hardwareConcurrency&&n.hardwareConcurrency<=3)||c.saveData||/2g|3g/.test(c.effectiveType||'')||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);document.documentElement.className='js '+(l?'ligero':'anim');})();</script>
 </head>
 <body>
 <main>
@@ -32,7 +33,8 @@
   <div class="panes">
 <section class="pane pane--app" data-pane="app" id="app">
   <h2 class="pane__t"><button type="button" class="pane__h" aria-expanded="false" aria-controls="app-b">La app</button></h2>
-  <div class="pane__b" id="app-b">
+  <div class="pane__b" id="app-b" role="dialog" aria-label="La app">
+    <div class="bar"><button type="button" class="volver">Volver</button><p>La app</p></div>
     <div class="pane__intro"><p>Te llega un aviso y lo lees en tu idioma, con lo que tienes que hacer.</p>    <div class="notice">
       <div class="langs" role="group" aria-label="Ver el aviso en otro idioma">
         <button type="button" data-lang="es" aria-pressed="true">Castellano</button>
@@ -57,10 +59,10 @@
     <button type="button" role="tab" aria-selected="false" aria-controls="f-3">Cultura</button>
   </div>
   <div>
-    <div class="feature" id="f-0" role="tabpanel"><h3>Avisos del colegio</h3><p>Excursiones, reuniones, fiestas y autorizaciones explicadas en tu idioma: qué hay que hacer, cuándo y qué llevar. Si tienes dudas, hablas con el centro por chat.</p><img class="shot" src="img/pant-chat.webp" alt="Chat de BATU con el centro escolar" width="673" height="1461" loading="lazy"></div>
-    <div class="feature" id="f-1" role="tabpanel" hidden><h3>Primeros trámites</h3><p>Empadronamiento, tarjeta sanitaria o ayudas: qué documentos preparar y a qué oficina acudir.</p><img class="shot" src="img/pant-inicio.webp" alt="Pantalla de inicio de BATU con Cultura, Educación, Trámites y Chat" width="673" height="1461" loading="lazy"></div>
-    <div class="feature" id="f-2" role="tabpanel" hidden><h3>Mapa de tu municipio</h3><p>Servicios, recursos y lugares de interés cerca de casa.</p><img class="shot" src="img/pant-mapa.webp" alt="Mapa de Vitoria en BATU con lugares marcados" width="673" height="1461" loading="lazy"></div>
-    <div class="feature" id="f-3" role="tabpanel" hidden><h3>Cultura local</h3><p>La historia de los lugares y las tradiciones de tu nuevo hogar, y por qué importan a quienes viven allí.</p><img class="shot" src="img/pant-lugar.webp" alt="Ficha de la Catedral de Santa María en BATU" width="673" height="1461" loading="lazy"></div>
+    <div class="feature" id="f-0" role="tabpanel"><h3>Avisos del colegio</h3><p>Excursiones, reuniones, fiestas y autorizaciones explicadas en tu idioma: qué hay que hacer, cuándo y qué llevar. Si tienes dudas, hablas con el centro por chat.</p><img class="shot" src="img/pant-chat.webp" srcset="img/pant-chat-420.webp 420w, img/pant-chat.webp 673w" sizes="(max-width: 700px) 70vw, 300px" decoding="async" alt="Chat de BATU con el centro escolar" width="673" height="1461" loading="lazy"></div>
+    <div class="feature" id="f-1" role="tabpanel" hidden><h3>Primeros trámites</h3><p>Empadronamiento, tarjeta sanitaria o ayudas: qué documentos preparar y a qué oficina acudir.</p><img class="shot" src="img/pant-inicio.webp" srcset="img/pant-inicio-420.webp 420w, img/pant-inicio.webp 673w" sizes="(max-width: 700px) 70vw, 300px" decoding="async" alt="Pantalla de inicio de BATU con Cultura, Educación, Trámites y Chat" width="673" height="1461" loading="lazy"></div>
+    <div class="feature" id="f-2" role="tabpanel" hidden><h3>Mapa de tu municipio</h3><p>Servicios, recursos y lugares de interés cerca de casa.</p><img class="shot" src="img/pant-mapa.webp" srcset="img/pant-mapa-420.webp 420w, img/pant-mapa.webp 673w" sizes="(max-width: 700px) 70vw, 300px" decoding="async" alt="Mapa de Vitoria en BATU con lugares marcados" width="673" height="1461" loading="lazy"></div>
+    <div class="feature" id="f-3" role="tabpanel" hidden><h3>Cultura local</h3><p>La historia de los lugares y las tradiciones de tu nuevo hogar, y por qué importan a quienes viven allí.</p><img class="shot" src="img/pant-lugar.webp" srcset="img/pant-lugar-420.webp 420w, img/pant-lugar.webp 673w" sizes="(max-width: 700px) 70vw, 300px" decoding="async" alt="Ficha de la Catedral de Santa María en BATU" width="673" height="1461" loading="lazy"></div>
   </div>
 
     </div>
@@ -74,10 +76,10 @@
     </div>
     <div class="block" id="cultura">
     <h3 class="h">Sal a conocer tu ciudad</h3>
-    <p class="sub">Busca un lugar, ve hasta allí y un personaje te cuenta qué es, en tu idioma. Desliza para verlo.</p>
-    <ul class="swipe ar">
-      <li><div class="frame"><img src="img/pant-mapa-donostia.webp" alt="Mapa de Donostia en BATU" width="673" height="1461" loading="lazy"></div><h3>Busca en el mapa</h3><p>Museos, monumentos, esculturas y fiestas de tu municipio.</p></li>
-      <li><div class="frame"><img src="img/pant-lugar-peine.webp" alt="Ficha del Peine del Viento con el botón Abrir cámara" width="673" height="1461" loading="lazy" style="object-position:bottom"></div><h3>Lee lo esencial</h3><p>Qué es y por qué importa, en pocas líneas.</p></li>
+    <p class="sub">Busca un lugar, ve hasta allí y un personaje te cuenta qué es, en tu idioma.</p>
+    <ul class="lista ar">
+      <li><div class="frame"><img src="img/pant-mapa-donostia.webp" srcset="img/pant-mapa-donostia-420.webp 420w, img/pant-mapa-donostia.webp 673w" sizes="(max-width: 700px) 70vw, 300px" decoding="async" alt="Mapa de Donostia en BATU" width="673" height="1461" loading="lazy"></div><h3>Busca en el mapa</h3><p>Museos, monumentos, esculturas y fiestas de tu municipio.</p></li>
+      <li><div class="frame"><img src="img/pant-lugar-peine.webp" srcset="img/pant-lugar-peine-420.webp 420w, img/pant-lugar-peine.webp 673w" sizes="(max-width: 700px) 70vw, 300px" decoding="async" alt="Ficha del Peine del Viento con el botón Abrir cámara" width="673" height="1461" loading="lazy" style="object-position:bottom"></div><h3>Lee lo esencial</h3><p>Qué es y por qué importa, en pocas líneas.</p></li>
       <li><div class="frame"><img src="img/peine-del-viento.webp" alt="El Peine del Viento visto con la cámara" width="640" height="960" loading="lazy" style="object-position:center"><p class="say">¡Hola! Esto es el Peine del Viento. Lo hizo Eduardo Chillida en 1977.</p><img class="char" src="img/tambor-mayor.svg" alt="" width="220" height="300" loading="lazy"></div><h3>Enfoca y escucha</h3><p>El personaje te lo explica con un bocadillo, como en un cómic.</p></li>
     </ul>
     </div>
@@ -86,7 +88,8 @@
 </section>
 <section class="pane pane--centros" data-pane="centros" id="centros">
   <h2 class="pane__t"><button type="button" class="pane__h" aria-expanded="false" aria-controls="centros-b">Para centros</button></h2>
-  <div class="pane__b" id="centros-b">
+  <div class="pane__b" id="centros-b" role="dialog" aria-label="Para centros">
+    <div class="bar"><button type="button" class="volver">Volver</button><p>Para centros</p></div>
     <div class="pane__intro"><p class="big">Escribe un aviso una vez. Cada familia lo recibe en su idioma.</p></div>
     <div class="block" id="entidades">
     
@@ -123,7 +126,8 @@
 </section>
 <section class="pane pane--quienes" data-pane="quienes" id="quienes">
   <h2 class="pane__t"><button type="button" class="pane__h" aria-expanded="false" aria-controls="quienes-b">Quiénes somos</button></h2>
-  <div class="pane__b" id="quienes-b">
+  <div class="pane__b" id="quienes-b" role="dialog" aria-label="Quiénes somos">
+    <div class="bar"><button type="button" class="volver">Volver</button><p>Quiénes somos</p></div>
     <div class="pane__intro"><p class="big">Batu significa sumar en euskera.</p></div>
     <div class="block" id="sobre">
     
@@ -132,7 +136,7 @@
     </div>
     <div class="block" id="equipo">
     <h3 class="h">El equipo</h3>
-    <ul class="people"><li><div class="ph" style="--c:#D4A4CC"><img src="img/equipo/unai.webp" alt="" width="450" height="900" loading="lazy"></div><h4>Unai Fernández</h4><p>Animador 3D</p></li><li><div class="ph" style="--c:#945C7C"><img src="img/equipo/arribas.webp" alt="" width="450" height="900" loading="lazy"></div><h4>Ibon Arribas</h4><p>Diseñador de contenido</p></li><li><div class="ph" style="--c:#DC3444"><img src="img/equipo/ane.webp" alt="" width="450" height="900" loading="lazy"></div><h4>Ane Pardo</h4><p>Coordinadora de diseño</p></li><li><div class="ph" style="--c:#D4A4CC"><img src="img/equipo/saioa.webp" alt="" width="450" height="900" loading="lazy"></div><h4>Saioa Mateo</h4><p>Directora de arte</p></li><li><div class="ph" style="--c:#FCCC54"><img src="img/equipo/latorre.webp" alt="" width="450" height="900" loading="lazy"></div><h4>Ibon Latorre</h4><p>Diseñador visual</p></li><li><div class="ph" style="--c:#FCCC54"><img src="img/equipo/zigor.webp" alt="" width="450" height="900" loading="lazy"></div><h4>Zigor Picabea</h4><p>Modelador 3D</p></li></ul>
+    <ul class="people"><li><div class="ph" style="--c:#D4A4CC"><img src="img/equipo/unai.webp" srcset="img/equipo/unai-240.webp 240w, img/equipo/unai.webp 450w" sizes="45vw" decoding="async" alt="" width="450" height="900" loading="lazy"></div><h4>Unai Fernández</h4><p>Animador 3D</p></li><li><div class="ph" style="--c:#945C7C"><img src="img/equipo/arribas.webp" srcset="img/equipo/arribas-240.webp 240w, img/equipo/arribas.webp 450w" sizes="45vw" decoding="async" alt="" width="450" height="900" loading="lazy"></div><h4>Ibon Arribas</h4><p>Diseñador de contenido</p></li><li><div class="ph" style="--c:#DC3444"><img src="img/equipo/ane.webp" srcset="img/equipo/ane-240.webp 240w, img/equipo/ane.webp 450w" sizes="45vw" decoding="async" alt="" width="450" height="900" loading="lazy"></div><h4>Ane Pardo</h4><p>Coordinadora de diseño</p></li><li><div class="ph" style="--c:#D4A4CC"><img src="img/equipo/saioa.webp" srcset="img/equipo/saioa-240.webp 240w, img/equipo/saioa.webp 450w" sizes="45vw" decoding="async" alt="" width="450" height="900" loading="lazy"></div><h4>Saioa Mateo</h4><p>Directora de arte</p></li><li><div class="ph" style="--c:#FCCC54"><img src="img/equipo/latorre.webp" srcset="img/equipo/latorre-240.webp 240w, img/equipo/latorre.webp 450w" sizes="45vw" decoding="async" alt="" width="450" height="900" loading="lazy"></div><h4>Ibon Latorre</h4><p>Diseñador visual</p></li><li><div class="ph" style="--c:#FCCC54"><img src="img/equipo/zigor.webp" srcset="img/equipo/zigor-240.webp 240w, img/equipo/zigor.webp 450w" sizes="45vw" decoding="async" alt="" width="450" height="900" loading="lazy"></div><h4>Zigor Picabea</h4><p>Modelador 3D</p></li></ul>
     </div>
     <div class="block">
     <ul class="facts">
@@ -152,7 +156,7 @@
     </div>
     <div class="block" id="redes">
     <h3 class="h">En Instagram</h3>
-    <ul class="swipe ig"><li><video src="img/redes/reel1.mp4" poster="img/redes/reel1.webp" controls muted loop playsinline preload="none" aria-label="Reel de BATU en Instagram"></video></li><li><img src="img/redes/post1.webp" alt="Publicación: Ezagutu BATU" loading="lazy"></li><li><img src="img/redes/story1.webp" alt="Story de BATU" loading="lazy"></li><li><video src="img/redes/reel2.mp4" poster="img/redes/reel2.webp" controls muted loop playsinline preload="none" aria-label="Reel de BATU en Instagram"></video></li></ul>
+    <ul class="rejilla ig"><li><video src="img/redes/reel1.mp4" poster="img/redes/reel1.webp" controls muted loop playsinline preload="none" aria-label="Reel de BATU en Instagram"></video></li><li><img src="img/redes/post1.webp" alt="Publicación: Ezagutu BATU" loading="lazy"></li><li><img src="img/redes/story1.webp" alt="Story de BATU" loading="lazy"></li><li><video src="img/redes/reel2.mp4" poster="img/redes/reel2.webp" controls muted loop playsinline preload="none" aria-label="Reel de BATU en Instagram"></video></li></ul>
     <div class="stack"><a class="btn" href="https://www.instagram.com/contactobatu/" target="_blank" rel="noopener">Seguir a @contactobatu</a></div>
     </div>
 
@@ -160,7 +164,8 @@
 </section>
 <section class="pane pane--contacto" data-pane="contacto" id="contacto">
   <h2 class="pane__t"><button type="button" class="pane__h" aria-expanded="false" aria-controls="contacto-b">Contacto</button></h2>
-  <div class="pane__b" id="contacto-b">
+  <div class="pane__b" id="contacto-b" role="dialog" aria-label="Contacto">
+    <div class="bar"><button type="button" class="volver">Volver</button><p>Contacto</p></div>
     <div class="pane__intro"><p class="big">Si eres un colegio, un ayuntamiento, una entidad o una familia, escríbenos.</p></div>
     <div class="block" id="contacto-form">
     <div class="stack">
@@ -207,20 +212,19 @@
           </details>
         </div>
     </div>
-    </div>
 
-  </div>
-</section>
-  </div>
-</div>
-<footer class="foot">
+    <footer class="foot">
   <p lang="eu">Hizkuntzak elkartu, bideak zabaldu</p>
   <p>© 2026 BATU · Proyecto académico de Ceinpro</p>
   <p><a href="index.html?pc">Ver la versión de ordenador</a></p>
 </footer>
+</div>
+</section>
+  </div>
+</div>
 </main>
 <script src="js/paises.js" defer></script>
-<script src="js/salto.js?v=20261227f" defer></script>
-<script src="js/m.js?v=20261227f" defer></script>
+<script src="js/salto.js?v=20261227h" defer></script>
+<script src="js/m.js?v=20261227h" defer></script>
 </body>
 </html>

@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   var svg = document.querySelector('.pie__logo svg');
-  if (!svg) return;
+  if (!svg || document.documentElement.classList.contains('ligero')) return;
   var punto = svg.querySelector('.salto-punto');
   var letras = [].slice.call(svg.querySelectorAll('.salto-letra'));
   var chispas = svg.querySelector('.salto-chispas');

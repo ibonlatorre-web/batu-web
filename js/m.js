@@ -1,43 +1,56 @@
 /* BATU · versión para móvil. Sin animaciones automáticas ni librerías. */
 (function () {
   'use strict';
-  var V = '20261227f';
+  var V = '20261227h';
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
-  /* ---------- Portada con bloques: se abre uno cada vez ---------- */
+  /* ---------- Portada fija; cada apartado se abre en su propia pantalla ---------- */
   var ALIAS = { inicio: '', centros: 'centros', equipo: 'quienes', sobre: 'quienes', redes: 'quienes', familias: 'app', 'como-funciona': 'app', cultura: 'app', entidades: 'centros', preguntas: 'contacto' };
-  var panes = $$('.pane');
-  function abrir(nombre) {
-    panes.forEach(function (s) {
-      var on = s.getAttribute('data-pane') === nombre;
-      $('.pane__h', s).setAttribute('aria-expanded', String(on));
-      s.classList.toggle('is-open', on);
-    });
-    $$('video').forEach(function (v) { v.pause(); });
-  }
+  var panes = $$('.pane'), abierto = '', dentro = false;
   function show() {
     var id = location.hash.slice(1);
     var nombre = id in ALIAS ? ALIAS[id] : id;
     var pane = nombre && $('[data-pane="' + nombre + '"]');
-    abrir(pane ? nombre : '');
-    if (!pane) { window.scrollTo(0, 0); return; }
-    (id in ALIAS && id !== nombre ? document.getElementById(id) : pane).scrollIntoView();
+    if (!pane) nombre = '';
+    var antes = abierto;
+    if (nombre !== antes) $$('video').forEach(function (v) { v.pause(); });
+    abierto = nombre;
+    // al cerrar, la pantalla baja y se desvanece antes de desaparecer
+    var sale = antes && !nombre && document.documentElement.classList.contains('anim') && $('[data-pane="' + antes + '"]');
+    panes.forEach(function (s) { s.classList.remove('saliendo'); });
+    if (sale) {
+      sale.classList.add('saliendo');
+      setTimeout(function () { if (abierto !== antes) sale.classList.remove('is-open', 'saliendo'); }, 180);
+    }
+    panes.forEach(function (s) {
+      var on = s === pane;
+      if (s !== sale) s.classList.toggle('is-open', on);
+      $('.pane__h', s).setAttribute('aria-expanded', String(on));
+      $('.pane__t', s).inert = !!nombre;
+    });
+    $('.cab').inert = !!nombre;
+    if (!pane) {
+      if (antes) $('[data-pane="' + antes + '"] .pane__h').focus({ preventScroll: true });
+      return;
+    }
+    var caja = $('.pane__b', pane), destino = id in ALIAS && id !== nombre && document.getElementById(id);
+    caja.scrollTop = 0;
+    if (destino) caja.scrollTop = destino.getBoundingClientRect().top - $('.bar', caja).offsetHeight;
+    if (nombre !== antes) $('.volver', caja).focus({ preventScroll: true });
   }
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  window.addEventListener('hashchange', show);
+  window.addEventListener('hashchange', function () { dentro = true; show(); });
   panes.forEach(function (s) {
-    var nombre = s.getAttribute('data-pane');
-    $('.pane__h', s).addEventListener('click', function () {
-      var abierto = this.getAttribute('aria-expanded') === 'true';
-      var antes = s.getBoundingClientRect().top;
-      history.replaceState(null, '', abierto ? location.pathname + location.search : '#' + nombre);
-      abrir(abierto ? '' : nombre);
-      if (!abierto) s.scrollIntoView();
-      else window.scrollBy(0, s.getBoundingClientRect().top - Math.max(0, antes));
+    $('.pane__h', s).addEventListener('click', function () { location.hash = s.getAttribute('data-pane'); });
+    // Volver: igual que el gesto de atrás del iPhone
+    $('.volver', s).addEventListener('click', function () {
+      if (dentro) history.back();
+      else { history.replaceState(null, '', location.pathname + location.search); show(); }
     });
   });
-  // Un enlace al bloque en el que ya estás (sin cambio de hash) también lleva allí
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && abierto && !$('.bot.is-open')) $('.pane.is-open .volver').click(); });
+  // Un enlace al apartado en el que ya estás también lleva allí
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]');
     if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); show(); }
@@ -57,6 +70,7 @@
     b.addEventListener('click', function () {
       var k = b.getAttribute('data-lang'), n = N[k];
       body.dir = n[0]; body.lang = k;
+      body.classList.remove('cambia'); void body.offsetWidth; body.classList.add('cambia');
       ['meta', 'title', 'text', 'label', 'step'].forEach(function (f, i) { $('#n-' + f).textContent = n[i + 1]; });
       langs.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
     });
