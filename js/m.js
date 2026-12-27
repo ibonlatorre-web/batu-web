@@ -1,7 +1,7 @@
 /* BATU · versión para móvil. Sin animaciones automáticas ni librerías. */
 (function () {
   'use strict';
-  var V = '20261224a';
+  var V = '20261227d';
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 

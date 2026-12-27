@@ -152,6 +152,9 @@ p { text-wrap: pretty; }
 .faq details p { padding-bottom: 18px; color: var(--ink-2); }
 .foot { background: var(--ink); color: #fff; padding: 32px var(--pad); font-size: 15px; }
 .foot p + p { margin-top: 10px; }
+/* Logo animado (js/salto.js); el hueco de arriba es para los saltos del punto */
+.pie__logo { color: var(--red); padding-top: 92px; margin-bottom: 28px; }
+.pie__logo svg { width: 100%; height: auto; overflow: visible; }
 .foot a { display: inline-block; padding: 10px 0; }
 .foot [lang="eu"] { font-size: 24px; line-height: 1.2; font-weight: 700; color: var(--yellow); }
 

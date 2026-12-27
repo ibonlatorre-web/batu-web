@@ -1,7 +1,8 @@
 /* Logo del pie: el punto de la «A» sale botando por las letras y vuelve a casa.
    Principios de animación que sigue: anticipación, estirar y aplastar sin cambiar
    el volumen, arcos con gravedad constante, y las letras reaccionan con un muelle.
-   Se lanza al ver el logo por primera vez, al pasar el ratón por encima o al tocarlo. */
+   Se lanza al ver el logo por primera vez, al pasar el ratón por encima o al tocarlo.
+   En m.html solo se lanza al tocar. */
 (function () {
   'use strict';
   var svg = document.querySelector('.pie__logo svg');
@@ -141,9 +142,11 @@
       else { dibujar(TOTAL); activo = false; listoDesde = performance.now() + 600; }
     });
   }
-  svg.addEventListener('pointerenter', saltar);
+  // En el móvil (data-solo-toque) no se mueve nada solo: solo al tocar
+  var soloToque = svg.parentNode.hasAttribute('data-solo-toque');
+  svg.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') saltar(); });
   svg.addEventListener('click', saltar);
-  if ('IntersectionObserver' in window) {
+  if (!soloToque && 'IntersectionObserver' in window) {
     var visto = new IntersectionObserver(function (es) {
       if (es[0].isIntersecting) { visto.disconnect(); setTimeout(saltar, 250); }
     }, { threshold: 0.7 });
