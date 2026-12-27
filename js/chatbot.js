@@ -330,8 +330,16 @@
     }
   }
   if (hero && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) {
-      es.forEach(function (e) { show(!e.isIntersecting); });
-    }, { threshold: 0.15 }).observe(hero);
+    var enHero = true, enPie = false;
+    var logoPie = document.querySelector('.pie__logo');
+    var ver = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (e.target === hero) enHero = e.isIntersecting; else enPie = e.isIntersecting;
+      });
+      // si la conversación está abierta, no se cierra al llegar al pie
+      show(!enHero && (!enPie || root.classList.contains('is-open')));
+    }, { threshold: 0.15 });
+    ver.observe(hero);
+    if (logoPie) ver.observe(logoPie);
   } else show(true);
 })();

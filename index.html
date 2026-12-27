@@ -11,7 +11,7 @@
   <link rel="icon" href="img/icono-app-64.png" type="image/png">
   <link rel="apple-touch-icon" href="img/icono-app-180.png">
   <link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/styles.css?v=20261223d">
+  <link rel="stylesheet" href="css/styles.css?v=20261227a">
   <script>document.documentElement.className=document.documentElement.className.replace("no-js","js");</script>
 </head>
 <body>
@@ -624,59 +624,52 @@
 
   <footer class="footer">
     <div class="wrap">
-      <div class="footer__top">
-        <div class="footer__brand">
-          <img loading="lazy" src="img/logo-batu-blanco.svg" alt="BATU" width="120" height="31">
-          <p>Acogida y autonomía en Euskadi.</p>
+      <p class="pie__top"><span>Euskadi</span><a href="#contacto">Abierto a pilotos</a></p>
+      <div class="pie__grid">
+        <div class="pie__main">
+          <a class="pie__mail" href="mailto:contactobatu@gmail.com">contactobatu@gmail.com</a>
+          <p>© 2026 BATU<br>Proyecto académico de Ceinpro.</p>
+          <p class="pie__legal"><a href="#">Accesibilidad</a><a href="#">Protección de datos</a><a href="#">Cookies</a></p>
         </div>
-        <nav class="footer__cols" aria-label="Pie de página">
-          <div>
-            <p class="footer__h">BATU</p>
-            <a href="#sobre">Qué es BATU</a>
-            <a href="#como-funciona">Cómo funciona</a>
-            <a href="#preguntas">Preguntas frecuentes</a>
-          </div>
-          <div>
-            <p class="footer__h">Para ti</p>
-            <a href="#familias">Familias</a>
-            <a href="#cultura">Cultura</a>
-            <a href="#entidades">Colegios y entidades</a>
-          </div>
-          <div>
-            <p class="footer__h">Contacto</p>
-            <a href="mailto:contactobatu@gmail.com">contactobatu@gmail.com</a>
-            <a href="https://www.instagram.com/contactobatu/" target="_blank" rel="noopener">Instagram</a>
-            <a href="#contacto">Formulario</a>
-          </div>
-          <div>
-            <p class="footer__h">Legal</p>
-            <a href="#">Declaración de accesibilidad</a>
-            <a href="#">Protección de datos</a>
-            <a href="#">Configuración de cookies</a>
-          </div>
+        <nav class="pie__nav" aria-label="Pie de página">
+          <a href="#inicio">Inicio</a>
+          <a href="#sobre">Qué es BATU</a>
+          <a href="#como-funciona">Cómo funciona</a>
+          <a href="#familias">Familias</a>
+          <a href="#cultura">Cultura</a>
+          <a href="#entidades">Entidades</a>
+          <a href="#contacto">Contacto</a>
         </nav>
+        <dl class="pie__info">
+          <dt>Dónde estamos</dt>
+          <dd>Euskadi</dd>
+          <dt>Síguenos</dt>
+          <dd><a href="https://www.instagram.com/contactobatu/" target="_blank" rel="noopener">Instagram</a></dd>
+          <dt>Más información</dt>
+          <dd><a href="#equipo">Quiénes somos</a><br><a href="#preguntas">Preguntas frecuentes</a></dd>
+        </dl>
       </div>
-      <div class="footer__bottom">
-        <p>© 2026 BATU · Proyecto académico de Ceinpro</p>
-        <p>Mapa: Natural Earth · Datos del globo: INE, Padrón 2022</p>
-        <a href="#inicio" class="footer__up">Volver arriba
-          <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
-        </a>
+    </div>
+      <div class="pie__logo" role="img" aria-label="BATU">
+        <svg viewBox="0 0 746.99 190.27" aria-hidden="true"><g fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M162.02,184.55c-8.28,2.35-16.86,3.96-25.17,3.98l-120.08.27C6.62,188.82,0,180.64,0,171.2L.05,19.4C.06,10.47,7.61,2.77,16.7,2.77l118.5-.03c10.24,0,20.35,2.9,29.47,5.88,19.22,8.46,29.78,26.34,28.54,47.21-.79,13.33-6.54,24.58-17.39,32.58,15.02,6.61,23.07,19.09,25.4,34.05,4.36,28.07-10.98,54.09-39.19,62.09Z M127.02,75.23c7.94-.05,12.07-8.41,11.61-13.79-.53-6.22-5.54-11.86-13.01-11.89l-55.38-.22c-3.05-.01-8.2,1.78-9.58,3.83-1.45,2.16-2.57,7.26-2.58,10.1-.04,7.35,4.21,12.34,11.11,12.3l57.84-.33Z M130.99,141.03c9.2-.02,13.07-8.44,12.59-14.86-.53-7-6.41-12.28-14.7-12.29l-60-.04c-7.74,0-10.87,6.14-10.92,13.25-.04,5.84,1.93,14.1,9.4,14.08l63.63-.15Z"/><path d="M396.52,172.21c5.44,9.86,12.03,15.95,24.21,15.62,8.74-.24,17.14-3.61,21.43-11.03,4.31-7.44,4.91-16.76.25-24.98l-72.01-126.9C360.79,8,340.36-.31,322.62,0c-17.68.32-37.15,9.41-46.59,26.23l-71.57,127.56c-4.39,7.82-2.55,17.46,1.79,24.29s12.82,9.52,21.16,9.75c11.08.3,17.75-4.92,22.74-13.96l39.56-71.77c7.45-13.51,13.96-33.7,34.33-33.7s26.53,20.57,34.34,34.71l38.15,69.09Z"/><path d="M519.06,174.95l.06-114.49c0-3.15,3.96-6.09,6.51-6.07l25.84.22c7.34.06,14.43-4.81,14.42-13.18v-22.01c-.02-8.06-7.06-13.09-14.65-13.09l-123.21.1c-6.9,0-12.63,6.73-12.66,12.83l-.1,22.1c-.04,8.08,6.79,13.31,13.96,13.25l25.9-.23c2.44-.02,6.09,3.09,6.1,6.11l.06,113.6c0,7.2,7.09,13.48,13.89,13.5l29.49.07c8.25.02,12.78-5.82,14.38-12.71Z"/><path d="M690.72,21.1l-.37,96.05c-.06,16.26-13.49,25.75-28.34,26.15-15.71.42-29.37-9.72-29.43-26.47l-.32-95.85c-.03-8.51-5.93-14.7-14.56-14.63l-28.42.26c-7.69.07-13.36,6.9-13.32,14.32l.55,96.37c.2,35.7,26.42,64.13,60.63,70.73,15.81,3.05,30.63,2.9,46.51.07,34.97-6.23,62.73-35.09,62.9-71.45l.44-96.9c.03-7.61-6.59-13.28-13.71-13.3l-28.63-.05c-8.41-.01-13.9,6.62-13.93,14.69Z"/></g></svg>
+        <span class="pie__punto" aria-hidden="true"></span>
       </div>
+    <div class="wrap">
+      <p class="pie__fuentes">Mapa: Natural Earth · Datos del globo: INE, Padrón 2022</p>
     </div>
   </footer>
 
   <script defer src="js/lib/d3-batu.min.js"></script>
   <script defer src="js/lib/topojson-client.min.js"></script>
   <script defer src="js/mundo.js"></script>
-  <script defer src="js/paises.js?v=20261223d"></script>
-  <script defer src="js/globo.js?v=20261223d"></script>
-  <script defer src="js/main.js?v=20261223d"></script>
-  <script defer src="js/tinta.js?v=20261223d"></script>
-  <script defer src="js/particulas.js?v=20261223d"></script>
-  <script defer src="js/animaciones.js?v=20261223d"></script>
-  <script defer src="js/chatbot-idiomas.js?v=20261223d"></script>
-  <script defer src="js/chatbot-faq.js?v=20261223d"></script>
-  <script defer src="js/chatbot.js?v=20261223d"></script>
+  <script defer src="js/paises.js?v=20261227a"></script>
+  <script defer src="js/globo.js?v=20261227a"></script>
+  <script defer src="js/main.js?v=20261227a"></script>
+  <script defer src="js/tinta.js?v=20261227a"></script>
+  <script defer src="js/particulas.js?v=20261227a"></script>
+  <script defer src="js/animaciones.js?v=20261227a"></script>
+  <script defer src="js/chatbot-idiomas.js?v=20261227a"></script>
+  <script defer src="js/chatbot-faq.js?v=20261227a"></script>
+  <script defer src="js/chatbot.js?v=20261227a"></script>
 </body>
 </html>

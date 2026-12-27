@@ -33,7 +33,7 @@
     '.section .label', '.section .h2', '.section .lead', '.manifesto__note',
     '.stat', '.step', '.trust__grid li', '.faq details', '.checks li',
     '.panel', '.form', '.notice', '.contact .h2', '.contact .lead', '.contact .label',
-    '.footer__top > *', '.acc__item', '.partners .btn', '.step--cta'
+    '.pie__grid > *', '.acc__item', '.partners .btn', '.step--cta'
   ].join(',');
   var revealEls = document.querySelectorAll(revealSel);
   Array.prototype.forEach.call(revealEls, function (el) {
@@ -111,7 +111,7 @@
   }
 
   /* ---------- 6. Texto que rueda en los menús (hover) ---------- */
-  var rollLinks = document.querySelectorAll('.side a, .nav a:not(.btn), .footer__cols a');
+  var rollLinks = document.querySelectorAll('.side a, .nav a:not(.btn), .pie__nav a');
   Array.prototype.forEach.call(rollLinks, function (a) {
     // localiza el texto principal del enlace (sin el número)
     Array.prototype.slice.call(a.childNodes).forEach(function (n) {
