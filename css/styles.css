@@ -645,8 +645,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .pie__info dd { margin: 0; }
 /* Logo a todo el ancho */
 .pie__logo { position: relative; margin: var(--s16) var(--gutter) 0; color: var(--red); }
-.pie__logo svg { display: block; width: 100%; height: auto; }
-.pie__punto { position: absolute; left: 39.763%; top: 57.466%; width: 7.109%; aspect-ratio: 1; border-radius: 50%; corner-shape: round; background: currentColor; }
+.pie__logo svg { display: block; width: 100%; height: auto; overflow: visible; cursor: pointer; }
 .pie__fuentes { margin-top: var(--s4); font-size: 12px; }
 
 
