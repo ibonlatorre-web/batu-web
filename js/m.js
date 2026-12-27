@@ -1,32 +1,46 @@
 /* BATU · versión para móvil. Sin animaciones automáticas ni librerías. */
 (function () {
   'use strict';
-  var V = '20261227d';
+  var V = '20261227f';
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
-  /* ---------- Pestañas: una pantalla cada vez, con la dirección en el hash ---------- */
-  var ALIAS = { sobre: 'inicio', familias: 'app', 'como-funciona': 'app', cultura: 'app', entidades: 'centros', redes: 'equipo', preguntas: 'contacto' };
-  var screens = $$('.screen'), tabs = $$('.tabs a');
-  function show() {
-    var id = location.hash.slice(1) || 'inicio';
-    var name = ALIAS[id] || id;
-    if (!$('[data-screen="' + name + '"]')) { name = id = 'inicio'; }
-    screens.forEach(function (s) { s.hidden = s.getAttribute('data-screen') !== name; });
-    tabs.forEach(function (a) {
-      if (a.getAttribute('data-tab') === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  /* ---------- Portada con bloques: se abre uno cada vez ---------- */
+  var ALIAS = { inicio: '', centros: 'centros', equipo: 'quienes', sobre: 'quienes', redes: 'quienes', familias: 'app', 'como-funciona': 'app', cultura: 'app', entidades: 'centros', preguntas: 'contacto' };
+  var panes = $$('.pane');
+  function abrir(nombre) {
+    panes.forEach(function (s) {
+      var on = s.getAttribute('data-pane') === nombre;
+      $('.pane__h', s).setAttribute('aria-expanded', String(on));
+      s.classList.toggle('is-open', on);
     });
     $$('video').forEach(function (v) { v.pause(); });
-    var target = ALIAS[id] && document.getElementById(id);
-    if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
+  }
+  function show() {
+    var id = location.hash.slice(1);
+    var nombre = id in ALIAS ? ALIAS[id] : id;
+    var pane = nombre && $('[data-pane="' + nombre + '"]');
+    abrir(pane ? nombre : '');
+    if (!pane) { window.scrollTo(0, 0); return; }
+    (id in ALIAS && id !== nombre ? document.getElementById(id) : pane).scrollIntoView();
   }
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   window.addEventListener('hashchange', show);
-  // Tocar otra vez la pestaña abierta sube arriba
-  tabs.forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      if (location.hash === a.getAttribute('href')) { e.preventDefault(); window.scrollTo(0, 0); }
+  panes.forEach(function (s) {
+    var nombre = s.getAttribute('data-pane');
+    $('.pane__h', s).addEventListener('click', function () {
+      var abierto = this.getAttribute('aria-expanded') === 'true';
+      var antes = s.getBoundingClientRect().top;
+      history.replaceState(null, '', abierto ? location.pathname + location.search : '#' + nombre);
+      abrir(abierto ? '' : nombre);
+      if (!abierto) s.scrollIntoView();
+      else window.scrollBy(0, s.getBoundingClientRect().top - Math.max(0, antes));
     });
+  });
+  // Un enlace al bloque en el que ya estás (sin cambio de hash) también lleva allí
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); show(); }
   });
   show();
 
@@ -72,10 +86,6 @@
         x.setAttribute('aria-selected', String(on));
         document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
       });
-      // si ya habías bajado, el apartado nuevo empieza arriba
-      var p = document.getElementById(b.getAttribute('aria-controls'));
-      var limit = $('.seg').getBoundingClientRect().bottom;
-      if (p.getBoundingClientRect().top < limit - 1) window.scrollBy(0, p.getBoundingClientRect().top - limit);
     });
   });
 
